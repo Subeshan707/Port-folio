@@ -3,18 +3,22 @@
 @theme {
   --font-pl: var(--font-inter);
   --font-code: var(--font-jetbrains);
-  
+
   --color-neon-blue: #00f3ff;
   --color-obsidian: #0a0a0f;
   --color-charcoal: #12121a;
   --color-steel: #8892b0;
-  
+
   --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 :root {
   --background: #0a0a0f;
   --foreground: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -28,13 +32,16 @@ body {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--color-obsidian);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--color-charcoal);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-steel);
 }
