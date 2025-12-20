@@ -7,10 +7,12 @@ import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { Contact } from "@/components/sections/Contact";
 import { Achievements } from "@/components/sections/Achievements";
+import { GitHubSection } from "@/components/sections/GitHubSection";
+import { ResumeSection } from "@/components/sections/ResumeSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-obsidian selection:bg-neon-blue/30 selection:text-white">
+    <main className="min-h-screen bg-obsidian selection:bg-neon-blue/30 selection:text-white overflow-x-hidden">
       <Navbar />
       <Hero />
       <div id="about" className="scroll-mt-20">
@@ -24,6 +26,12 @@ export default function Home() {
       </div>
       <div id="achievements" className="scroll-mt-20">
         <Achievements />
+      </div>
+      <div id="resume-section" className="scroll-mt-20">
+        <ResumeSection />
+      </div>
+      <div id="github-section" className="scroll-mt-20">
+        <GitHubSection />
       </div>
       <div id="contact" className="scroll-mt-20">
         <Contact />

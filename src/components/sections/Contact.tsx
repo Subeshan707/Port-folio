@@ -1,56 +1,62 @@
-
 "use client";
 import React from "react";
-import { H2, Paragraph, SectionHeading, CodeText } from "@/components/ui/Typography";
-import { Card } from "@/components/ui/Card";
+import { H2, Paragraph, CodeText } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/Button";
 import { RESUME_DATA } from "@/data/resume";
-import { Trophy, Mail } from "lucide-react";
-
-export function Achievements() {
-    return (
-        <section className="py-20 bg-charcoal/20">
-            <div className="container mx-auto px-6">
-                <SectionHeading number="4">Proof of Work</SectionHeading>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {RESUME_DATA.achievements.map((ach, idx) => (
-                        <Card key={idx} className="flex items-start gap-4">
-                            <div className="p-3 bg-yellow-500/10 rounded-lg text-yellow-500 border border-yellow-500/20">
-                                <Trophy size={20} />
-                            </div>
-                            <div>
-                                <h3 className="text-white font-bold text-lg mb-1">{ach.title}</h3>
-                                <Paragraph className="text-sm">{ach.result}</Paragraph>
-                            </div>
-                        </Card>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
+import { Mail, Linkedin, Github, FileText, Terminal } from "lucide-react";
+import { motion } from "framer-motion";
 
 export function Contact() {
     return (
-        <section className="py-32 container mx-auto px-6 text-center">
-            <div className="max-w-2xl mx-auto">
-                <CodeText className="text-neon-blue mb-4 block">System.exit(0)</CodeText>
-                <H2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Engineer Real Solutions?</H2>
-                <Paragraph className="mb-8">
-                    I am currently looking for internship opportunities in Software Engineering and Machine Learning.
-                    Let's build something scalable together.
-                </Paragraph>
-                <div className="flex justify-center gap-4">
-                    <a href={`mailto:${RESUME_DATA.profile.email}`}>
-                        <Button className="gap-2">
-                            <Mail size={18} /> Send Message
-                        </Button>
-                    </a>
-                    <a href={`https://${RESUME_DATA.profile.linkedin}`} target="_blank" rel="noopener noreferrer">
-                        <Button variant="outline">Connect on LinkedIn</Button>
-                    </a>
-                </div>
+        <section className="py-32 container mx-auto px-6 text-center relative overflow-hidden" id="contact">
+            {/* Background Glow */}
+            <div className="absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-neon-blue/5 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+
+            <div className="max-w-3xl mx-auto relative z-10">
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                >
+                    <div className="inline-block mb-8 px-4 py-2 border border-neon-blue/30 rounded-full bg-neon-blue/5">
+                        <CodeText className="text-neon-blue">System.exit(0) // Ready to Commit</CodeText>
+                    </div>
+
+                    <H2 className="text-4xl md:text-6xl font-bold text-white mb-8 leading-tight">
+                        Ready to Engineer <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-white">Real Solutions?</span>
+                    </H2>
+
+                    <Paragraph className="mb-12 text-xl md:text-2xl text-steel/80">
+                        I am currently looking for internship opportunities in Software Engineering and Machine Learning.
+                        My curiosity is compiled, my stack is optimized, and I am ready to deploy.
+                    </Paragraph>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto mb-16">
+                        <a href={`mailto:${RESUME_DATA.profile.email}`}>
+                            <Button className="w-full h-14 text-lg gap-3 shadow-[0_0_20px_rgba(0,243,255,0.2)] hover:shadow-[0_0_30px_rgba(0,243,255,0.4)]">
+                                <Mail className="w-5 h-5" /> Initiate Handshake
+                            </Button>
+                        </a>
+                        <a href={`https://${RESUME_DATA.profile.linkedin}`} target="_blank" rel="noopener noreferrer">
+                            <Button variant="outline" className="w-full h-14 text-lg gap-3">
+                                <Linkedin className="w-5 h-5" /> Network Protocol
+                            </Button>
+                        </a>
+                    </div>
+
+                    <div className="flex flex-wrap justify-center gap-8 text-steel/60">
+                        <a href={`https://${RESUME_DATA.profile.github}`} target="_blank" className="hover:text-neon-blue transition-colors flex items-center gap-2">
+                            <Github size={20} /> <span className="font-code text-sm">GitHub</span>
+                        </a>
+                        <a href="/resume.pdf" className="hover:text-neon-blue transition-colors flex items-center gap-2">
+                            <FileText size={20} /> <span className="font-code text-sm">Resume</span>
+                        </a>
+                        <div className="hover:text-neon-blue transition-colors flex items-center gap-2 cursor-pointer">
+                            <Terminal size={20} /> <span className="font-code text-sm">Console</span>
+                        </div>
+                    </div>
+                </motion.div>
             </div>
         </section>
     );

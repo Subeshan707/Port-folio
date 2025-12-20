@@ -1,4 +1,3 @@
-
 "use client";
 import React, { useState, useEffect } from "react";
 import { CodeText } from "@/components/ui/Typography";
@@ -18,9 +17,10 @@ export function Navbar() {
 
     const navLinks = [
         { name: "About", href: "#about" },
-        { name: "Projects", href: "#projects" },
-        { name: "Skills", href: "#skills" },
-        { name: "Contact", href: "#contact" },
+        { name: "Mission Logs", href: "#projects" },
+        { name: "Architecture", href: "#skills" },
+        { name: "Journey", href: "#resume-section" },
+        { name: "Lab", href: "#github-section" },
     ];
 
     return (
@@ -35,9 +35,8 @@ export function Navbar() {
             <div className="container mx-auto px-6 flex items-center justify-between">
                 <a href="#" className="flex items-center gap-2 group">
                     <div className="h-8 w-8 bg-neon-blue/10 border border-neon-blue/30 rounded flex items-center justify-center group-hover:bg-neon-blue/20 transition-colors">
-                        <span className="font-code text-neon-blue font-bold">S</span>
+                        <span className="font-code text-neon-blue font-bold">SC</span>
                     </div>
-                    <CodeText className="text-white hidden sm:block">sys.admin</CodeText>
                 </a>
 
                 {/* Desktop Nav */}
@@ -46,24 +45,17 @@ export function Navbar() {
                         <a
                             key={link.name}
                             href={link.href}
-                            className="font-code text-sm text-steel hover:text-neon-blue transition-colors"
+                            className="font-code text-xs text-steel hover:text-neon-blue transition-colors uppercase tracking-wider"
                         >
                             <span className="text-neon-blue/50 mr-1">//</span>
                             {link.name}
                         </a>
                     ))}
-                </div>
-
-                {/* Actions */}
-                <div className="hidden md:flex items-center gap-4">
-                    <a href={`https://${RESUME_DATA.profile.github}`} target="_blank" rel="noopener noreferrer" className="text-steel hover:text-white transition-colors">
-                        <Github size={20} />
-                    </a>
-                    <a href={`https://${RESUME_DATA.profile.linkedin}`} target="_blank" rel="noopener noreferrer" className="text-steel hover:text-white transition-colors">
-                        <Linkedin size={20} />
-                    </a>
-                    <a href="/resume.pdf" className="text-steel hover:text-white transition-colors">
-                        <FileText size={20} />
+                    <a
+                        href="#contact"
+                        className="font-code text-xs px-4 py-2 bg-neon-blue/10 text-neon-blue border border-neon-blue/20 rounded hover:bg-neon-blue hover:text-obsidian transition-colors uppercase tracking-wider"
+                    >
+                        Execute Connection
                     </a>
                 </div>
 
@@ -85,11 +77,18 @@ export function Navbar() {
                                 key={link.name}
                                 href={link.href}
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="font-code text-lg text-steel hover:text-neon-blue"
+                                className="font-code text-lg text-steel hover:text-neon-blue py-2 border-b border-white/5"
                             >
                                 {link.name}
                             </a>
                         ))}
+                        <a
+                            href="#contact"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="font-code text-lg text-neon-blue py-2"
+                        >
+                            Contact
+                        </a>
                     </div>
                 </div>
             )}
