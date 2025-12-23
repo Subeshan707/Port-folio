@@ -5,6 +5,7 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { Certificates } from "@/components/sections/Certificates";
 import { Contact } from "@/components/sections/Contact";
 import { Achievements } from "@/components/sections/Achievements";
 import { GitHubSection } from "@/components/sections/GitHubSection";
@@ -23,6 +24,9 @@ export default function Home() {
       </div>
       <div id="skills" className="scroll-mt-20">
         <Skills />
+      </div>
+      <div id="certifications" className="scroll-mt-20">
+        <Certificates />
       </div>
       <div id="achievements" className="scroll-mt-20">
         <Achievements />

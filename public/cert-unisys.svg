@@ -1,0 +1,8 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#f8f9fa"/>
+  <rect x="50" y="50" width="700" height="500" fill="white" stroke="#d90429" stroke-width="5"/>
+  <text x="400" y="150" font-family="Arial" font-size="30" text-anchor="middle" fill="#333">Certificate of Recognition</text>
+  <text x="400" y="250" font-family="Arial" font-size="24" text-anchor="middle" fill="#d90429">Unisys Innovation Program</text>
+  <text x="400" y="300" font-family="Arial" font-size="18" text-anchor="middle" fill="#555">Pre-Finalist - Quantum & ML</text>
+  <text x="400" y="400" font-family="Arial" font-size="20" text-anchor="middle" fill="#333">Awarded to: Subeshan Cobalakirouchenin</text>
+</svg>

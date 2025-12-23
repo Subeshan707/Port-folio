@@ -133,5 +133,73 @@ export const RESUME_DATA = {
     { language: "English", level: "Fluent" },
     { language: "Tamil", level: "Native" }
   ],
+  certifications: {
+    featured: [
+      {
+        title: "AI-ML Virtual Internship",
+        issuer: "AICTE – EduSkills – Google",
+        period: "July – Sep 2025",
+        description: "Government-recognized internship focusing on applied machine learning, neural networks, and real-world AI deployment.",
+        highlights: ["Google Supported", "Deep Learning", "Verified"],
+        image: "/cert-aiml.svg",
+        link: "#"
+      },
+      {
+        title: "Web Development Internship",
+        issuer: "Altruisty Innovation Pvt Ltd",
+        period: "July – Aug 2025",
+        description: "Contributed to frontend architecture and web systems, optimizing performance for client-facing applications.",
+        highlights: ["Frontend Arch", "System Opt", "Full-Stack"],
+        image: "/cert-webdev.svg",
+        link: "#"
+      },
+      {
+        title: "Unisys Innovation Program",
+        issuer: "Unisys (Pre-Finalist)",
+        period: "2025",
+        description: "Selected as Pre-Finalist for innovative Quantum & ML project among thousands of entries.",
+        highlights: ["Top Percentile", "Quantum ML", "Innovation"],
+        image: "/cert-unisys.svg",
+        link: "#"
+      },
+      {
+        title: "Data Analytics & Cybersecurity",
+        issuer: "TATA (Forage)",
+        period: "2024",
+        description: "Completed job simulations for GenAI powered Data Analytics and Cybersecurity Analyst roles.",
+        highlights: ["GenAI", "Cybersecurity", "Enterprise Data"],
+        image: "/cert-tata.svg",
+        link: "#"
+      },
+      {
+        title: "Generative AI Fundamentals",
+        issuer: "Microsoft",
+        period: "2024",
+        description: "Certified in building and designing Machine Learning solutions and Generative AI foundations.",
+        highlights: ["Generative AI", "ML Design", "Azure"],
+        image: "/cert-microsoft.svg",
+        link: "#"
+      }
+    ],
+    learning: [
+      {
+        provider: "Cisco Networking Academy",
+        courses: ["Ethical Hacker", "Introduction to Cybersecurity"]
+      },
+      {
+        provider: "HP LIFE",
+        courses: ["AI for Business Professionals"]
+      },
+      {
+        provider: "Udemy & Online",
+        courses: ["Python & Flask Practice", "Full Stack Web Development", "TensorFlow: Basic to Advanced"]
+      }
+    ],
+    competitive: [
+      "Solved 300+ challenges on SkillRack (Python, C, SQL)",
+      "Active Participant in Unstop Coding Events",
+      "Competitive Programming profiles on LeetCode & HackerRank"
+    ]
+  },
   interests: ["Open Source Contribution", "Competitive Programming", "AI Research", "Hackathons"]
 };

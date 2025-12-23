@@ -45,3 +45,39 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-steel);
 }
+
+/* Skills Section Mobile Responsiveness */
+.skills-spline-container {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  width: 100%;
+  height: 100%;
+}
+
+/* Desktop: let Spline handle sizing naturally */
+@media (min-width: 769px) {
+  .skills-spline-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+/* Mobile: ensure proper sizing */
+@media (max-width: 768px) {
+  .skills-spline-container {
+    perspective: 800px;
+  }
+  
+  .skills-spline-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+    max-width: 100vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-spline-container {
+    perspective: 600px;
+  }
+}
