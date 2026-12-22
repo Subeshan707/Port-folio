@@ -5,6 +5,8 @@
   --color-paper-2: #ded8cb;
   --color-ink: #0e0e0e;
   --color-signal: #ff4f1f;
+  /* Deeper orange for small text on the light background (4.2:1 vs 2.7:1); bright orange stays for large type and dark sections */
+  --color-signal-deep: #c2410c;
   --color-muted: #77736a;
   --font-display: var(--font-anton);
   --font-serif: var(--font-instrument);

@@ -103,7 +103,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
           <div className="mt-10 grid gap-8 md:grid-cols-12">
             <p className="cs-fade font-serif text-2xl italic leading-snug md:col-span-7 md:text-3xl">{p.blurb}</p>
             <div className="cs-fade flex flex-col gap-4 md:col-span-4 md:col-start-9">
-              {p.context && <p className="font-mono text-[11px] uppercase tracking-widest text-signal">{p.context}</p>}
+              {p.context && <p className="font-mono text-[11px] uppercase tracking-widest text-signal-deep">{p.context}</p>}
               <ul className="flex flex-wrap gap-2">
                 {p.tags.map((t) => (
                   <li key={t} className="rounded-full border border-ink/30 px-3 py-1 font-mono text-[11px] uppercase tracking-wider">

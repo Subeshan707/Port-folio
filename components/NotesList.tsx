@@ -93,7 +93,7 @@ export default function NotesList({ notes, variant }: { notes: Note[]; variant: 
                 <span className="relative flex flex-wrap gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-widest text-muted transition-colors group-hover:text-paper/60 md:col-span-3 md:flex-col md:items-end md:text-right">
                   <span>{noteDate.format(new Date(n.date))}</span>
                   <span>{n.read} min read</span>
-                  <span className="text-signal">{n.tags.slice(0, 2).join(" · ")}</span>
+                  <span className="text-signal-deep group-hover:text-signal group-focus-visible:text-signal">{n.tags.slice(0, 2).join(" · ")}</span>
                 </span>
               </Link>
             </li>

@@ -113,7 +113,7 @@ export default function Work({ repoCount }: { repoCount: number }) {
         </span>
         <div className="relative flex items-end justify-between gap-6">
           <h2 className="font-display text-[clamp(4rem,16vw,15rem)] uppercase leading-[0.8]">
-            Work<sup className="ml-2 align-top font-mono text-sm tracking-normal text-signal md:text-lg">({String(projects.length).padStart(2, "0")})</sup>
+            Work<sup className="ml-2 align-top font-mono text-sm tracking-normal text-signal-deep md:text-lg">({String(projects.length).padStart(2, "0")})</sup>
           </h2>
           <p className="mb-2 hidden max-w-xs font-serif text-2xl italic leading-tight md:block">
             Things I&apos;ve designed, trained, built and shipped.

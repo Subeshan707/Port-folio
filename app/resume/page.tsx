@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 const H = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mb-4 border-b border-ink/20 pb-2 font-mono text-[11px] uppercase tracking-widest text-signal print:mb-2 print:text-ink">{children}</h2>
+  <h2 className="mb-4 border-b border-ink/20 pb-2 font-mono text-[11px] uppercase tracking-widest text-signal-deep print:mb-2 print:text-ink">{children}</h2>
 );
 
 const Row = ({ left, right }: { left: React.ReactNode; right?: React.ReactNode }) => (

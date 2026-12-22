@@ -4,10 +4,10 @@ import Link from "next/link";
 // Site styles for every element the notes' Markdown produces
 const components: MDXComponents = {
   h2: (props) => <h2 className="mb-5 mt-14 font-display text-[clamp(2rem,4vw,3rem)] uppercase leading-[0.95]" {...props} />,
-  h3: (props) => <h3 className="mb-3 mt-10 font-mono text-xs uppercase tracking-widest text-signal" {...props} />,
+  h3: (props) => <h3 className="mb-3 mt-10 font-mono text-xs uppercase tracking-widest text-signal-deep" {...props} />,
   p: (props) => <p className="my-5 text-lg leading-[1.75] text-ink/85" {...props} />,
   ul: (props) => <ul className="my-5 list-none space-y-3 pl-0 text-lg leading-[1.7] text-ink/85" {...props} />,
-  ol: (props) => <ol className="my-5 list-decimal space-y-3 pl-6 text-lg leading-[1.7] text-ink/85 marker:font-mono marker:text-sm marker:text-signal" {...props} />,
+  ol: (props) => <ol className="my-5 list-decimal space-y-3 pl-6 text-lg leading-[1.7] text-ink/85 marker:font-mono marker:text-sm marker:text-signal-deep" {...props} />,
   li: (props) => <li className="relative pl-6 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-3 before:bg-signal [ol>&]:pl-1 [ol>&]:before:hidden" {...props} />,
   strong: (props) => <strong className="font-semibold text-ink" {...props} />,
   em: (props) => <em className="font-serif text-[1.15em] italic" {...props} />,
@@ -21,9 +21,9 @@ const components: MDXComponents = {
   hr: () => <hr className="my-12 border-ink/15" />,
   a: ({ href = "", ...props }) =>
     href.startsWith("/") ? (
-      <Link href={href} className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-signal" {...props} />
+      <Link href={href} className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-signal-deep" {...props} />
     ) : (
-      <a href={href} target="_blank" rel="noreferrer" className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-signal" {...props} />
+      <a href={href} target="_blank" rel="noreferrer" className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-signal-deep" {...props} />
     ),
 };
 
