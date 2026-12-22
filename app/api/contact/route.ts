@@ -34,7 +34,7 @@ function emailHtml(name: string, email: string, message: string) {
     </a>
   </td></tr>
   <tr><td style="padding:16px 32px;background:#161616;font-family:'Courier New',monospace;font-size:11px;letter-spacing:1px;color:#8d887e;">
-    ${esc(when)} IST · sent from subeshan.vercel.app
+    ${esc(when)} IST · sent from <a href="https://subeshan.vercel.app" style="color:#ff4f1f;text-decoration:none;">subeshan.vercel.app</a>
   </td></tr>
 </table>
 </td></tr></table></body></html>`;
