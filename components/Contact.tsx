@@ -52,7 +52,7 @@ export default function Contact() {
       <div className="ct-inner flex flex-col md:min-h-svh justify-between px-6 pb-6 pt-28">
         <div>
           <div className="flex items-start justify-between gap-6">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-paper/50">(07) — Contact</p>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-paper/50">(08) — Contact</p>
             <p className="max-w-xs text-right font-serif text-2xl italic leading-tight text-paper/70 md:text-3xl">
               Have an idea, an internship or a hackathon team?
             </p>

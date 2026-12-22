@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NotFoundView from "@/components/NotFoundView";
+import PageTransition from "@/components/PageTransition";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
-  return <NotFoundView />;
+  return (
+    <PageTransition>
+      <NotFoundView />
+    </PageTransition>
+  );
 }

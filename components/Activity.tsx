@@ -7,13 +7,21 @@ import { useGSAP } from "@gsap/react";
 import { profile } from "@/lib/data";
 import type { GitHubStats } from "@/lib/github";
 import type { LeetCodeStats } from "@/lib/leetcode";
+import type { Contributions } from "@/lib/contributions";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 // Fixed time zone so server and client format dates identically (no hydration mismatch)
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+const monthFmt = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
+const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-export default function Activity({ github, leetcode }: { github: GitHubStats; leetcode: LeetCodeStats | null }) {
+// Heatmap shades on the ink background: empty → full signal orange
+const levelColor = ["rgba(236,232,223,0.08)", "rgba(255,79,31,0.3)", "rgba(255,79,31,0.55)", "rgba(255,79,31,0.8)", "#ff4f1f"];
+
+type Props = { github: GitHubStats; leetcode: LeetCodeStats | null; contributions: Contributions | null };
+
+export default function Activity({ github, leetcode, contributions }: Props) {
   const root = useRef<HTMLElement>(null);
   const maxLang = Math.max(1, ...github.languages.map((l) => l.count));
 
@@ -51,6 +59,12 @@ export default function Activity({ github, leetcode }: { github: GitHubStats; le
             { scaleX: 1, ease: "none", scrollTrigger: { trigger: bar, start: "top 95%", end: `top ${60 - (i % 4) * 6}%`, scrub: true } }
           );
         });
+        // Heatmap fills in week by week, left to right, as it scrolls into view
+        gsap.fromTo(
+          ".a-week",
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, stagger: 0.012, ease: "power2.out", duration: 0.5, scrollTrigger: { trigger: ".a-heat", start: "top 85%" } }
+        );
         gsap.utils.toArray<HTMLElement>(".a-row").forEach((row, i) => {
           gsap.from(row, { x: i % 2 ? 60 : -60, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: row, start: "top 92%" } });
         });
@@ -88,6 +102,52 @@ export default function Activity({ github, leetcode }: { github: GitHubStats; le
             </li>
           ))}
         </ul>
+
+        {/* Contribution calendar */}
+        {contributions && (
+          <div className="mt-20">
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+              <h3 className="font-mono text-[11px] uppercase tracking-widest text-paper/50">
+                <span className="text-paper">{contributions.total}</span> GitHub contributions · last 12 months
+              </h3>
+              <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-paper/40" aria-hidden>
+                Less
+                {levelColor.map((c) => (
+                  <span key={c} className="h-2.5 w-2.5 rounded-[2px]" style={{ background: c }} />
+                ))}
+                More
+              </span>
+            </div>
+            {/* Scrolls sideways on phones, newest weeks first in view */}
+            <div className="a-heat -mx-6 overflow-x-auto px-6 pb-2 [direction:rtl] [scrollbar-width:thin] md:mx-0 md:overflow-visible md:px-0 md:[direction:ltr]">
+              <div className="inline-flex gap-[3px] [direction:ltr] md:flex md:w-full" role="img" aria-label={`${contributions.total} GitHub contributions in the last 12 months`}>
+                {contributions.weeks.map((week, w) => {
+                  const first = week.find(Boolean);
+                  const showMonth = first && (w === 0 || first.date.slice(8) <= "07");
+                  return (
+                    <div key={w} className="a-week relative flex flex-col gap-[3px] pt-5 md:flex-1">
+                      <span className="absolute left-0 top-0 whitespace-nowrap font-mono text-[10px] uppercase leading-none text-paper/40">
+                        {showMonth ? monthFmt.format(new Date(first.date)) : ""}
+                      </span>
+                      {week.map((d, i) =>
+                        d ? (
+                          <span
+                            key={i}
+                            title={`${d.count} contribution${d.count === 1 ? "" : "s"} on ${dayFmt.format(new Date(d.date))}`}
+                            className="h-[11px] w-[11px] rounded-[2px] md:aspect-square md:h-auto md:w-full"
+                            style={{ background: levelColor[d.level] ?? levelColor[0] }}
+                          />
+                        ) : (
+                          <span key={i} className="h-[11px] w-[11px] md:aspect-square md:h-auto md:w-full" />
+                        )
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="mt-20 grid gap-16 lg:grid-cols-12">
           {/* Languages */}

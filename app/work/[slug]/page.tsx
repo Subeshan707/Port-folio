@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CaseStudy from "@/components/CaseStudy";
-import { getProject, projects } from "@/lib/data";
+import PageTransition from "@/components/PageTransition";
+import JsonLd from "@/components/JsonLd";
+import { siteUrl } from "@/lib/site";
+import { getProject, profile, projects } from "@/lib/data";
 
 // Pre-render every case study at build time (unknown slugs hit notFound() below)
 export function generateStaticParams() {
@@ -28,5 +31,25 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
 
-  return <CaseStudy project={project} index={index} total={projects.length} next={next} />;
+  return (
+    <PageTransition>
+      <div>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "SoftwareSourceCode",
+            name: project.title,
+            description: project.blurb,
+            codeRepository: `${profile.github}/${project.repo}`,
+            programmingLanguage: project.tags,
+            dateCreated: String(project.year),
+            author: { "@type": "Person", name: profile.name, url: siteUrl },
+            url: `${siteUrl}/work/${project.slug}`,
+            image: `${siteUrl}/work/${project.slug}/opengraph-image`,
+          }}
+        />
+        <CaseStudy project={project} index={index} total={projects.length} next={next} />
+      </div>
+    </PageTransition>
+  );
 }

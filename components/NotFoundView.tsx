@@ -51,10 +51,10 @@ export default function NotFoundView() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <p className="nf-fade max-w-md font-serif text-3xl italic leading-tight">This page wandered off. The work is still here, though.</p>
         <div className="nf-fade flex flex-wrap gap-3 font-mono text-[11px] uppercase tracking-widest">
-          <Link href="/" className="rounded-full bg-ink px-6 py-3 text-paper transition-colors hover:bg-signal hover:text-ink">
+          <Link href="/" transitionTypes={["nav-back"]} className="rounded-full bg-ink px-6 py-3 text-paper transition-colors hover:bg-signal hover:text-ink">
             ← Home
           </Link>
-          <Link href="/#work" className="rounded-full border border-ink px-6 py-3 transition-colors hover:bg-ink hover:text-paper">
+          <Link href="/#work" transitionTypes={["nav-back"]} className="rounded-full border border-ink px-6 py-3 transition-colors hover:bg-ink hover:text-paper">
             See the work
           </Link>
         </div>

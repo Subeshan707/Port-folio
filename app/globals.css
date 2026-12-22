@@ -28,15 +28,18 @@ body {
   color: #0e0e0e;
 }
 
-/* Visible keyboard focus everywhere (mouse clicks don't trigger :focus-visible) */
-:focus-visible {
-  outline: 2px solid #ff4f1f;
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-/* Sections that only receive focus from the skip link / anchor scroll */
-[tabindex="-1"]:focus-visible {
-  outline: none;
+/* Visible keyboard focus everywhere (mouse clicks don't trigger :focus-visible).
+   In the base layer so per-element utilities (e.g. outline-none on inputs) can override it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid #ff4f1f;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  /* Sections that only receive focus from the skip link / anchor scroll */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
 }
 
 @media print {
@@ -54,6 +57,60 @@ body {
   }
   @page {
     margin: 14mm;
+  }
+}
+
+/* ── Page transitions (React <ViewTransition>, see components/PageTransition.tsx) ──
+   Forward (into a case study / note / résumé): the old page sinks back and darkens while
+   the new one wipes up over it like a curtain. Back: the reverse direction. */
+::view-transition {
+  pointer-events: none; /* clicks during the animation reach the live page */
+}
+::view-transition-group(*) {
+  animation-duration: 0.75s;
+}
+::view-transition-old(.page-forward) {
+  animation: 0.7s cubic-bezier(0.7, 0, 0.2, 1) both vt-sink-up;
+}
+::view-transition-new(.page-forward) {
+  animation: 0.8s cubic-bezier(0.7, 0, 0.2, 1) both vt-wipe-up;
+}
+::view-transition-old(.page-back) {
+  animation: 0.7s cubic-bezier(0.7, 0, 0.2, 1) both vt-sink-down;
+}
+::view-transition-new(.page-back) {
+  animation: 0.8s cubic-bezier(0.7, 0, 0.2, 1) both vt-wipe-down;
+}
+@keyframes vt-sink-up {
+  to {
+    transform: translateY(-10vh) scale(0.96);
+    filter: brightness(0.45);
+  }
+}
+@keyframes vt-sink-down {
+  to {
+    transform: translateY(10vh) scale(0.96);
+    filter: brightness(0.45);
+  }
+}
+@keyframes vt-wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(12vh);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes vt-wipe-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-12vh);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
   }
 }
 

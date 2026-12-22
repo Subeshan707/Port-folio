@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "lenis/dist/lenis.css";
 import Cursor from "@/components/Cursor";
 import Nav from "@/components/Nav";
+import CommandMenu from "@/components/CommandMenu";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { profile } from "@/lib/data";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Cursor />
         <Nav />
+        <CommandMenu />
         <SmoothScroll>{children}</SmoothScroll>
         <Analytics />
         <SpeedInsights />

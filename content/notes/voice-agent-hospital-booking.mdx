@@ -1,0 +1,46 @@
+Booking a hospital appointment usually means waiting on hold or filling in a long form, and every change means starting again. For the [AI Voice Appointment Booking](/work/ai-voice-appointment-booking) project I wanted the patient to just *say* what they need: book, move or cancel. Everything after the call should happen on its own.
+
+## The pieces
+
+- **Vapi** runs the voice agent: speech recognition, the conversation itself and speech synthesis, all in the browser.
+- **n8n** is the glue. It receives what happened on the call and decides what to do with it.
+- **Node.js + Express** is a small backend with login, registration and an appointments API.
+- **MySQL** stores users and appointments.
+- **React + Tailwind CSS** for a calm, hospital-themed interface.
+
+## What happens on a call
+
+1. The patient registers or logs in. Express checks the credentials against MySQL and issues a JWT.
+2. They land on the agent page and press **Start Voice**. The Vapi agent takes over.
+3. They talk naturally: *"I'd like to see a cardiologist next Tuesday morning."* The agent collects the details it needs for the booking.
+4. When the call ends, the conversation data is posted to an **n8n webhook**.
+5. The n8n workflow calls the backend API, which stores the appointment in MySQL.
+6. n8n sends the patient a **confirmation email**.
+
+> The voice agent never writes to the database directly. It only talks; the workflow does the work.
+
+## Why put n8n in the middle
+
+Keeping the voice agent and the backend apart made each one simpler. The agent only has to hold a good conversation. The backend only exposes plain, authenticated endpoints. The workflow in between is visual, so changing what happens after a call (adding the email step, for example) didn't touch either side.
+
+## The data model
+
+Two tables are enough. `users` holds the account. `appointments` links to a user and stores the appointment time, a status that starts as `pending`, and the raw `conversation_data` as JSON. Keeping the full conversation means the details are never lost, even if a field wasn't extracted perfectly the first time.
+
+```sql
+CREATE TABLE appointments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  conversation_data JSON,
+  appointment_date DATETIME,
+  status VARCHAR(50) DEFAULT 'pending',
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+```
+
+## Takeaways
+
+- Voice is a great front door, but the reliability comes from the boring parts: authentication, a clear API and a stored record of every conversation.
+- Workflow tools like n8n are a fast way to connect AI services to a real backend without writing glue code for every step.
+
+The code is on [GitHub](https://github.com/Subeshan707/voice_appoinment_ai).

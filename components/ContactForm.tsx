@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "@/lib/data";
 
-type Status = "idle" | "sending" | "sent" | "error" | "unavailable";
+type Status = "idle" | "sending" | "sent" | "error" | "unavailable" | "limited" | "links";
 
 const field =
   "w-full border-0 border-b border-paper/25 bg-transparent py-3 text-lg text-paper outline-none transition-colors placeholder:text-paper/35 focus:border-signal";
@@ -42,26 +42,36 @@ async function postFormSubmit(target: string, data: Record<string, string>): Pro
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  // When the form appeared: the server ignores messages "written" in under 3 seconds (bots)
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const elapsed = Date.now() - shownAt.current;
     setStatus("sending");
     try {
       // 1) Own API route (Resend), used when RESEND_API_KEY is configured on Vercel
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, elapsed }),
       });
       let ok = res.ok;
       // 2) Not configured: deliver through FormSubmit straight from the browser (no keys needed)
-      if (res.status === 503) ok = await sendViaFormSubmit(data);
+      if (res.status === 503) ok = elapsed < 3000 || (await sendViaFormSubmit(data));
 
       if (ok) {
         form.reset();
         setStatus("sent");
+      } else if (res.status === 429) {
+        setStatus("limited");
+      } else if (res.status === 400 && (await res.json().catch(() => ({}))).error === "too_many_links") {
+        setStatus("links");
       } else {
         setStatus(res.status === 503 ? "unavailable" : "error");
       }
@@ -100,6 +110,8 @@ export default function ContactForm() {
         <p role="status" aria-live="polite" className="font-mono text-[11px] uppercase tracking-widest text-paper/60">
           {status === "sent" && "Thanks — I'll reply soon."}
           {status === "error" && "Something went wrong. Please try again."}
+          {status === "limited" && "Too many messages. Please try again in a few minutes."}
+          {status === "links" && "Please include fewer links."}
           {status === "unavailable" && (
             <>
               Couldn&apos;t send right now — email{" "}

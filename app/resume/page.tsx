@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { profile, about, projects, journey, certifications, skillRows } from "@/lib/data";
+import { profile, projects, resume, achievements, certifications } from "@/lib/data";
 import PrintButton from "@/components/PrintButton";
+import PageTransition from "@/components/PageTransition";
+import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Résumé",
@@ -12,33 +14,35 @@ export const metadata: Metadata = {
 const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 const H = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mb-4 border-b border-ink/20 pb-2 font-mono text-[11px] uppercase tracking-widest text-signal print:text-ink">{children}</h2>
+  <h2 className="mb-4 border-b border-ink/20 pb-2 font-mono text-[11px] uppercase tracking-widest text-signal print:mb-2 print:text-ink">{children}</h2>
+);
+
+const Row = ({ left, right }: { left: React.ReactNode; right?: React.ReactNode }) => (
+  <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
+    <p className="font-semibold">{left}</p>
+    {right && <p className="font-mono text-xs text-muted">{right}</p>}
+  </div>
 );
 
 export default function Resume() {
-  const experience = journey.filter((j) => !j.title.startsWith("B.Tech"));
-  const skills = [
-    { label: "Web", items: skillRows[0] },
-    { label: "AI / Data", items: skillRows[1] },
-    { label: "Mobile, cloud & tools", items: skillRows[2] },
-  ];
+  const featured = resume.featured.map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
+  const others = projects.filter((p) => !resume.featured.includes(p.slug));
 
   return (
+    <PageTransition>
     <main id="main" className="min-h-svh bg-paper-2 px-4 pb-20 pt-24 print:bg-white print:p-0">
       <div className="mx-auto mb-6 flex max-w-[52rem] items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest print:hidden">
-        <Link href="/" className="text-muted transition-colors hover:text-ink">
+        <Link href="/" transitionTypes={["nav-back"]} className="text-muted transition-colors hover:text-ink">
           ← Back to portfolio
         </Link>
         <PrintButton />
       </div>
 
-      <article className="mx-auto max-w-[52rem] bg-paper p-8 shadow-[0_30px_80px_-30px_rgba(0,0,0,.35)] md:p-14 print:max-w-none print:bg-white print:p-0 print:shadow-none">
-        <header className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-ink pb-6">
-          <div>
-            <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] uppercase leading-[0.9]">{profile.name}</h1>
-            <p className="mt-2 font-serif text-2xl italic">{profile.role}</p>
-          </div>
-          <ul className="space-y-1 font-mono text-[11px] tracking-wide">
+      <article className="mx-auto max-w-[52rem] bg-paper p-8 text-[15px] shadow-[0_30px_80px_-30px_rgba(0,0,0,.35)] md:p-14 print:max-w-none print:bg-white print:p-0 print:text-[13px] print:shadow-none">
+        <header className="border-b-2 border-ink pb-6">
+          <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] uppercase leading-[0.9]">{profile.name}</h1>
+          <p className="mt-2 font-serif text-2xl italic">{profile.role}</p>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] tracking-wide">
             <li>{profile.location}</li>
             <li>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -49,66 +53,90 @@ export default function Resume() {
             <li>
               <a href={profile.linkedin}>{strip(profile.linkedin)}</a>
             </li>
+            <li>
+              <a href={siteUrl}>{strip(siteUrl)}</a>
+            </li>
           </ul>
         </header>
 
-        <section className="mt-8">
-          <H>Profile</H>
-          <p className="text-[15px] leading-relaxed">{about}</p>
+        <section className="mt-7">
+          <H>Summary</H>
+          <p className="leading-relaxed">{resume.summary}</p>
         </section>
 
-        <section className="mt-8 break-inside-avoid">
+        <section className="mt-7">
           <H>Education</H>
-          <div className="flex flex-wrap justify-between gap-2">
-            <p className="font-semibold">B.Tech, Information Technology</p>
-            <p className="font-mono text-xs text-muted">{journey[0].when}</p>
-          </div>
-          <p className="text-[15px]">{journey[0].org}</p>
-        </section>
-
-        <section className="mt-8">
-          <H>Experience &amp; achievements</H>
           <ul className="space-y-4">
-            {experience.map((e) => (
-              <li key={e.title} className="break-inside-avoid">
-                <div className="flex flex-wrap justify-between gap-2">
-                  <p className="font-semibold">
-                    {e.title} <span className="font-normal text-muted">· {e.org}</span>
-                  </p>
-                  <p className="font-mono text-xs text-muted">{e.when}</p>
-                </div>
-                <p className="text-[15px] leading-relaxed">{e.detail}</p>
+            {resume.education.map((e) => (
+              <li key={e.school} className="break-inside-avoid">
+                <Row
+                  left={
+                    <>
+                      {e.school} <span className="font-normal text-muted">· {e.degree}</span>
+                    </>
+                  }
+                  right={e.when}
+                />
+                <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                  {e.notes.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="mt-8">
-          <H>Selected projects</H>
-          <ul className="space-y-4">
-            {projects.map((p) => (
+        <section className="mt-7">
+          <H>Projects</H>
+          <ul className="space-y-5">
+            {featured.map((p) => (
               <li key={p.slug} className="break-inside-avoid">
-                <div className="flex flex-wrap justify-between gap-2">
-                  <p className="font-semibold">
-                    {p.title}
-                    {p.context && <span className="font-normal text-muted"> · {p.context}</span>}
-                  </p>
-                  <p className="font-mono text-xs text-muted">
-                    {p.year} · {strip(`${profile.github}/${p.repo}`)}
-                  </p>
-                </div>
-                <p className="text-[15px] leading-relaxed">{p.blurb}</p>
-                <p className="mt-1 font-mono text-[11px] text-muted">{p.tags.join(" · ")}</p>
+                <Row
+                  left={
+                    <>
+                      {p.title} <span className="font-normal text-muted">· {p.categories.join(" / ")}</span>
+                    </>
+                  }
+                  right={p.context?.split("·").pop()?.trim() ?? p.year}
+                />
+                <ul className="mt-1 list-disc space-y-0.5 pl-5 leading-relaxed">
+                  {p.approach.slice(0, 4).map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+                <p className="mt-1 font-mono text-[11px] text-muted">
+                  {p.stack.map((s) => s.tech).join(" · ")} · {strip(`${profile.github}/${p.repo}`)}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 font-semibold">More projects</p>
+          <ul className="mt-1 space-y-1">
+            {others.map((p) => (
+              <li key={p.slug} className="break-inside-avoid">
+                <span className="font-semibold">{p.title}</span> <span className="text-muted">({p.year})</span> — {p.blurb}
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="mt-8 break-inside-avoid">
-          <H>Skills</H>
-          <dl className="space-y-2 text-[15px]">
-            {skills.map((s) => (
-              <div key={s.label} className="grid gap-1 sm:grid-cols-[11rem_1fr]">
+        <section className="mt-7 break-inside-avoid">
+          <H>Achievements</H>
+          <ul className="list-disc space-y-1 pl-5">
+            {achievements.map((a) => (
+              <li key={a.name}>
+                <span className="font-semibold">{a.name}</span> — {a.result}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-7 break-inside-avoid">
+          <H>Technical skills</H>
+          <dl className="space-y-1.5">
+            {resume.skills.map((s) => (
+              <div key={s.label} className="grid gap-1 sm:grid-cols-[10rem_1fr]">
                 <dt className="font-semibold">{s.label}</dt>
                 <dd>{s.items.join(", ")}</dd>
               </div>
@@ -116,17 +144,18 @@ export default function Resume() {
           </dl>
         </section>
 
-        <section className="mt-8 break-inside-avoid">
+        <section className="mt-7 break-inside-avoid">
           <H>Certifications</H>
-          <ul className="space-y-1 text-[15px]">
+          <ul className="grid list-disc gap-x-8 gap-y-1 pl-5 sm:grid-cols-2">
             {certifications.map((c) => (
               <li key={c.name}>
-                <span className="font-semibold">{c.name}</span> <span className="text-muted">· {c.issuer}</span>
+                <span className="font-semibold">{c.issuer}</span> — {c.name}
               </li>
             ))}
           </ul>
         </section>
       </article>
     </main>
+    </PageTransition>
   );
 }

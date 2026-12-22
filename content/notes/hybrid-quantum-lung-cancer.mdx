@@ -1,0 +1,40 @@
+Reading CT scans for early signs of lung cancer is slow, specialist work. For the [Quantum-Inspired Lung-Cancer Detection](/work/quantum-lung-cancer-detection) project I built a model that combines a classical convolutional network with quantum circuit layers, then wrapped it in a web app a clinician could actually use.
+
+## Why a hybrid model
+
+Today's quantum hardware and simulators can only handle small circuits, so a fully quantum image model isn't practical. A **hybrid** model splits the work:
+
+- A classical network does what it's good at: turning a large CT image into a compact set of features.
+- A small **variational quantum circuit**, built with PennyLane, processes those features before the final classification.
+
+PennyLane plugs into PyTorch, so the quantum layer trains with the same optimiser and backpropagation as the rest of the network.
+
+## The pipeline
+
+1. **Feature extraction with ResNet-18.** A pretrained ResNet-18 (transfer learning) gives strong image features without training from scratch on a small medical dataset.
+2. **Quantum layers.** The features are encoded into a PennyLane circuit whose trainable parameters are learned together with the classical weights.
+3. **Classification head.** The circuit's outputs feed the final prediction, with a confidence score.
+
+## Making training honest
+
+Medical datasets are rarely balanced: healthy scans usually far outnumber the rest, so a model can look accurate while missing the cases that matter. Two things helped:
+
+- **Sampling strategies** so each training batch sees the minority classes often enough.
+- **Early stopping**, which ends training when validation performance stops improving, so the model doesn't memorise the training set.
+
+> In evaluation, the hybrid model beat the baseline models by 12–22% in accuracy and mAP.
+
+## From model to tool
+
+A model in a notebook doesn't help anyone, so it ships inside a **Flask** application:
+
+- Secure authentication, so patient data stays behind a login.
+- REST APIs for real-time diagnosis on an uploaded scan (JPEG, PNG or DICOM).
+- Every prediction stored in **MySQL**, with history, statistics and PDF/CSV export.
+
+## Takeaways
+
+- Quantum layers are worth trying as one component of a strong classical model, not as a replacement for it.
+- On medical data, handling imbalance and validating carefully matter as much as the architecture.
+
+The code is on [GitHub](https://github.com/Subeshan707/Quantum-Inspired-Lung-Cancer-Detection).

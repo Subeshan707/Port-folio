@@ -82,7 +82,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
         {/* Hero */}
         <section className="cs-hero relative overflow-hidden bg-paper px-6 pb-20 pt-28 md:pb-28 md:pt-36">
           <div className="cs-fade flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-muted">
-            <Link href="/#work" className="transition-colors hover:text-ink">
+            <Link href="/#work" transitionTypes={["nav-back"]} className="transition-colors hover:text-ink">
               ← All work
             </Link>
             <span>
@@ -241,7 +241,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
 
         {/* Next project */}
         <section className="cs-next relative overflow-hidden bg-paper">
-          <Link href={`/work/${next.slug}`} className="group block px-6 py-24 focus-visible:outline-offset-[-8px] md:py-36">
+          <Link href={`/work/${next.slug}`} transitionTypes={["nav-forward"]} className="group block px-6 py-24 focus-visible:outline-offset-[-8px] md:py-36">
             <span className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-700 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-y-100" style={{ background: next.accent }} />
             <p className="relative font-mono text-[11px] uppercase tracking-widest text-muted group-hover:text-ink">Next project →</p>
             <p className="cs-next-title relative mt-4 whitespace-nowrap font-display text-[clamp(3.5rem,13vw,13rem)] uppercase leading-none">
@@ -250,7 +250,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
           </Link>
           <div className="relative flex flex-wrap justify-between gap-4 border-t border-ink/15 px-6 py-6 font-mono text-[11px] uppercase tracking-widest text-muted">
             <span>© 2026 {profile.name}</span>
-            <Link href="/#contact" className="transition-colors hover:text-ink">
+            <Link href="/#contact" transitionTypes={["nav-back"]} className="transition-colors hover:text-ink">
               Get in touch →
             </Link>
           </div>

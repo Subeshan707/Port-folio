@@ -63,11 +63,25 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       return;
     }
     lenis.resize();
-    const target = window.location.hash ? document.querySelector(window.location.hash) : null;
-    if (target) lenis.scrollTo(target as HTMLElement, { immediate: true, force: true });
-    else lenis.scrollTo(0, { immediate: true, force: true });
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
+    const hash = window.location.hash;
+    const jump = () => {
+      const target = hash ? document.querySelector(hash) : null;
+      if (target) lenis.scrollTo(target as HTMLElement, { immediate: true, force: true });
+      else lenis.scrollTo(0, { immediate: true, force: true });
+    };
+    jump();
+    // Pinned sections add scroll space only once ScrollTrigger measures the new page:
+    // re-measure, then jump again so "/#contact" lands exactly on Contact.
+    const id = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      lenis.resize();
+      if (hash) jump();
+    });
+    const late = hash ? window.setTimeout(() => (ScrollTrigger.refresh(), lenis.resize(), jump()), 500) : 0;
+    return () => {
+      cancelAnimationFrame(id);
+      clearTimeout(late);
+    };
   }, [pathname]);
 
   return <>{children}</>;

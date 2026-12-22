@@ -2,7 +2,7 @@ export const profile = {
   name: "Subeshan Cobalakirouchenin",
   short: "Subeshan",
   role: "Web & AI Developer",
-  tagline: "Final-year IT student building full-stack apps, AI tools and quantum computing experiments. Always learning.",
+  tagline: "Final-year IT student building AI systems, full-stack apps and quantum computing experiments. 1st place at LEO Summit Hackathon 2026.",
   location: "Puducherry, India",
   education: "B.Tech Information Technology · Final year · Sri Manakula Vinayagar Engineering College",
   email: "subeshan2005@gmail.com",
@@ -19,19 +19,19 @@ export const profile = {
 };
 
 export const about =
-  "I'm an IT undergraduate who turns ideas into working products. I've built MERN chat apps, a quantum-inspired lung-cancer detector and a privacy-first phishing shield. Most of my work combines clean full-stack engineering with applied AI. I enjoy hackathons, open source, and the moment a prototype first works.";
+  "I'm an IT undergraduate who works across AI, quantum computing and full-stack development. I've built a hybrid quantum-classical lung-cancer detector that beats baseline models by 12–22%, an AI voice agent that books hospital appointments, and a privacy-first phishing shield. I compete in national hackathons, most recently taking 1st place at LEO Summit Hackathon 2026.";
 
 export const stats = [
   // value is the fallback; the live count from GitHub replaces it at build time
   { id: "repos", value: 26, suffix: "+", label: "Public repositories" },
-  { value: 1, suffix: "×", label: "Hackathon winner · Unisys UIP 16 pre-finalist" },
+  { value: 5, suffix: "", label: "National hackathons · 1st place at LEO Summit 2026" },
   { value: 10, suffix: "+", label: "AI-powered projects" },
 ];
 
 export const skillRows: string[][] = [
   ["React", "Next.js", "TypeScript", "JavaScript", "Node.js", "Express", "MongoDB", "Socket.IO", "Tailwind CSS", "HTML5", "CSS3"],
-  ["Python", "FastAPI", "Flask", "PyTorch", "TensorFlow", "scikit-learn", "YOLOv8", "LangChain", "PennyLane", "Pandas", "NumPy"],
-  ["Flutter", "Dart", "Firebase", "PostgreSQL", "MySQL", "AWS", "AWS Bedrock", "Ethical Hacking", "Cisco CCNA", "Vercel", "Render", "Git", "Java", "C", "Figma"],
+  ["Python", "FastAPI", "Flask", "PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "YOLOv8", "LangChain", "PennyLane", "Pandas", "NumPy"],
+  ["Flutter", "Dart", "Firebase", "MySQL", "PostgreSQL", "Vapi", "n8n", "Linux", "AWS", "AWS Bedrock", "Ethical Hacking", "Cisco CCNA", "Vercel", "Render", "Git", "Java", "C", "Figma"],
 ];
 
 export type Category = "AI" | "Web" | "Mobile";
@@ -92,33 +92,69 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "ai-voice-appointment-booking",
+    title: "AI Voice Appointment Booking",
+    repo: "voice_appoinment_ai",
+    year: 2025,
+    categories: ["AI", "Web"],
+    blurb: "A hospital voice agent that books, reschedules and cancels appointments through natural conversation, with n8n automating everything after the call.",
+    tags: ["React", "Node.js", "Vapi", "n8n", "MySQL"],
+    accent: "#10b981",
+    context: "Intelligent automation · Oct – Dec 2025",
+    overview: "Patients talk to an AI voice agent instead of filling in forms. It books, reschedules or cancels hospital appointments in natural language, and the conversation becomes a stored appointment and a confirmation email without anyone retyping it.",
+    problem: "Booking a hospital appointment usually means phone queues or long forms, every change means starting again, and front-desk staff then copy the details into their own system by hand.",
+    approach: [
+      "Patients register or log in; the Express backend validates credentials against MySQL.",
+      "After sign-in, a Start Voice button launches the Vapi voice agent in the browser.",
+      "The agent books, reschedules and cancels appointments through natural conversation.",
+      "When the call ends, the conversation data is sent to an n8n webhook.",
+      "n8n calls the backend API, which stores the appointment and the conversation in MySQL.",
+      "n8n then emails the patient an automatic confirmation.",
+    ],
+    features: ["Real-time voice booking with Vapi", "Book, reschedule and cancel by voice", "Login and registration with JWT", "n8n workflow automation", "Automatic email confirmations", "Hospital-themed responsive UI"],
+    stack: [
+      { layer: "Frontend", tech: "React.js, Tailwind CSS" },
+      { layer: "Backend", tech: "Node.js, Express.js" },
+      { layer: "Data", tech: "MySQL" },
+      { layer: "Voice AI", tech: "Vapi" },
+      { layer: "Automation", tech: "n8n" },
+    ],
+    results: [
+      { value: "3", label: "voice actions: book, reschedule, cancel" },
+      { value: "Auto", label: "confirmation email after every call" },
+      { value: "1 click", label: "to start talking" },
+    ],
+  },
+  {
     slug: "quantum-lung-cancer-detection",
     title: "Quantum Lung-Cancer Detection",
     repo: "Quantum-Inspired-Lung-Cancer-Detection",
     year: 2025,
     categories: ["AI", "Web"],
-    blurb: "Lung-cancer detection with a quantum-inspired AI model, plus a Flask web interface and doctor consultations.",
-    tags: ["PyTorch", "PennyLane", "Flask"],
+    blurb: "A hybrid quantum-classical network (PennyLane + ResNet-18) that detects lung cancer from CT scans, 12–22% better than baseline models, served through a Flask web app.",
+    tags: ["PyTorch", "PennyLane", "Flask", "MySQL"],
     accent: "#22d3ee",
-    overview: "A web application that uses a hybrid quantum-classical neural network, built with PennyLane and PyTorch, to detect lung cancer from CT scan images.",
+    overview: "A medical AI application that detects lung cancer from CT scans with a hybrid quantum-classical neural network built on PennyLane and ResNet-18. In evaluation it beat baseline models by 12–22% in accuracy and mAP.",
     problem: "Early detection of lung cancer depends on reading CT scans accurately. Clinicians need a fast, accessible tool that explains its confidence and keeps a record of every prediction.",
     approach: [
-      "Built the classifier on a ResNet backbone with transfer learning, adding quantum-inspired layers through PennyLane.",
+      "Designed a hybrid quantum-classical network: a ResNet-18 backbone with transfer learning, plus quantum layers built in PennyLane.",
+      "Handled class imbalance with sampling strategies and trained with early stopping.",
       "Added preprocessing that normalises and augments uploaded scans, with support for JPEG, PNG and DICOM.",
-      "Wrapped the model in a Flask web app with login and secure sessions.",
+      "Evaluated against baseline models: 12–22% better in accuracy and mAP.",
+      "Served the model through a Flask web app with secure authentication and REST APIs for real-time diagnosis.",
       "Stored patients' predictions in MySQL, with a full history, statistics and PDF/CSV export.",
     ],
     features: ["Hybrid quantum-classical model", "JPEG, PNG and DICOM uploads", "Confidence scores per prediction", "Prediction history and analytics", "PDF and CSV export", "Authenticated, privacy-focused design"],
     stack: [
       { layer: "ML", tech: "PyTorch, TorchVision, PennyLane" },
-      { layer: "Backend", tech: "Flask, Gunicorn" },
+      { layer: "Backend", tech: "Flask, REST APIs, Gunicorn" },
       { layer: "Data", tech: "MySQL" },
       { layer: "Frontend", tech: "HTML, CSS, JavaScript" },
     ],
     results: [
-      { value: "Hybrid", label: "quantum-classical model" },
+      { value: "12–22%", label: "better than baseline models" },
+      { value: "Hybrid", label: "quantum-classical network" },
       { value: "3", label: "image formats incl. DICOM" },
-      { value: "PDF/CSV", label: "report export" },
     ],
   },
   {
@@ -331,10 +367,10 @@ export type Milestone = { when: string; title: string; org: string; detail: stri
 
 export const journey: Milestone[] = [
   {
-    when: "Jan 2023 – Mar 2027",
+    when: "Aug 2023 – Present",
     title: "B.Tech, Information Technology",
     org: "Sri Manakula Vinayagar Engineering College",
-    detail: "Studying full-stack development, AI/ML, networking and quantum computing.",
+    detail: "CGPA 7.86/10. Coursework in database management systems, operating systems, computer networks, software engineering and web technologies.",
   },
   {
     when: "Jul – Aug 2025",
@@ -343,23 +379,78 @@ export const journey: Milestone[] = [
     detail: "Two-month web development role on the Altruisty team in Chennai.",
   },
   {
-    when: "Hackathons",
-    title: "1× Hackathon Winner",
-    org: "Hackathon",
-    detail: "Won a hackathon by building a working prototype within the event deadline.",
+    when: "2026",
+    title: "1st place · LEO Summit Hackathon",
+    org: "24-hour national hackathon",
+    detail: "Won first place in a 24-hour national hackathon.",
   },
   {
-    when: "Unisys",
-    title: "Unisys UIP 16 Pre-Finalist",
-    org: "Unisys Innovation Program",
-    detail: "Reached the pre-final round of the 16th Unisys Innovation Program.",
+    when: "2026",
+    title: "4th place · AI Ignite National Hackathon",
+    org: "National level",
+    detail: "Placed 4th nationally. The team's entry was VernaCure, a multilingual AI and blockchain InsurTech platform.",
+  },
+  {
+    when: "UIP 16",
+    title: "Pre-finalist · Unisys Innovation Program",
+    org: "Unisys",
+    detail: "Selected as a pre-finalist among hundreds of teams for an innovative technology solution.",
+  },
+  {
+    when: "Top 6",
+    title: "AI Agents Hackathon",
+    org: "Agent design and development",
+    detail: "Ranked in the top 6 for agent design and development.",
+  },
+  {
+    when: "Finalist",
+    title: "Xyntra Hackathon",
+    org: "Full-stack development",
+    detail: "Advanced to the finals with a full-stack development solution.",
   },
 ];
 
+/** Extra facts used only by the printable /resume page (mirrors the CV; no phone number by design). */
+export const resume = {
+  summary:
+    "Passionate about Artificial Intelligence, Quantum Computing and Full-Stack Development. Proven track record in AI hackathons, with results exceeding baselines by 12–22%. Experienced in building scalable web applications, cross-platform mobile apps and AI/ML systems. Proficient in Java and cloud technologies.",
+  education: [
+    {
+      school: "Sri Manakula Vinayagar Engineering College",
+      degree: "B.Tech in Information Technology",
+      when: "Aug 2023 – Present",
+      notes: ["CGPA: 7.86/10", "Coursework: Database Management Systems, Operating Systems, Computer Networks, Software Engineering, Web Technologies"],
+    },
+    {
+      school: "Amrita Vidyalayam",
+      degree: "CBSE",
+      when: "Jun 2020 – Mar 2023",
+      notes: ["HSC (12th): 71.0% · 2023", "SSLC (10th): 75.40% · 2021"],
+    },
+  ],
+  featured: ["ai-voice-appointment-booking", "quantum-lung-cancer-detection"],
+  skills: [
+    { label: "Languages", items: ["Java", "Python (basics)"] },
+    { label: "AI / ML", items: ["TensorFlow", "PyTorch", "PennyLane", "OpenCV", "NumPy", "Pandas"] },
+    { label: "Web & mobile", items: ["HTML", "CSS", "JavaScript", "React", "Node.js", "Express", "Flutter", "Firebase"] },
+    { label: "Databases & tools", items: ["MySQL", "MongoDB", "Git", "Linux (basics)", "n8n", "Vapi"] },
+    { label: "Soft skills", items: ["Leadership", "Time management", "Teamwork", "Problem solving"] },
+  ],
+};
+
+export const achievements = [
+  { name: "LEO Summit Hackathon 2026", result: "1st place in a 24-hour national hackathon" },
+  { name: "AI Ignite National Hackathon", result: "4th place at the national level" },
+  { name: "Unisys UIP 16", result: "Pre-finalist, selected among hundreds for an innovative technology solution" },
+  { name: "AI Agents Hackathon", result: "Top 6 in agent design and development" },
+  { name: "Xyntra Hackathon", result: "Finalist with a full-stack development solution" },
+];
+
 export const certifications = [
-  { name: "AWS Generative AI Foundations", issuer: "Amazon Web Services", accent: "#f59e0b" },
-  { name: "GenAI Powered Data Analytics Job Simulation", issuer: "Tata · Forage", accent: "#3b82f6" },
-  { name: "Cybersecurity Analyst Job Simulation", issuer: "Tata · Forage", accent: "#ef4444" },
-  { name: "CCNA: Switching, Routing & Wireless Essentials", issuer: "Cisco Networking Academy", accent: "#22d3ee" },
-  { name: "NPTEL Certification", issuer: "National Programme on Technology Enhanced Learning", accent: "#a78bfa" },
+  { name: "Machine Learning with Python", issuer: "IBM", accent: "#3b82f6" },
+  { name: "Data Analytics", issuer: "Amazon Web Services", accent: "#f59e0b" },
+  { name: "Fundamentals of Generative AI · AI in Azure", issuer: "Microsoft", accent: "#22d3ee" },
+  { name: "5+ Generative AI Skill Badges", issuer: "Google Cloud", accent: "#34d399" },
+  { name: "Ethical Hacking", issuer: "NPTEL", accent: "#ef4444" },
+  { name: "Java, C, Data Structures, Python & SQL Basics", issuer: "Skillrack", accent: "#a78bfa" },
 ];

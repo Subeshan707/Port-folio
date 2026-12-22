@@ -147,6 +147,7 @@ export default function Work({ repoCount }: { repoCount: number }) {
             <li key={proj.slug} className="w-row border-b border-ink">
               <Link
                 href={`/work/${proj.slug}`}
+                transitionTypes={["nav-forward"]}
                 onPointerEnter={() => show(proj.slug)}
                 onFocus={() => setActive(proj.slug)}
                 className="group relative grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 overflow-hidden px-6 py-6 focus-visible:outline-offset-[-6px] md:grid-cols-[5rem_1fr_20rem_3rem] md:py-8"

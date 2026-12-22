@@ -1,3 +1,5 @@
+import { after } from "next/server";
+
 // Sends contact-form messages by email through Resend (https://resend.com).
 // Needs RESEND_API_KEY and CONTACT_TO_EMAIL; without them it answers 503 and the
 // form tells the visitor to email directly, so the site works before it is configured.
@@ -40,7 +42,57 @@ function emailHtml(name: string, email: string, message: string) {
 </td></tr></table></body></html>`;
 }
 
-type Body = { name?: unknown; email?: unknown; message?: unknown; company?: unknown };
+type Body = { name?: unknown; email?: unknown; message?: unknown; company?: unknown; elapsed?: unknown };
+
+// ── Spam protection (invisible to people) ──────────────────────────────────────────
+// 1. Honeypot field ("company") that only bots fill in.
+// 2. Time trap: people need more than a few seconds to write a message; scripts don't.
+// 3. Link limit: spam is mostly links.
+// 4. Rate limit per IP (best effort: kept in memory on each server instance).
+const MIN_FILL_MS = 3000;
+const MAX_LINKS = 4;
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear(); // keep memory bounded
+  return recent.length > MAX_PER_WINDOW;
+}
+
+/** Thank-you email for the visitor, in the same style as the notification. */
+function autoReplyHtml(name: string, message: string) {
+  const first = esc(name.split(" ")[0]);
+  const body = esc(message).replace(/\r?\n/g, "<br>");
+  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ece8df;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ece8df;padding:32px 12px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#0e0e0e;color:#ece8df;font-family:Helvetica,Arial,sans-serif;">
+  <tr><td style="padding:28px 32px 0;font-family:'Courier New',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8d887e;">
+    Subeshan Cobalakirouchenin · Portfolio
+  </td></tr>
+  <tr><td style="padding:14px 32px 0;font-size:34px;line-height:1.05;font-weight:bold;text-transform:uppercase;letter-spacing:-0.5px;">
+    Thanks, ${first}<span style="color:#ff4f1f;">.</span>
+  </td></tr>
+  <tr><td style="padding:16px 32px 0;font-size:17px;line-height:1.6;color:#ece8df;">
+    I got your message and will reply soon. In the meantime, here's what you sent:
+  </td></tr>
+  <tr><td style="padding:20px 32px 0;">
+    <div style="border-left:2px solid #ff4f1f;padding:4px 0 4px 16px;font-size:15px;line-height:1.6;color:#b9b4aa;">${body}</div>
+  </td></tr>
+  <tr><td style="padding:28px 32px 32px;">
+    <a href="https://subeshan.vercel.app/#work" style="display:inline-block;background:#ff4f1f;color:#0e0e0e;font-family:'Courier New',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:14px 24px;border-radius:999px;">See my work →</a>
+  </td></tr>
+  <tr><td style="padding:16px 32px;background:#161616;font-family:'Courier New',monospace;font-size:11px;letter-spacing:1px;color:#8d887e;">
+    Automatic reply from <a href="https://subeshan.vercel.app" style="color:#ff4f1f;text-decoration:none;">subeshan.vercel.app</a>
+  </td></tr>
+</table>
+</td></tr></table></body></html>`;
+}
 
 export async function POST(req: Request) {
   const key = process.env.RESEND_API_KEY;
@@ -54,8 +106,12 @@ export async function POST(req: Request) {
     return Response.json({ error: "invalid_json" }, { status: 400 });
   }
 
-  // Honeypot: real visitors never see or fill the "company" field
+  // Bots: answer "ok" so they don't retry, but send nothing
   if (typeof body.company === "string" && body.company.length > 0) return Response.json({ ok: true });
+  if (typeof body.elapsed !== "number" || body.elapsed < MIN_FILL_MS) return Response.json({ ok: true });
+
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
+  if (rateLimited(ip)) return Response.json({ error: "rate_limited" }, { status: 429 });
 
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
@@ -64,20 +120,41 @@ export async function POST(req: Request) {
   if (!name || name.length > LIMITS.name || !EMAIL_RE.test(email) || email.length > LIMITS.email || !message || message.length > LIMITS.message) {
     return Response.json({ error: "invalid_input" }, { status: 400 });
   }
+  if ((message.match(/https?:\/\/|www\./gi) ?? []).length > MAX_LINKS) {
+    return Response.json({ error: "too_many_links" }, { status: 400 });
+  }
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.CONTACT_FROM_EMAIL ?? "Portfolio <onboarding@resend.dev>",
-      to: [to],
-      reply_to: email,
-      subject: `New message from ${name} · subeshan.vercel.app`,
-      html: emailHtml(name, email, message),
-      text: `${message}\n\n— ${name} <${email}>`,
-    }),
+  const from = process.env.CONTACT_FROM_EMAIL ?? "Portfolio <onboarding@resend.dev>";
+  const send = (payload: Record<string, unknown>) =>
+    fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, ...payload }),
+    });
+
+  const res = await send({
+    to: [to],
+    reply_to: email,
+    subject: `New message from ${name} · subeshan.vercel.app`,
+    html: emailHtml(name, email, message),
+    text: `${message}\n\n— ${name} <${email}>`,
   });
-
   if (!res.ok) return Response.json({ error: "send_failed" }, { status: 502 });
+
+  // Auto-reply to the visitor, after the response so the form doesn't wait for it.
+  // Resend only delivers to other people's inboxes from a verified domain, so this runs
+  // only when CONTACT_FROM_EMAIL (an address on that domain) is set.
+  if (process.env.CONTACT_FROM_EMAIL) {
+    after(async () => {
+      await send({
+        to: [email],
+        reply_to: to,
+        subject: "Thanks for your message · Subeshan",
+        html: autoReplyHtml(name, message),
+        text: `Hi ${name.split(" ")[0]},\n\nThanks for your message. I got it and will reply soon.\n\nYou wrote:\n${message}\n\n— Subeshan\nhttps://subeshan.vercel.app`,
+      }).catch(() => {});
+    });
+  }
+
   return Response.json({ ok: true });
 }
