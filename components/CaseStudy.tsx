@@ -21,7 +21,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
       const mm = gsap.matchMedia();
       mm.add("all", () => {
         // Title words rise in on load, then drift apart at different depths as you scroll
-        gsap.from(".cs-word", { yPercent: 110, duration: 1.1, stagger: 0.07, ease: "expo.out", delay: 0.1 });
+        gsap.from(".cs-word", { yPercent: 130, duration: 1.1, stagger: 0.07, ease: "expo.out", delay: 0.1 });
         gsap.from(".cs-fade", { opacity: 0, y: 20, duration: 0.9, stagger: 0.08, delay: 0.5, ease: "power3.out" });
         gsap.utils.toArray<HTMLElement>(".cs-word-wrap").forEach((w, i) => {
           gsap.to(w, {
@@ -65,11 +65,11 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
 
         gsap.from(".cs-chip", { y: 30, opacity: 0, stagger: 0.05, duration: 0.6, ease: "power3.out", scrollTrigger: { trigger: ".cs-features", start: "top 80%" } });
 
-        // Next-project title slides across as the footer comes in
+        // Next-project title rises into place as the footer comes in
         gsap.fromTo(
           ".cs-next-title",
-          { xPercent: 20 },
-          { xPercent: -10, ease: "none", scrollTrigger: { trigger: ".cs-next", start: "top bottom", end: "bottom bottom", scrub: true } }
+          { y: 80 },
+          { y: 0, ease: "none", scrollTrigger: { trigger: ".cs-next", start: "top bottom", end: "bottom bottom", scrub: true } }
         );
       });
     },
@@ -92,7 +92,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
 
           <h1 aria-label={p.title} className="mt-14 font-display text-[clamp(3.25rem,11vw,11rem)] uppercase leading-[0.88]">
             {p.title.split(" ").map((w, i) => (
-              <span key={i} aria-hidden className="cs-word-wrap mr-[0.18em] inline-block overflow-hidden align-bottom">
+              <span key={i} aria-hidden className="cs-word-wrap mr-[0.18em] reveal-mask inline-block overflow-hidden align-bottom">
                 <span className="cs-word inline-block" style={i === 0 ? { color: p.accent } : undefined}>
                   {w}
                 </span>
@@ -244,7 +244,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
           <Link href={`/work/${next.slug}`} transitionTypes={["nav-forward"]} className="group block px-6 py-24 focus-visible:outline-offset-[-8px] md:py-36">
             <span className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-700 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-y-100" style={{ background: next.accent }} />
             <p className="relative font-sans font-medium text-[11px] uppercase tracking-widest text-muted group-hover:text-ink">Next project →</p>
-            <p className="cs-next-title relative mt-4 whitespace-nowrap font-display text-[clamp(3.5rem,13vw,13rem)] uppercase leading-none">
+            <p className="cs-next-title relative mt-4 max-w-[14ch] text-balance break-words font-display text-[clamp(2.75rem,9vw,10rem)] uppercase leading-[0.9]">
               {next.title}
             </p>
           </Link>

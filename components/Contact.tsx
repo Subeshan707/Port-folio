@@ -32,7 +32,7 @@ export default function Contact() {
         gsap.fromTo(".ct-inner", { yPercent: -45 }, { yPercent: 0, ease: "none", scrollTrigger: st });
         gsap.fromTo(
           ".ct-char",
-          { yPercent: 100 },
+          { yPercent: 130 },
           {
             yPercent: 0,
             stagger: 0.04,
@@ -57,7 +57,7 @@ export default function Contact() {
           </div>
           <h2 className="mt-10 flex justify-between font-display text-[clamp(3rem,18vw,19rem)] uppercase leading-[0.82]" aria-label="Let's talk">
             {word.map((ch, i) => (
-              <span key={i} className="inline-block overflow-hidden" aria-hidden>
+              <span key={i} className="reveal-mask inline-block overflow-hidden" aria-hidden>
                 <span className={`ct-char inline-block whitespace-pre ${ch === "'" ? "text-signal-light" : ""}`}>{ch}</span>
               </span>
             ))}

@@ -14,7 +14,7 @@ export default function NoteHeader({ note }: { note: Note }) {
 
   useGSAP(
     () => {
-      gsap.from(".nh-word", { yPercent: 110, duration: 1, stagger: 0.05, ease: "expo.out", delay: 0.1 });
+      gsap.from(".nh-word", { yPercent: 130, duration: 1, stagger: 0.05, ease: "expo.out", delay: 0.1 });
       gsap.from(".nh-fade", { opacity: 0, y: 16, duration: 0.8, stagger: 0.08, delay: 0.4, ease: "power3.out" });
       // Title drifts up and fades as the article starts
       gsap.to(".nh-title", {
@@ -39,7 +39,7 @@ export default function NoteHeader({ note }: { note: Note }) {
       </div>
       <h1 aria-label={note.title} className="nh-title mt-12 max-w-6xl font-display text-[clamp(2.8rem,8vw,8rem)] uppercase leading-[0.9]">
         {note.title.split(" ").map((w, i) => (
-          <span key={i} aria-hidden className="mr-[0.2em] inline-block overflow-hidden align-bottom">
+          <span key={i} aria-hidden className="mr-[0.2em] reveal-mask inline-block overflow-hidden align-bottom">
             <span className="nh-word inline-block">{w}</span>
           </span>
         ))}

@@ -40,7 +40,7 @@ export default function Resume() {
 
       <article className="mx-auto max-w-[52rem] bg-paper p-8 text-[15px] shadow-[0_30px_80px_-30px_rgba(0,0,0,.35)] md:p-14 print:max-w-none print:bg-white print:p-0 print:text-[13px] print:shadow-none">
         <header className="border-b-2 border-ink pb-6">
-          <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] uppercase leading-[0.9]">{profile.name}</h1>
+          <h1 className="break-words font-display text-[clamp(2rem,9vw,4.5rem)] uppercase leading-[0.9]">{profile.name}</h1>
           <p className="mt-2 font-serif text-2xl italic">{profile.role}</p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-sans font-medium text-[11px] tracking-wide">
             <li>{profile.location}</li>

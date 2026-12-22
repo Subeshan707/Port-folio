@@ -19,9 +19,9 @@ export default function NotesList({ notes, variant }: { notes: Note[]; variant: 
       const mm = gsap.matchMedia();
       mm.add("all", () => {
         if (isPage) {
-          gsap.from(".nl-word", { yPercent: 110, duration: 1.1, stagger: 0.08, ease: "expo.out", delay: 0.1 });
+          gsap.from(".nl-word", { yPercent: 130, duration: 1.1, stagger: 0.08, ease: "expo.out", delay: 0.1 });
         } else {
-          gsap.from(".nl-word", { yPercent: 110, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: root.current, start: "top 75%" } });
+          gsap.from(".nl-word", { yPercent: 130, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: root.current, start: "top 75%" } });
         }
         gsap.utils.toArray<HTMLElement>(".nl-row").forEach((row) => {
           gsap.from(row, { y: 50, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: row, start: "top 92%" } });
@@ -57,7 +57,7 @@ export default function NotesList({ notes, variant }: { notes: Note[]; variant: 
             </p>
             <Heading className="font-display text-[clamp(3.5rem,12vw,11rem)] uppercase leading-[0.85]" aria-label="Notes and write-ups">
               {["Notes", "&", "write-ups"].map((w, i) => (
-                <span key={i} aria-hidden className="mr-[0.2em] inline-block overflow-hidden align-bottom">
+                <span key={i} aria-hidden className="mr-[0.2em] reveal-mask inline-block overflow-hidden align-bottom">
                   <span className={`nl-word inline-block ${i === 2 ? "font-serif normal-case italic text-signal" : ""}`}>{w}</span>
                 </span>
               ))}

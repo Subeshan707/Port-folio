@@ -51,6 +51,16 @@ samp {
   }
 }
 
+/* Reveal masks (letters/words that rise into view): extra room inside the clip
+   so round glyphs, italics and serif swashes are never shaved, cancelled by
+   negative margins so the layout doesn't move. Utilities (e.g. mr-*) still win. */
+@layer components {
+  .reveal-mask {
+    padding: 0.08em 0.06em 0.14em;
+    margin: -0.08em -0.06em -0.14em;
+  }
+}
+
 @media print {
   html,
   body {

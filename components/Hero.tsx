@@ -20,7 +20,7 @@ export default function Hero() {
       const mm = gsap.matchMedia();
       mm.add("all", () => {
         // Intro on page load: letters rise out of their masks, details fade up
-        gsap.from(".h-letter", { yPercent: 115, duration: 1.3, stagger: 0.06, delay: 0.1, ease: "expo.out" });
+        gsap.from(".h-letter", { yPercent: 130, duration: 1.3, stagger: 0.06, delay: 0.1, ease: "expo.out" });
         gsap.from(".h-fade", { opacity: 0, y: 16, duration: 1, stagger: 0.07, delay: 0.6, ease: "power3.out" });
 
         // Idle spin is skipped in calm mode; the badge still turns with scroll (see timeline below)
@@ -76,7 +76,7 @@ export default function Hero() {
         className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between whitespace-nowrap px-[1.5vw] font-display text-[min(24.5vw,46svh)] uppercase leading-[0.82]"
       >
         {letters.map((l, i) => (
-          <span key={i} className="h-letter-wrap inline-block overflow-hidden" aria-hidden>
+          <span key={i} className="h-letter-wrap reveal-mask inline-block overflow-hidden" aria-hidden>
             <span className={`h-letter inline-block ${i === 3 ? "text-signal" : ""}`}>{l}</span>
           </span>
         ))}

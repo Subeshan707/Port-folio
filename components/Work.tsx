@@ -117,16 +117,16 @@ export default function Work({ repoCount }: { repoCount: number }) {
               <Link
                 href={`/work/${proj.slug}`}
                 transitionTypes={["nav-forward"]}
-                className="group relative grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 overflow-hidden px-6 py-6 focus-visible:outline-offset-[-6px] md:grid-cols-[5rem_1fr_20rem_3rem] md:py-8"
+                className="group relative grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 overflow-hidden px-6 py-6 focus-visible:outline-offset-[-6px] sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:gap-4 md:grid-cols-[4rem_minmax(0,1fr)_3rem] md:py-8 lg:grid-cols-[5rem_minmax(0,1fr)_20rem_3rem]"
               >
                 <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100" />
                 <span className="relative font-sans font-medium text-xs text-muted transition-colors group-hover:text-signal-light group-focus-visible:text-signal-light">
                   {String(n).padStart(2, "0")}
                 </span>
-                <span className="w-title relative inline-block origin-left font-display text-[clamp(2.2rem,7.4vw,7rem)] uppercase leading-[0.9] transition-[translate,color] duration-500 group-hover:translate-x-4 group-hover:text-paper group-focus-visible:translate-x-4 group-focus-visible:text-paper">
+                <span className="w-title relative inline-block origin-left break-words font-display text-[clamp(1.75rem,7.4vw,7rem)] uppercase leading-[0.9] transition-[translate,color] duration-500 group-hover:translate-x-4 group-hover:text-paper group-focus-visible:translate-x-4 group-focus-visible:text-paper">
                   {proj.title}
                 </span>
-                <span className="relative hidden font-sans font-medium text-[11px] uppercase leading-relaxed tracking-wider text-muted transition-colors group-hover:text-paper/70 group-focus-visible:text-paper/70 md:block">
+                <span className="relative hidden font-sans font-medium text-[11px] uppercase leading-relaxed tracking-wider text-muted transition-colors group-hover:text-paper/70 group-focus-visible:text-paper/70 lg:block">
                   {proj.categories.join(" · ")} · {proj.year}
                   <br />
                   {proj.tags.join(" / ")}
@@ -134,7 +134,7 @@ export default function Work({ repoCount }: { repoCount: number }) {
                 <span className="relative text-right text-3xl transition-[rotate,color] duration-500 group-hover:-rotate-45 group-hover:text-signal-light group-focus-visible:-rotate-45 group-focus-visible:text-signal-light">
                   →
                 </span>
-                <p className="relative col-span-full max-w-xl text-muted md:hidden">{proj.blurb}</p>
+                <p className="relative col-span-full max-w-xl text-muted transition-colors group-hover:text-paper/70 lg:hidden">{proj.blurb}</p>
               </Link>
             </li>
           );
