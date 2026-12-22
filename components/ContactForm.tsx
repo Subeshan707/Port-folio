@@ -9,21 +9,28 @@ const field =
   "w-full border-0 border-b border-paper/25 bg-transparent py-3 text-lg text-paper outline-none transition-colors placeholder:text-paper/35 focus:border-signal";
 
 /**
- * FormSubmit (https://formsubmit.co) forwards submissions to the inbox in the URL.
- * The very first submission makes FormSubmit email an "Activate Form" link to that
- * inbox; messages are delivered once it has been clicked.
+ * FormSubmit (https://formsubmit.co) forwards submissions to the activated inbox.
+ * The random-looking ID comes from FormSubmit's activation email and stands in for the
+ * email address, so the address isn't exposed in the form endpoint.
  */
+const FORMSUBMIT_ID = "d359b632fd2b36bf9b66ba92c91ea913";
+
 async function sendViaFormSubmit(data: Record<string, string>): Promise<boolean> {
-  const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+  // Prefer the private ID; fall back to the plain address if FormSubmit ever rejects it
+  return (await postFormSubmit(FORMSUBMIT_ID, data)) || postFormSubmit(profile.email, data);
+}
+
+async function postFormSubmit(target: string, data: Record<string, string>): Promise<boolean> {
+  const res = await fetch(`https://formsubmit.co/ajax/${target}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
-      name: data.name,
-      email: data.email,
-      message: data.message,
-      _subject: `Portfolio message from ${data.name}`,
+      Name: data.name,
+      Email: data.email,
+      Message: data.message,
+      _subject: `New message from ${data.name} · subeshan.vercel.app`,
       _replyto: data.email,
-      _template: "table",
+      _template: "box",
       _captcha: "false",
       _honey: data.company ?? "",
     }),
