@@ -16,7 +16,7 @@ export default async function CaseStudyImage({ params }: { params: Promise<{ slu
   const title = (p?.title ?? "Project").toUpperCase();
   const meta = p ? `CASE STUDY · ${p.year} · ${p.categories.join(" / ")}` : "CASE STUDY";
   const tags = p?.tags ?? [];
-  const sign = `${profile.short.toUpperCase()} C.`;
+  const sign = profile.name.toUpperCase();
 
   const small = meta + tags.join(" ") + sign;
   const [anton, mono] = await Promise.all([

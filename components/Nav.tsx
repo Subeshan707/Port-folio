@@ -33,14 +33,20 @@ export default function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 text-paper mix-blend-difference print:hidden">
-      <nav aria-label="Primary" className="grid grid-cols-2 items-center px-6 py-5 font-mono text-[11px] uppercase tracking-widest md:grid-cols-3">
-        <Link href={pathname === "/" ? "/#top" : "/"} className="justify-self-start font-sans text-sm font-semibold normal-case tracking-tight">
-          Subeshan C.
+      <nav aria-label="Primary" className="grid grid-cols-2 items-center px-6 py-5 max-[379px]:px-4 font-mono text-[11px] uppercase tracking-widest md:grid-cols-3">
+        <Link href={pathname === "/" ? "/#top" : "/"} className="justify-self-start font-sans text-sm font-semibold normal-case leading-tight tracking-tight max-[379px]:text-[13px]">
+          {/* Full name: one line from tablet up, stacked first/last on phones so it never truncates */}
+          {profile.name.split(" ").map((part, i) => (
+            <span key={i} className="block whitespace-nowrap sm:inline">
+              {i > 0 && <span className="hidden sm:inline"> </span>}
+              {part}
+            </span>
+          ))}
         </Link>
         <span className="hidden text-center md:block">
           Puducherry {time && <>— {time} IST</>}
         </span>
-        <ul className="flex justify-end gap-3 sm:gap-5">
+        <ul className="flex justify-end gap-3 max-[379px]:gap-2.5 max-[379px]:tracking-wider sm:gap-5">
           {links.map((l) => (
             <li key={l.href} className={l.wide ? "hidden sm:block" : undefined}>
               <Link href={l.href} className="group relative" aria-current={pathname === l.href ? "page" : undefined}>
