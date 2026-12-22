@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Subeshan Cobalakirouchenin — Portfolio
 
-## Getting Started
+Personal portfolio of a web & AI developer from Puducherry, India. It's an editorial, scroll-driven site where every section has its own parallax effect.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP ScrollTrigger · Lenis
+
+## Sections and effects
+
+| Section | Effect |
+| --- | --- |
+| Hero | Pinned scene. Each letter of the name scatters at its own depth, then a circular clip opens into the next section |
+| About | Lines slide in from alternating sides; stats count up; optional photo with image parallax |
+| Work | Index list that skews with scroll velocity; a hover preview card follows the cursor |
+| Toolkit | Two crossing tapes whose speed and direction follow your scrolling |
+| Path | Sticky heading; the timeline line draws itself; dates float at a different depth |
+| Certifications | Sticky stacking deck; each card tips back as the next lands |
+| Contact | Curtain reveal from below; contact form |
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run check      # typecheck + lint + production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requires Node.js 20.9 or newer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All text lives in [`lib/data.ts`](lib/data.ts): profile, about, stats, projects, journey, certifications and skills.
 
-## Learn More
+- **Résumé:** put the PDF in `public/` (e.g. `public/resume.pdf`) and set `resume: "/resume.pdf"`. Links appear in the nav and the contact section.
+- **Photo:** put it in `public/` and set `photo: "/your-photo.jpg"`. It shows in the About section.
+- **Repository count:** fetched live from GitHub, cached for a day. The number in `stats` is the fallback.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project**, import the repo, and keep the detected Next.js settings.
+3. Optional: add environment variables from [`.env.example`](.env.example).
+   - `RESEND_API_KEY` and `CONTACT_TO_EMAIL` turn on the contact form. Without them it points visitors to email.
+   - `GITHUB_TOKEN` lifts the GitHub API rate limit for the live repo count.
+   - `NEXT_PUBLIC_SITE_URL` sets a custom domain. Otherwise the Vercel production URL is used.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The site also includes generated social preview images (`app/opengraph-image.tsx`), favicons (`app/icon.tsx` and `app/apple-icon.tsx`), `sitemap.xml`, `robots.txt`, security headers and Vercel Speed Insights.
 
-## Deploy on Vercel
+## Motion and accessibility
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Scroll effects run for every visitor. When **reduce motion** is on, the effects that play by themselves are turned off: the idle skill-tape drift and the spinning badge. Everything tied to scrolling still works.

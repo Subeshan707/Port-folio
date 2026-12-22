@@ -1,0 +1,78 @@
+"use client";
+
+import { useState } from "react";
+import { profile } from "@/lib/data";
+
+type Status = "idle" | "sending" | "sent" | "error" | "unavailable";
+
+const field =
+  "w-full border-0 border-b border-paper/25 bg-transparent py-3 text-lg text-paper outline-none transition-colors placeholder:text-paper/35 focus:border-signal";
+
+export default function ContactForm() {
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) {
+        form.reset();
+        setStatus("sent");
+      } else {
+        setStatus(res.status === 503 ? "unavailable" : "error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="grid gap-6" noValidate={false}>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <label className="block">
+          <span className="sr-only">Your name</span>
+          <input name="name" required maxLength={100} autoComplete="name" placeholder="Your name" className={field} />
+        </label>
+        <label className="block">
+          <span className="sr-only">Your email</span>
+          <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="Your email" className={field} />
+        </label>
+      </div>
+      <label className="block">
+        <span className="sr-only">Message</span>
+        <textarea name="message" required maxLength={5000} rows={3} placeholder="Tell me about your idea…" className={`${field} resize-none`} />
+      </label>
+      {/* Honeypot for bots: hidden from people and screen readers */}
+      <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+
+      <div className="flex flex-wrap items-center gap-6">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="rounded-full bg-signal px-8 py-4 font-mono text-xs uppercase tracking-widest text-ink transition-transform hover:scale-105 disabled:opacity-60"
+        >
+          {status === "sending" ? "Sending…" : "Send message →"}
+        </button>
+        <p role="status" aria-live="polite" className="font-mono text-[11px] uppercase tracking-widest text-paper/60">
+          {status === "sent" && "Thanks — I'll reply soon."}
+          {status === "error" && "Something went wrong. Please try again."}
+          {status === "unavailable" && (
+            <>
+              The form isn&apos;t live yet — email{" "}
+              <a href={`mailto:${profile.email}`} className="text-signal underline">
+                {profile.email}
+              </a>
+            </>
+          )}
+        </p>
+      </div>
+    </form>
+  );
+}
