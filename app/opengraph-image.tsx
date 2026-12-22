@@ -6,9 +6,9 @@ export const alt = `${profile.name} — ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const PAPER = "#ece8df";
-const INK = "#0e0e0e";
-const SIGNAL = "#ff4f1f";
+const PAPER = "#f5f6fa";
+const INK = "#141a2e";
+const SIGNAL = "#5b5bd6";
 
 export default async function OpengraphImage() {
   const big = "SUBESHAN";
@@ -37,7 +37,7 @@ export default async function OpengraphImage() {
           fontFamily: "Inter",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3, color: "#77736a" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3, color: "#566074" }}>
           <span>(PORTFOLIO 2026)</span>
           <span>PUDUCHERRY, IN</span>
         </div>

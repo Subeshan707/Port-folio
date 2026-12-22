@@ -33,7 +33,7 @@ export default function CopyEmail({ email }: { email: string }) {
       type="button"
       onClick={copy}
       className={`inline-flex items-center gap-3 rounded-full border px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors ${
-        state === "copied" ? "border-signal bg-signal text-ink" : "border-paper/40 hover:border-signal hover:text-signal"
+        state === "copied" ? "border-signal-light bg-signal-light text-ink" : "border-paper/40 hover:border-signal-light hover:text-signal-light"
       }`}
     >
       {state === "copied" ? "Copied ✓" : state === "failed" ? "Press Ctrl+C" : "Copy email ⧉"}

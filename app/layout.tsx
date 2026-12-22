@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ece8df",
+  themeColor: "#f5f6fa",
   colorScheme: "light",
 };
 
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a
           href="#main"
-          className="fixed left-4 top-4 z-[100] -translate-y-[200%] rounded-full bg-signal px-5 py-3 font-mono text-xs uppercase tracking-widest text-ink transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-[100] -translate-y-[200%] rounded-full bg-signal px-5 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>

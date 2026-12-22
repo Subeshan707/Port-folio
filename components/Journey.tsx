@@ -56,7 +56,7 @@ export default function Journey() {
             <h2 className="font-display text-[clamp(4.5rem,13vw,12rem)] uppercase leading-[0.82]">
               The
               <br />
-              Path<span className="text-signal">.</span>
+              Path<span className="text-signal-light">.</span>
             </h2>
             <p className="mt-6 max-w-sm font-serif text-3xl italic leading-tight text-paper/70">
               From classrooms to a hackathon win, one milestone at a time.
@@ -67,16 +67,16 @@ export default function Journey() {
         {/* Timeline */}
         <ol className="j-list relative md:col-span-7">
           <span className="absolute left-0 top-0 h-full w-px bg-paper/15" aria-hidden />
-          <span className="j-line absolute left-0 top-0 h-full w-px origin-top bg-signal" aria-hidden />
+          <span className="j-line absolute left-0 top-0 h-full w-px origin-top bg-signal-light" aria-hidden />
           {journey.map((m) => (
             <li key={m.title} className="j-item relative pb-24 pl-10 last:pb-0 md:pl-16">
-              <span className="j-dot absolute -left-[7px] top-3 h-[15px] w-[15px] rounded-full bg-signal" aria-hidden />
-              <p className="j-date text-outline font-display text-[clamp(2.75rem,6vw,5.5rem)] uppercase leading-none [--stroke:#ece8df80]">
+              <span className="j-dot absolute -left-[7px] top-3 h-[15px] w-[15px] rounded-full bg-signal-light" aria-hidden />
+              <p className="j-date text-outline font-display text-[clamp(2.75rem,6vw,5.5rem)] uppercase leading-none [--stroke:#f5f6fa80]">
                 {m.when}
               </p>
               <div className="j-body mt-6">
                 <h3 className="font-display text-[clamp(1.75rem,3vw,2.75rem)] uppercase leading-none">{m.title}</h3>
-                <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-signal">{m.org}</p>
+                <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-signal-light">{m.org}</p>
                 <p className="mt-4 max-w-lg text-lg text-paper/70">{m.detail}</p>
               </div>
             </li>

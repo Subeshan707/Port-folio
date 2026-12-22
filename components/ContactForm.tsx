@@ -6,7 +6,7 @@ import { profile } from "@/lib/data";
 type Status = "idle" | "sending" | "sent" | "error" | "unavailable" | "limited" | "links";
 
 const field =
-  "w-full border-0 border-b border-paper/25 bg-transparent py-3 text-lg text-paper outline-none transition-colors placeholder:text-paper/35 focus:border-signal";
+  "w-full border-0 border-b border-paper/25 bg-transparent py-3 text-lg text-paper outline-none transition-colors placeholder:text-paper/35 focus:border-signal-light";
 
 /**
  * FormSubmit (https://formsubmit.co) forwards submissions to the activated inbox.
@@ -103,7 +103,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-full bg-signal px-8 py-4 font-mono text-xs uppercase tracking-widest text-ink transition-transform hover:scale-105 disabled:opacity-60"
+          className="rounded-full bg-signal-light px-8 py-4 font-mono text-xs uppercase tracking-widest text-ink transition-transform hover:scale-105 disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send message →"}
         </button>
@@ -115,7 +115,7 @@ export default function ContactForm() {
           {status === "unavailable" && (
             <>
               Couldn&apos;t send right now — email{" "}
-              <a href={`mailto:${profile.email}`} className="text-signal underline">
+              <a href={`mailto:${profile.email}`} className="text-signal-light underline">
                 {profile.email}
               </a>
             </>

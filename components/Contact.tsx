@@ -60,7 +60,7 @@ export default function Contact() {
           <h2 className="mt-10 flex justify-between font-display text-[clamp(3rem,18vw,19rem)] uppercase leading-[0.82]" aria-label="Let's talk">
             {word.map((ch, i) => (
               <span key={i} className="inline-block overflow-hidden" aria-hidden>
-                <span className={`ct-char inline-block whitespace-pre ${ch === "'" ? "text-signal" : ""}`}>{ch}</span>
+                <span className={`ct-char inline-block whitespace-pre ${ch === "'" ? "text-signal-light" : ""}`}>{ch}</span>
               </span>
             ))}
           </h2>
@@ -74,7 +74,7 @@ export default function Contact() {
                 className="group inline-block max-w-full break-words font-serif text-[clamp(1.6rem,4.4vw,4.5rem)] italic leading-none"
               >
                 {profile.email}
-                <span className="mt-2 block h-[2px] origin-left scale-x-0 bg-signal transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
+                <span className="mt-2 block h-[2px] origin-left scale-x-0 bg-signal-light transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
               </a>
               <div className="mt-8 flex flex-wrap gap-3">
               <CopyEmail email={profile.email} />
@@ -83,7 +83,7 @@ export default function Contact() {
                   href={profile.resume}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-3 rounded-full border border-paper/40 px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors hover:border-signal hover:text-signal"
+                  className="inline-flex items-center gap-3 rounded-full border border-paper/40 px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors hover:border-signal-light hover:text-signal-light"
                 >
                   Résumé ↗
                 </a>
@@ -97,7 +97,7 @@ export default function Contact() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 md:col-span-2">
               {socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noreferrer" className="transition-colors hover:text-signal">
+                  <a href={s.href} target="_blank" rel="noreferrer" className="transition-colors hover:text-signal-light">
                     {s.label} ↗
                   </a>
                 </li>
@@ -106,7 +106,7 @@ export default function Contact() {
             <span>Puducherry {time && <>— {time} IST</>}</span>
             <div className="flex justify-between gap-6 md:justify-end">
               <span>© 2026 {profile.name}</span>
-              <a href="#top" className="transition-colors hover:text-signal">
+              <a href="#top" className="transition-colors hover:text-signal-light">
                 Top ↑
               </a>
             </div>

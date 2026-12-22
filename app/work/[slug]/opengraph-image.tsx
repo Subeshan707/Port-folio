@@ -6,7 +6,7 @@ export const alt = "Project case study cover";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#0e0e0e";
+const INK = "#141a2e";
 
 // Designed cover for each case study: used as its social preview and as the
 // project image wherever there's no real screenshot.
@@ -37,7 +37,7 @@ export default async function CaseStudyImage({ params }: { params: Promise<{ slu
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: p?.accent ?? "#ff4f1f",
+          background: p?.accent ?? "#5b5bd6",
           color: INK,
           padding: "48px 56px",
           fontFamily: "Mono",

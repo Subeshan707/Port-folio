@@ -7,9 +7,9 @@ export const alt = "Note cover";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#0e0e0e";
-const PAPER = "#ece8df";
-const SIGNAL = "#ff4f1f";
+const INK = "#141a2e";
+const PAPER = "#f5f6fa";
+const SIGNAL = "#8b8cf0"; // lighter indigo: this image has a dark background
 
 export default async function NoteImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

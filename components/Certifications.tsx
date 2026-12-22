@@ -9,9 +9,9 @@ import { certifications } from "@/lib/data";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const palettes = [
-  { bg: "#ff4f1f", fg: "#0e0e0e", sub: "rgba(14,14,14,.65)" },
-  { bg: "#0e0e0e", fg: "#ece8df", sub: "rgba(236,232,223,.6)" },
-  { bg: "#ded8cb", fg: "#0e0e0e", sub: "rgba(14,14,14,.6)" },
+  { bg: "#5b5bd6", fg: "#ffffff", sub: "rgba(255,255,255,.75)" },
+  { bg: "#141a2e", fg: "#f5f6fa", sub: "rgba(245,246,250,.65)" },
+  { bg: "#e5e8f1", fg: "#141a2e", sub: "rgba(20,26,46,.65)" },
 ];
 
 export default function Certifications() {

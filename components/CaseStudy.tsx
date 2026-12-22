@@ -176,7 +176,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
         {/* Problem */}
         <section className="cs-problem relative overflow-hidden bg-paper px-6 py-28 md:py-40">
           <span
-            className="cs-q text-outline pointer-events-none absolute -right-10 top-0 font-display text-[60vw] leading-none opacity-15 [--stroke:#0e0e0e] md:text-[40vw]"
+            className="cs-q text-outline pointer-events-none absolute -right-10 top-0 font-display text-[60vw] leading-none opacity-15 [--stroke:#141a2e] md:text-[40vw]"
             aria-hidden
           >
             ?

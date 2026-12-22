@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #ece8df;
-  --color-paper-2: #ded8cb;
-  --color-ink: #0e0e0e;
-  --color-signal: #ff4f1f;
-  /* Deeper orange for small text on the light background (4.2:1 vs 2.7:1); bright orange stays for large type and dark sections */
-  --color-signal-deep: #c2410c;
-  --color-muted: #77736a;
+  /* "Mist & Indigo" palette (see docs/color-palette.md) */
+  --color-paper: #f5f6fa;
+  --color-paper-2: #e5e8f1;
+  --color-ink: #141a2e;
+  --color-signal: #5b5bd6; /* accent on light backgrounds: 5.0:1 on paper */
+  --color-signal-deep: #4338ca; /* small accent text on light backgrounds: 7.3:1 */
+  --color-signal-light: #8b8cf0; /* accent on the dark (ink) sections: 5.8:1 */
+  --color-muted: #566074;
   --font-display: var(--font-anton);
   --font-serif: var(--font-instrument);
   --font-sans: var(--font-inter);
@@ -15,26 +16,26 @@
 }
 
 html {
-  background: #0e0e0e;
+  background: #141a2e;
 }
 
 body {
-  background: #ece8df;
-  color: #0e0e0e;
+  background: #f5f6fa;
+  color: #141a2e;
   font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: clip;
 }
 
 ::selection {
-  background: #ff4f1f;
-  color: #0e0e0e;
+  background: #5b5bd6;
+  color: #ffffff;
 }
 
 /* Visible keyboard focus everywhere (mouse clicks don't trigger :focus-visible).
    In the base layer so per-element utilities (e.g. outline-none on inputs) can override it. */
 @layer base {
   :focus-visible {
-    outline: 2px solid #ff4f1f;
+    outline: 2px solid #5b5bd6;
     outline-offset: 4px;
     border-radius: 2px;
   }
@@ -119,7 +120,7 @@ body {
 /* Hollow display type */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--stroke, #ece8df);
+  -webkit-text-stroke: 1.5px var(--stroke, #f5f6fa);
 }
 
 /* Hide the native pointer only while the custom cursor is active */
@@ -152,8 +153,8 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 textarea:-webkit-autofill {
-  -webkit-text-fill-color: #ece8df;
-  -webkit-box-shadow: 0 0 0 1000px #0e0e0e inset;
-  caret-color: #ece8df;
+  -webkit-text-fill-color: #f5f6fa;
+  -webkit-box-shadow: 0 0 0 1000px #141a2e inset;
+  caret-color: #f5f6fa;
   transition: background-color 9999s ease-out 0s;
 }

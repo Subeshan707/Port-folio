@@ -17,7 +17,7 @@ const monthFmt = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "U
 const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 // Heatmap shades on the ink background: empty → full signal orange
-const levelColor = ["rgba(236,232,223,0.08)", "rgba(255,79,31,0.3)", "rgba(255,79,31,0.55)", "rgba(255,79,31,0.8)", "#ff4f1f"];
+const levelColor = ["rgba(245,246,250,0.08)", "rgba(139,140,240,0.3)", "rgba(139,140,240,0.55)", "rgba(139,140,240,0.8)", "#8b8cf0"];
 
 type Props = { github: GitHubStats; leetcode: LeetCodeStats | null; contributions: Contributions | null };
 
@@ -76,7 +76,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
   return (
     <section id="activity" ref={root} className="relative overflow-hidden bg-ink py-28 text-paper md:py-40">
       <span
-        className="a-ghost text-outline pointer-events-none absolute top-10 left-0 whitespace-nowrap font-display text-[26vw] uppercase leading-none opacity-20 [--stroke:#ece8df]"
+        className="a-ghost text-outline pointer-events-none absolute top-10 left-0 whitespace-nowrap font-display text-[26vw] uppercase leading-none opacity-20 [--stroke:#f5f6fa]"
         aria-hidden
       >
         GitHub · LeetCode · GitHub
@@ -85,7 +85,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
       <div className="relative px-6">
         <p className="mb-8 font-mono text-[11px] uppercase tracking-widest text-paper/50">(03) — Activity · updated daily</p>
         <h2 className="font-display text-[clamp(3.5rem,12vw,11rem)] uppercase leading-[0.85]">
-          Still <span className="font-serif normal-case italic text-signal">shipping.</span>
+          Still <span className="font-serif normal-case italic text-signal-light">shipping.</span>
         </h2>
 
         {/* Headline numbers */}
@@ -96,7 +96,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
                 <span className="a-num" data-value={b.value}>
                   {String(b.value).padStart(2, "0")}
                 </span>
-                <span className="text-signal">{b.suffix}</span>
+                <span className="text-signal-light">{b.suffix}</span>
               </p>
               <p className="mt-2 text-sm text-paper/60">{b.label}</p>
             </li>
@@ -162,7 +162,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
                       <span className="text-paper/50">{l.count}</span>
                     </div>
                     <div className="h-2 bg-paper/10">
-                      <div className="a-bar h-full origin-left bg-signal" style={{ width: `${(l.count / maxLang) * 100}%` }} />
+                      <div className="a-bar h-full origin-left bg-signal-light" style={{ width: `${(l.count / maxLang) * 100}%` }} />
                     </div>
                   </li>
                 ))}
@@ -178,7 +178,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
                 {[
                   { k: "Easy", v: leetcode.easy, c: "#10b981" },
                   { k: "Medium", v: leetcode.medium, c: "#f59e0b" },
-                  { k: "Hard", v: leetcode.hard, c: "#ff4f1f" },
+                  { k: "Hard", v: leetcode.hard, c: "#f87171" },
                 ].map((d) => (
                   <li key={d.k}>
                     <div className="mb-1.5 flex justify-between font-mono text-xs uppercase tracking-wider">
@@ -195,7 +195,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
                 href={profile.leetcode}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-block font-mono text-[11px] uppercase tracking-widest text-paper/60 transition-colors hover:text-signal"
+                className="mt-6 inline-block font-mono text-[11px] uppercase tracking-widest text-paper/60 transition-colors hover:text-signal-light"
               >
                 LeetCode profile ↗
               </a>
@@ -211,7 +211,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
                   <li key={r.name} className="a-row border-b border-paper/15">
                     <a href={r.url} target="_blank" rel="noreferrer" className="group flex items-baseline justify-between gap-4 py-4">
                       <span className="min-w-0">
-                        <span className="block truncate font-display text-2xl uppercase leading-tight transition-colors group-hover:text-signal">
+                        <span className="block truncate font-display text-2xl uppercase leading-tight transition-colors group-hover:text-signal-light">
                           {r.name.replace(/[-_]/g, " ")}
                         </span>
                         <span className="font-mono text-[11px] uppercase tracking-wider text-paper/50">

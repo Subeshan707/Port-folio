@@ -118,7 +118,7 @@ export default function Hero() {
         <div className="h-portal-text">
           <p className="font-serif text-[clamp(1.6rem,4vw,3.5rem)] italic">building at the intersection of</p>
           <p className="mt-2 font-display text-[clamp(3rem,11vw,10rem)] uppercase leading-[0.9]">
-            Web <span className="text-signal">·</span> AI <span className="text-signal">·</span> Quantum
+            Web <span className="text-signal-light">·</span> AI <span className="text-signal-light">·</span> Quantum
           </p>
         </div>
       </div>

@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const all = skillRows.flat();
 const half = Math.ceil(all.length / 2);
 const tapes = [
-  { items: all.slice(0, half), cls: "bg-signal text-ink -rotate-[4deg]", dir: -1 },
+  { items: all.slice(0, half), cls: "bg-signal text-paper -rotate-[4deg]", dir: -1 },
   { items: all.slice(half), cls: "bg-ink text-paper rotate-[3deg]", dir: 1 },
 ];
 

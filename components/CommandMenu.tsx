@@ -190,7 +190,7 @@ export default function CommandMenu() {
         className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-paper/15 bg-ink text-paper shadow-[0_40px_120px_-20px_rgba(0,0,0,.8)]"
       >
         <div className="flex items-center gap-3 border-b border-paper/15 px-5">
-          <span className="font-mono text-signal" aria-hidden>
+          <span className="font-mono text-signal-light" aria-hidden>
             →
           </span>
           <input
@@ -227,7 +227,7 @@ export default function CommandMenu() {
                   onMouseMove={() => setActive(i)}
                   onClick={() => item.run()}
                   className={`mx-2 flex cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2.5 transition-colors ${
-                    i === active ? "bg-signal text-ink" : "text-paper/85"
+                    i === active ? "bg-signal-light text-ink" : "text-paper/85"
                   }`}
                 >
                   <span className="truncate">{item.id === "copy" && copied ? "Copied ✓" : item.label}</span>

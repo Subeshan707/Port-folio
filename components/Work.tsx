@@ -106,7 +106,7 @@ export default function Work({ repoCount }: { repoCount: number }) {
     <section id="work" ref={root} className="relative overflow-hidden bg-paper py-28 md:py-40">
       <div className="relative px-6">
         <span
-          className="w-ghost text-outline pointer-events-none absolute -top-8 left-0 whitespace-nowrap font-display text-[30vw] uppercase leading-none [--stroke:#0e0e0e] opacity-[0.08]"
+          className="w-ghost text-outline pointer-events-none absolute -top-8 left-0 whitespace-nowrap font-display text-[30vw] uppercase leading-none [--stroke:#141a2e] opacity-[0.08]"
           aria-hidden
         >
           Selected work
@@ -133,7 +133,7 @@ export default function Work({ repoCount }: { repoCount: number }) {
                   filter === f ? "border-ink bg-ink text-paper" : "border-ink/30 hover:border-ink"
                 }`}
               >
-                {f} <span className={filter === f ? "text-signal" : "text-muted"}>{counts[f]}</span>
+                {f} <span className={filter === f ? "text-signal-light" : "text-muted"}>{counts[f]}</span>
               </button>
             ))}
           </div>
@@ -153,7 +153,7 @@ export default function Work({ repoCount }: { repoCount: number }) {
                 className="group relative grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 overflow-hidden px-6 py-6 focus-visible:outline-offset-[-6px] md:grid-cols-[5rem_1fr_20rem_3rem] md:py-8"
               >
                 <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100" />
-                <span className="relative font-mono text-xs text-muted transition-colors group-hover:text-signal group-focus-visible:text-signal">
+                <span className="relative font-mono text-xs text-muted transition-colors group-hover:text-signal-light group-focus-visible:text-signal-light">
                   {String(n).padStart(2, "0")}
                 </span>
                 <span className="w-title relative inline-block origin-left font-display text-[clamp(2.2rem,7.4vw,7rem)] uppercase leading-[0.9] transition-[translate,color] duration-500 group-hover:translate-x-4 group-hover:text-paper group-focus-visible:translate-x-4 group-focus-visible:text-paper">
@@ -164,7 +164,7 @@ export default function Work({ repoCount }: { repoCount: number }) {
                   <br />
                   {proj.tags.join(" / ")}
                 </span>
-                <span className="relative text-right text-3xl transition-[rotate,color] duration-500 group-hover:-rotate-45 group-hover:text-signal group-focus-visible:-rotate-45 group-focus-visible:text-signal">
+                <span className="relative text-right text-3xl transition-[rotate,color] duration-500 group-hover:-rotate-45 group-hover:text-signal-light group-focus-visible:-rotate-45 group-focus-visible:text-signal-light">
                   →
                 </span>
                 <p className="relative col-span-full max-w-xl text-muted md:hidden">{proj.blurb}</p>
@@ -206,7 +206,7 @@ export default function Work({ repoCount }: { repoCount: number }) {
           ))}
         </div>
         <div className="p-5">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-signal">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-signal-light">
             {current.categories.join(" · ")} · {current.year}
           </p>
           <p className="mt-1 font-display text-2xl uppercase">{current.title}</p>
