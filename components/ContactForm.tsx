@@ -8,21 +8,51 @@ type Status = "idle" | "sending" | "sent" | "error" | "unavailable";
 const field =
   "w-full border-0 border-b border-paper/25 bg-transparent py-3 text-lg text-paper outline-none transition-colors placeholder:text-paper/35 focus:border-signal";
 
+/**
+ * FormSubmit (https://formsubmit.co) forwards submissions to the inbox in the URL.
+ * The very first submission makes FormSubmit email an "Activate Form" link to that
+ * inbox; messages are delivered once it has been clicked.
+ */
+async function sendViaFormSubmit(data: Record<string, string>): Promise<boolean> {
+  const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      name: data.name,
+      email: data.email,
+      message: data.message,
+      _subject: `Portfolio message from ${data.name}`,
+      _replyto: data.email,
+      _template: "table",
+      _captcha: "false",
+      _honey: data.company ?? "",
+    }),
+  });
+  if (!res.ok) return false;
+  const json: { success?: string | boolean } = await res.json().catch(() => ({}));
+  return json.success === true || json.success === "true";
+}
+
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setStatus("sending");
     try {
+      // 1) Own API route (Resend), used when RESEND_API_KEY is configured on Vercel
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (res.ok) {
+      let ok = res.ok;
+      // 2) Not configured: deliver through FormSubmit straight from the browser (no keys needed)
+      if (res.status === 503) ok = await sendViaFormSubmit(data);
+
+      if (ok) {
         form.reset();
         setStatus("sent");
       } else {
@@ -65,7 +95,7 @@ export default function ContactForm() {
           {status === "error" && "Something went wrong. Please try again."}
           {status === "unavailable" && (
             <>
-              The form isn&apos;t live yet — email{" "}
+              Couldn&apos;t send right now — email{" "}
               <a href={`mailto:${profile.email}`} className="text-signal underline">
                 {profile.email}
               </a>

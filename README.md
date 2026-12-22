@@ -39,7 +39,8 @@ All text lives in [`lib/data.ts`](lib/data.ts): profile, about, stats, projects,
 1. Push this repository to GitHub.
 2. In Vercel, choose **Add New → Project**, import the repo, and keep the detected Next.js settings.
 3. Optional: add environment variables from [`.env.example`](.env.example).
-   - `RESEND_API_KEY` and `CONTACT_TO_EMAIL` turn on the contact form. Without them it points visitors to email.
+   - The contact form works with no setup through [FormSubmit](https://formsubmit.co). The first message sends an "Activate Form" email to the inbox; click it once.
+   - `RESEND_API_KEY` and `CONTACT_TO_EMAIL` switch the form to your own Resend account instead.
    - `GITHUB_TOKEN` lifts the GitHub API rate limit for the live repo count.
    - `NEXT_PUBLIC_SITE_URL` sets a custom domain. Otherwise the Vercel production URL is used.
 

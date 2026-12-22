@@ -58,3 +58,14 @@ body::after {
     display: none;
   }
 }
+
+/* Keep Chrome's autofill from painting the dark contact inputs light blue */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #ece8df;
+  -webkit-box-shadow: 0 0 0 1000px #0e0e0e inset;
+  caret-color: #ece8df;
+  transition: background-color 9999s ease-out 0s;
+}
