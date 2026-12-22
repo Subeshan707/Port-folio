@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { profile } from "@/lib/data";
 import { useLocalTime } from "@/lib/motion";
+import CopyEmail from "@/components/CopyEmail";
 import ContactForm from "@/components/ContactForm";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -51,7 +52,7 @@ export default function Contact() {
       <div className="ct-inner flex flex-col md:min-h-svh justify-between px-6 pb-6 pt-28">
         <div>
           <div className="flex items-start justify-between gap-6">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-paper/50">(06) — Contact</p>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-paper/50">(07) — Contact</p>
             <p className="max-w-xs text-right font-serif text-2xl italic leading-tight text-paper/70 md:text-3xl">
               Have an idea, an internship or a hackathon team?
             </p>
@@ -73,18 +74,21 @@ export default function Contact() {
                 className="group inline-block max-w-full break-words font-serif text-[clamp(1.6rem,4.4vw,4.5rem)] italic leading-none"
               >
                 {profile.email}
-                <span className="mt-2 block h-[2px] origin-left scale-x-0 bg-signal transition-transform duration-500 group-hover:scale-x-100" />
+                <span className="mt-2 block h-[2px] origin-left scale-x-0 bg-signal transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
               </a>
+              <div className="mt-8 flex flex-wrap gap-3">
+              <CopyEmail email={profile.email} />
               {profile.resume && (
                 <a
                   href={profile.resume}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-8 inline-flex items-center gap-3 rounded-full border border-paper/40 px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors hover:border-signal hover:text-signal"
+                  className="inline-flex items-center gap-3 rounded-full border border-paper/40 px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors hover:border-signal hover:text-signal"
                 >
-                  Download résumé ↓
+                  Résumé ↗
                 </a>
               )}
+              </div>
             </div>
             <ContactForm />
           </div>

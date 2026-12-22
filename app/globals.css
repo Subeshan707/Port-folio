@@ -28,6 +28,35 @@ body {
   color: #0e0e0e;
 }
 
+/* Visible keyboard focus everywhere (mouse clicks don't trigger :focus-visible) */
+:focus-visible {
+  outline: 2px solid #ff4f1f;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+/* Sections that only receive focus from the skip link / anchor scroll */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+  body::after {
+    display: none;
+  }
+  .custom-cursor,
+  .custom-cursor a,
+  .custom-cursor button {
+    cursor: auto;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
+
 /* Hollow display type */
 .text-outline {
   color: transparent;

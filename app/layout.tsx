@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 import "lenis/dist/lenis.css";
+import Cursor from "@/components/Cursor";
+import Nav from "@/components/Nav";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { profile } from "@/lib/data";
@@ -56,7 +59,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${anton.variable} ${instrument.variable} ${inter.variable} ${jet.variable} antialiased`}>
       <body>
+        <a
+          href="#main"
+          className="fixed left-4 top-4 z-[100] -translate-y-[200%] rounded-full bg-signal px-5 py-3 font-mono text-xs uppercase tracking-widest text-ink transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Cursor />
+        <Nav />
         <SmoothScroll>{children}</SmoothScroll>
+        <Analytics />
         <SpeedInsights />
       </body>
     </html>

@@ -1,17 +1,29 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { profile, projects } from "@/lib/data";
+import { categories, profile, projectImage, projects, type Category } from "@/lib/data";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+type Filter = "All" | Category;
 
 export default function Work({ repoCount }: { repoCount: number }) {
   const root = useRef<HTMLElement>(null);
   const preview = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
+  const firstRun = useRef(true);
+  const [filter, setFilter] = useState<Filter>("All");
+  const [active, setActive] = useState(projects[0].slug);
+
+  const visible = filter === "All" ? projects : projects.filter((p) => p.categories.includes(filter));
+  const counts: Record<Filter, number> = {
+    All: projects.length,
+    ...(Object.fromEntries(categories.map((c) => [c, projects.filter((p) => p.categories.includes(c)).length])) as Record<Category, number>),
+  };
 
   useGSAP(
     () => {
@@ -25,9 +37,16 @@ export default function Work({ repoCount }: { repoCount: number }) {
           { xPercent: -25, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } }
         );
 
-        // Rows rise in
-        gsap.utils.toArray<HTMLElement>(".w-row").forEach((row) => {
-          gsap.from(row, { y: 80, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: row, start: "top 92%" } });
+        // Rows rise in (re-run on filter change, so the new set animates in)
+        gsap.utils.toArray<HTMLElement>(".w-row").forEach((row, i) => {
+          gsap.from(row, {
+            y: 80,
+            opacity: 0,
+            duration: 0.9,
+            delay: firstRun.current ? 0 : i * 0.06,
+            ease: "power3.out",
+            scrollTrigger: { trigger: row, start: "top 92%" },
+          });
         });
 
         // Velocity skew: titles lean into the scroll, then settle
@@ -64,20 +83,24 @@ export default function Work({ repoCount }: { repoCount: number }) {
         window.addEventListener("pointermove", move);
         return () => window.removeEventListener("pointermove", move);
       });
+
+      // The list height changed: later sections (pins, sticky cards) must re-measure
+      if (!firstRun.current) ScrollTrigger.refresh();
+      firstRun.current = false;
     },
-    { scope: root }
+    { scope: root, dependencies: [filter], revertOnUpdate: true }
   );
 
   // Event handlers only: refs are read on hover, never during render
-  function show(i: number) {
-    setActive(i);
+  function show(slug: string) {
+    setActive(slug);
     gsap.to(preview.current, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "power3", overwrite: "auto" });
   }
   function hide() {
     gsap.to(preview.current, { autoAlpha: 0, scale: 0.6, duration: 0.3, ease: "power3", overwrite: "auto" });
   }
 
-  const p = projects[active];
+  const current = projects.find((p) => p.slug === active) ?? projects[0];
 
   return (
     <section id="work" ref={root} className="relative overflow-hidden bg-paper py-28 md:py-40">
@@ -96,34 +119,58 @@ export default function Work({ repoCount }: { repoCount: number }) {
             Things I&apos;ve designed, trained, built and shipped.
           </p>
         </div>
-        <p className="mt-6 font-mono text-[11px] uppercase tracking-widest text-muted">(02) — Selected projects</p>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-muted">(02) — Selected projects · open one for the case study</p>
+          {/* Category filters */}
+          <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
+            {(["All", ...categories] as Filter[]).map((f) => (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={filter === f}
+                onClick={() => setFilter(f)}
+                className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-widest transition-colors ${
+                  filter === f ? "border-ink bg-ink text-paper" : "border-ink/30 hover:border-ink"
+                }`}
+              >
+                {f} <span className={filter === f ? "text-signal" : "text-muted"}>{counts[f]}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <ul className="w-list mt-16 border-t border-ink" onPointerLeave={hide}>
-        {projects.map((proj, i) => (
-          <li key={proj.repo} className="w-row border-b border-ink">
-            <a
-              href={`${profile.github}/${proj.repo}`}
-              target="_blank"
-              rel="noreferrer"
-              onPointerEnter={() => show(i)}
-              className="group relative grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 overflow-hidden px-6 py-6 md:grid-cols-[5rem_1fr_20rem_3rem] md:py-8"
-            >
-              <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-y-100" />
-              <span className="relative font-mono text-xs text-muted transition-colors group-hover:text-signal">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="w-title relative inline-block origin-left font-display text-[clamp(2.2rem,7.4vw,7rem)] uppercase leading-[0.9] transition-[translate,color] duration-500 group-hover:translate-x-4 group-hover:text-paper">
-                {proj.title}
-              </span>
-              <span className="relative hidden font-mono text-[11px] uppercase leading-relaxed tracking-wider text-muted transition-colors group-hover:text-paper/70 md:block">
-                {proj.tags.join(" / ")}
-              </span>
-              <span className="relative text-right text-3xl transition-[rotate,color] duration-500 group-hover:-rotate-45 group-hover:text-signal">→</span>
-              <p className="relative col-span-full max-w-xl text-muted md:hidden">{proj.blurb}</p>
-            </a>
-          </li>
-        ))}
+      <ul className="w-list mt-10 border-t border-ink" onPointerLeave={hide}>
+        {visible.map((proj) => {
+          const n = projects.indexOf(proj) + 1;
+          return (
+            <li key={proj.slug} className="w-row border-b border-ink">
+              <Link
+                href={`/work/${proj.slug}`}
+                onPointerEnter={() => show(proj.slug)}
+                onFocus={() => setActive(proj.slug)}
+                className="group relative grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 overflow-hidden px-6 py-6 focus-visible:outline-offset-[-6px] md:grid-cols-[5rem_1fr_20rem_3rem] md:py-8"
+              >
+                <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100" />
+                <span className="relative font-mono text-xs text-muted transition-colors group-hover:text-signal group-focus-visible:text-signal">
+                  {String(n).padStart(2, "0")}
+                </span>
+                <span className="w-title relative inline-block origin-left font-display text-[clamp(2.2rem,7.4vw,7rem)] uppercase leading-[0.9] transition-[translate,color] duration-500 group-hover:translate-x-4 group-hover:text-paper group-focus-visible:translate-x-4 group-focus-visible:text-paper">
+                  {proj.title}
+                </span>
+                <span className="relative hidden font-mono text-[11px] uppercase leading-relaxed tracking-wider text-muted transition-colors group-hover:text-paper/70 group-focus-visible:text-paper/70 md:block">
+                  {proj.categories.join(" · ")} · {proj.year}
+                  <br />
+                  {proj.tags.join(" / ")}
+                </span>
+                <span className="relative text-right text-3xl transition-[rotate,color] duration-500 group-hover:-rotate-45 group-hover:text-signal group-focus-visible:-rotate-45 group-focus-visible:text-signal">
+                  →
+                </span>
+                <p className="relative col-span-full max-w-xl text-muted md:hidden">{proj.blurb}</p>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
 
       <div className="mt-12 px-6">
@@ -137,22 +184,32 @@ export default function Work({ repoCount }: { repoCount: number }) {
         </a>
       </div>
 
-      {/* Cursor-following preview card */}
+      {/* Cursor-following preview card: every image is mounted up front so hovering never waits on a download */}
       <div
         ref={preview}
-        className="pointer-events-none fixed left-0 top-0 z-40 hidden w-[22rem] overflow-hidden rounded-sm bg-ink text-paper shadow-2xl [@media(hover:hover)_and_(pointer:fine)]:block"
+        className="pointer-events-none fixed left-0 top-0 z-40 hidden w-[24rem] overflow-hidden rounded-sm bg-ink text-paper shadow-2xl [@media(hover:hover)_and_(pointer:fine)]:block"
         style={{ visibility: "hidden" }}
         aria-hidden
       >
-        <div className="relative h-40 overflow-hidden" style={{ background: p.accent }}>
-          <span className="absolute -bottom-6 -right-2 font-display text-[9rem] leading-none text-ink/25">
-            {String(active + 1).padStart(2, "0")}
-          </span>
-          <span className="absolute left-5 top-5 font-mono text-[10px] uppercase tracking-widest text-ink/70">{p.repo}</span>
+        <div className="relative aspect-[1200/630] overflow-hidden" style={{ background: current.accent }}>
+          {projects.map((proj) => (
+            <Image
+              key={proj.slug}
+              src={projectImage(proj)}
+              alt=""
+              fill
+              sizes="24rem"
+              unoptimized={!proj.image}
+              className={`object-cover object-top transition-opacity duration-300 ${proj.slug === current.slug ? "opacity-100" : "opacity-0"}`}
+            />
+          ))}
         </div>
         <div className="p-5">
-          <p className="font-display text-2xl uppercase">{p.title}</p>
-          <p className="mt-2 text-sm leading-relaxed text-paper/70">{p.blurb}</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-signal">
+            {current.categories.join(" · ")} · {current.year}
+          </p>
+          <p className="mt-1 font-display text-2xl uppercase">{current.title}</p>
+          <p className="mt-2 text-sm leading-relaxed text-paper/70">{current.blurb}</p>
         </div>
       </div>
     </section>

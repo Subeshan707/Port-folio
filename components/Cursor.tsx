@@ -40,7 +40,7 @@ export default function Cursor() {
   return (
     <div
       ref={dot}
-      className="pointer-events-none fixed left-0 top-0 z-[95] hidden h-[14px] w-[14px] rounded-full bg-paper mix-blend-difference"
+      className="pointer-events-none fixed left-0 top-0 z-[95] print:hidden hidden h-[14px] w-[14px] rounded-full bg-paper mix-blend-difference"
       aria-hidden
     />
   );

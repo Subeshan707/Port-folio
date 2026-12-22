@@ -56,10 +56,16 @@ export default function Hero() {
   );
 
   return (
-    <section id="top" ref={root} className="relative h-svh min-h-[560px] overflow-hidden bg-paper">
+    <section id="top" ref={root} className="relative h-svh overflow-hidden bg-paper portrait:min-h-[560px]">
       {/* Meta row */}
       <div className="h-meta absolute inset-x-0 top-20 grid grid-cols-2 gap-4 px-6 font-mono text-[11px] uppercase tracking-widest text-muted md:grid-cols-4">
-        <span className="h-fade">(Portfolio ©2026)</span>
+        <span className="h-fade inline-flex items-center gap-2 text-ink">
+          <span className="relative flex h-2 w-2" aria-hidden>
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+          </span>
+          {profile.availability}
+        </span>
         <span className="h-fade text-right md:text-left">{profile.role}</span>
         <span className="h-fade hidden md:block">Final-year B.Tech IT</span>
         <span className="h-fade hidden text-right md:block">
@@ -72,7 +78,7 @@ export default function Hero() {
       {/* Giant name: each letter is its own parallax layer */}
       <h1
         aria-label={profile.name}
-        className="absolute inset-x-0 top-1/2 grid -translate-y-1/2 grid-cols-4 justify-items-center px-[2vw] font-display text-[41vw] uppercase leading-[0.86] md:flex md:justify-between md:px-[1.5vw] md:text-[24.5vw] md:leading-[0.82]"
+        className="absolute inset-x-0 top-1/2 grid -translate-y-1/2 grid-cols-4 justify-items-center px-[2vw] font-display text-[min(41vw,27svh)] uppercase leading-[0.86] whitespace-nowrap landscape:flex landscape:justify-between landscape:px-[1.5vw] landscape:text-[min(24.5vw,46svh)] landscape:leading-[0.82] md:flex md:justify-between md:px-[1.5vw] md:text-[min(24.5vw,46svh)] md:leading-[0.82]"
       >
         {letters.map((l, i) => (
           <span key={i} className="h-letter-wrap inline-block overflow-hidden" aria-hidden>
@@ -82,7 +88,7 @@ export default function Hero() {
       </h1>
 
       {/* Rotating badge */}
-      <div className="h-badge h-fade absolute bottom-24 right-6 h-28 w-28 md:bottom-28 md:right-[7vw] md:h-36 md:w-36" aria-hidden>
+      <div className="h-badge h-fade absolute bottom-24 right-6 h-28 w-28 md:bottom-28 md:right-[7vw] md:h-36 md:w-36 [@media(max-height:700px)]:hidden" aria-hidden>
         <svg viewBox="0 0 100 100" className="h-badge-spin h-full w-full">
           <defs>
             <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
@@ -96,10 +102,9 @@ export default function Hero() {
 
       {/* Bottom row */}
       <div className="h-meta absolute inset-x-6 bottom-6 flex items-end justify-between gap-6">
-        <p className="h-fade max-w-[16ch] font-serif text-3xl italic leading-[1.05] md:max-w-none md:text-4xl">
+        <p className="h-fade max-w-[16ch] font-serif text-3xl italic leading-[1.05] md:max-w-none md:text-4xl [@media(max-height:500px)]:max-w-none [@media(max-height:500px)]:text-lg">
           Continuously learning,
-          <br />
-          constantly evolving.
+          <br className="[@media(max-height:500px)]:hidden" /> constantly evolving.
         </p>
         <span className="h-fade hidden font-mono text-[11px] uppercase tracking-widest text-muted md:block">Cobalakirouchenin</span>
         <span className="h-fade font-mono text-[11px] uppercase tracking-widest">Scroll ↓</span>
