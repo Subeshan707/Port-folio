@@ -29,7 +29,7 @@ export default function NoteHeader({ note }: { note: Note }) {
 
   return (
     <header ref={root} className="px-6 pb-14 pt-28 md:pb-20 md:pt-36">
-      <div className="nh-fade flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-muted">
+      <div className="nh-fade flex flex-wrap items-center justify-between gap-4 font-sans font-medium text-[11px] uppercase tracking-widest text-muted">
         <Link href="/notes" transitionTypes={["nav-back"]} className="transition-colors hover:text-ink">
           ← All notes
         </Link>
@@ -47,7 +47,7 @@ export default function NoteHeader({ note }: { note: Note }) {
       <p className="nh-fade mt-8 max-w-3xl font-serif text-2xl italic leading-snug md:text-3xl">{note.summary}</p>
       <ul className="nh-fade mt-6 flex flex-wrap gap-2">
         {note.tags.map((t) => (
-          <li key={t} className="rounded-full border border-ink/30 px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
+          <li key={t} className="rounded-full border border-ink/30 px-3 py-1 font-sans font-medium text-[11px] uppercase tracking-wider">
             {t}
           </li>
         ))}

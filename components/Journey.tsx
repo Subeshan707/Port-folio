@@ -52,7 +52,7 @@ export default function Journey() {
         {/* Sticky heading */}
         <div className="md:col-span-5">
           <div className="md:sticky md:top-28">
-            <p className="mb-8 font-mono text-[11px] uppercase tracking-widest text-paper/50">(05) — Path</p>
+            <p className="mb-8 font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">(05) — Path</p>
             <h2 className="font-display text-[clamp(4.5rem,13vw,12rem)] uppercase leading-[0.82]">
               The
               <br />
@@ -76,7 +76,7 @@ export default function Journey() {
               </p>
               <div className="j-body mt-6">
                 <h3 className="font-display text-[clamp(1.75rem,3vw,2.75rem)] uppercase leading-none">{m.title}</h3>
-                <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-signal-light">{m.org}</p>
+                <p className="mt-3 font-sans font-medium text-[11px] uppercase tracking-widest text-signal-light">{m.org}</p>
                 <p className="mt-4 max-w-lg text-lg text-paper/70">{m.detail}</p>
               </div>
             </li>

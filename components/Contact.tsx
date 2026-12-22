@@ -50,7 +50,7 @@ export default function Contact() {
       <div className="ct-inner flex flex-col md:min-h-svh justify-between px-6 pb-6 pt-28">
         <div>
           <div className="flex items-start justify-between gap-6">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-paper/50">(08) — Contact</p>
+            <p className="font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">(08) — Contact</p>
             <p className="max-w-xs text-right font-serif text-2xl italic leading-tight text-paper/70 md:text-3xl">
               Have an idea, an internship or a hackathon team?
             </p>
@@ -81,7 +81,7 @@ export default function Contact() {
                   href={profile.resume}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-3 rounded-full border border-paper/40 px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors hover:border-signal-light hover:text-signal-light"
+                  className="inline-flex items-center gap-3 rounded-full border border-paper/40 px-6 py-3 font-sans font-medium text-xs uppercase tracking-widest transition-colors hover:border-signal-light hover:text-signal-light"
                 >
                   Résumé ↗
                 </a>
@@ -91,7 +91,7 @@ export default function Contact() {
             <ContactForm />
           </div>
 
-          <div className="mt-16 grid gap-8 border-t border-paper/15 pt-6 font-mono text-[11px] uppercase tracking-widest text-paper/60 md:grid-cols-4">
+          <div className="mt-16 grid gap-8 border-t border-paper/15 pt-6 font-sans font-medium text-[11px] uppercase tracking-widest text-paper/60 md:grid-cols-4">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 md:col-span-2">
               {socials.map((s) => (
                 <li key={s.label}>

@@ -22,11 +22,11 @@ export default async function NoteImage({ params }: { params: Promise<{ slug: st
   const small = meta + tags.join(" ") + sign;
   const [anton, mono] = await Promise.all([
     loadGoogleFont("Anton", title),
-    loadGoogleFont("JetBrains Mono", small + small.toUpperCase() + small.toLowerCase()),
+    loadGoogleFont("Inter", small + small.toUpperCase() + small.toLowerCase()),
   ]);
   const fonts = [
     ...(anton ? [{ name: "Anton", data: anton, weight: 400 as const, style: "normal" as const }] : []),
-    ...(mono ? [{ name: "Mono", data: mono, weight: 400 as const, style: "normal" as const }] : []),
+    ...(mono ? [{ name: "Inter", data: mono, weight: 400 as const, style: "normal" as const }] : []),
   ];
 
   return new ImageResponse(
@@ -41,7 +41,7 @@ export default async function NoteImage({ params }: { params: Promise<{ slug: st
           background: INK,
           color: PAPER,
           padding: "48px 56px",
-          fontFamily: "Mono",
+          fontFamily: "Inter",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 2 }}>

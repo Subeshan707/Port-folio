@@ -72,7 +72,7 @@ export default function Manifesto({ repoCount }: { repoCount: number }) {
   return (
     <section id="about" ref={root} className="relative overflow-hidden bg-ink pb-32 pt-24 text-paper md:pb-48">
       <div className="px-6">
-        <p className="mb-10 font-mono text-[11px] uppercase tracking-widest text-paper/50">(01) — About</p>
+        <p className="mb-10 font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">(01) — About</p>
         <h2 className="font-display text-[clamp(2.75rem,10.5vw,11rem)] uppercase leading-[0.92]">
           {lines.map((parts, i) => (
             <span key={i} className={`m-line block md:whitespace-nowrap ${i % 2 ? "text-right" : ""}`}>
@@ -104,7 +104,7 @@ export default function Manifesto({ repoCount }: { repoCount: number }) {
               />
             </div>
           )}
-          <p className="font-mono text-[11px] uppercase tracking-widest text-paper/50">{profile.education}</p>
+          <p className="font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">{profile.education}</p>
         </div>
         <p className="text-xl leading-relaxed text-paper/80 md:col-span-5 md:text-2xl">{about}</p>
         <ul className="md:col-span-4 md:pl-8">

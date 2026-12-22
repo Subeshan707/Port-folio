@@ -12,7 +12,6 @@
   --font-display: var(--font-anton);
   --font-serif: var(--font-instrument);
   --font-sans: var(--font-inter);
-  --font-mono: var(--font-jet);
 }
 
 html {
@@ -24,6 +23,13 @@ body {
   color: #141a2e;
   font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: clip;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: inherit;
 }
 
 ::selection {
@@ -52,11 +58,6 @@ body {
   }
   body::after {
     display: none;
-  }
-  .custom-cursor,
-  .custom-cursor a,
-  .custom-cursor button {
-    cursor: auto;
   }
   @page {
     margin: 14mm;
@@ -121,13 +122,6 @@ body {
 .text-outline {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--stroke, #f5f6fa);
-}
-
-/* Hide the native pointer only while the custom cursor is active */
-.custom-cursor,
-.custom-cursor a,
-.custom-cursor button {
-  cursor: none;
 }
 
 /* Paper grain (desktop only: a fixed blended layer is costly to repaint on phones) */

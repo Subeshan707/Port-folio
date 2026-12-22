@@ -190,7 +190,7 @@ export default function CommandMenu() {
         className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-paper/15 bg-ink text-paper shadow-[0_40px_120px_-20px_rgba(0,0,0,.8)]"
       >
         <div className="flex items-center gap-3 border-b border-paper/15 px-5">
-          <span className="font-mono text-signal-light" aria-hidden>
+          <span className="font-sans font-medium text-signal-light" aria-hidden>
             →
           </span>
           <input
@@ -208,17 +208,17 @@ export default function CommandMenu() {
             aria-activedescendant={filtered[active] ? `cmd-${filtered[active].id}` : undefined}
             className="w-full bg-transparent py-5 text-lg text-paper outline-none placeholder:text-paper/35"
           />
-          <kbd className="shrink-0 rounded border border-paper/20 px-1.5 py-0.5 font-mono text-[10px] text-paper/50">ESC</kbd>
+          <kbd className="shrink-0 rounded border border-paper/20 px-1.5 py-0.5 font-sans font-medium text-[10px] text-paper/50">ESC</kbd>
         </div>
 
         <ul ref={list} id="cmd-list" role="listbox" aria-label="Results" className="max-h-[55vh] overflow-y-auto py-2">
-          {filtered.length === 0 && <li className="px-5 py-8 text-center font-mono text-xs uppercase tracking-widest text-paper/40">No matches</li>}
+          {filtered.length === 0 && <li className="px-5 py-8 text-center font-sans font-medium text-xs uppercase tracking-widest text-paper/40">No matches</li>}
           {filtered.map((item, i) => {
             const header = item.group !== lastGroup ? item.group : null;
             lastGroup = item.group;
             return (
               <li key={item.id} role="presentation">
-                {header && <p className="px-5 pb-1 pt-3 font-mono text-[10px] uppercase tracking-widest text-paper/40">{header}</p>}
+                {header && <p className="px-5 pb-1 pt-3 font-sans font-medium text-[10px] uppercase tracking-widest text-paper/40">{header}</p>}
                 <div
                   id={`cmd-${item.id}`}
                   role="option"
@@ -232,7 +232,7 @@ export default function CommandMenu() {
                 >
                   <span className="truncate">{item.id === "copy" && copied ? "Copied ✓" : item.label}</span>
                   {item.hint && (
-                    <span className={`shrink-0 truncate font-mono text-[11px] ${i === active ? "text-ink/70" : "text-paper/40"}`}>{item.hint}</span>
+                    <span className={`shrink-0 truncate font-sans font-medium text-[11px] ${i === active ? "text-ink/70" : "text-paper/40"}`}>{item.hint}</span>
                   )}
                 </div>
               </li>
@@ -240,7 +240,7 @@ export default function CommandMenu() {
           })}
         </ul>
 
-        <div className="flex justify-between gap-4 border-t border-paper/15 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-paper/40">
+        <div className="flex justify-between gap-4 border-t border-paper/15 px-5 py-3 font-sans font-medium text-[10px] uppercase tracking-widest text-paper/40">
           <span>↑ ↓ to move · Enter to open</span>
           <span>Ctrl K / ⌘K</span>
         </div>

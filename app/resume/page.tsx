@@ -14,13 +14,13 @@ export const metadata: Metadata = {
 const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 const H = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mb-4 border-b border-ink/20 pb-2 font-mono text-[11px] uppercase tracking-widest text-signal-deep print:mb-2 print:text-ink">{children}</h2>
+  <h2 className="mb-4 border-b border-ink/20 pb-2 font-sans font-medium text-[11px] uppercase tracking-widest text-signal-deep print:mb-2 print:text-ink">{children}</h2>
 );
 
 const Row = ({ left, right }: { left: React.ReactNode; right?: React.ReactNode }) => (
   <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
     <p className="font-semibold">{left}</p>
-    {right && <p className="font-mono text-xs text-muted">{right}</p>}
+    {right && <p className="font-sans font-medium text-xs text-muted">{right}</p>}
   </div>
 );
 
@@ -31,7 +31,7 @@ export default function Resume() {
   return (
     <PageTransition>
     <main id="main" className="min-h-svh bg-paper-2 px-4 pb-20 pt-24 print:bg-white print:p-0">
-      <div className="mx-auto mb-6 flex max-w-[52rem] items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest print:hidden">
+      <div className="mx-auto mb-6 flex max-w-[52rem] items-center justify-between gap-4 font-sans font-medium text-[11px] uppercase tracking-widest print:hidden">
         <Link href="/" transitionTypes={["nav-back"]} className="text-muted transition-colors hover:text-ink">
           ← Back to portfolio
         </Link>
@@ -42,7 +42,7 @@ export default function Resume() {
         <header className="border-b-2 border-ink pb-6">
           <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] uppercase leading-[0.9]">{profile.name}</h1>
           <p className="mt-2 font-serif text-2xl italic">{profile.role}</p>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] tracking-wide">
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-sans font-medium text-[11px] tracking-wide">
             <li>{profile.location}</li>
             <li>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -105,7 +105,7 @@ export default function Resume() {
                     <li key={a}>{a}</li>
                   ))}
                 </ul>
-                <p className="mt-1 font-mono text-[11px] text-muted">
+                <p className="mt-1 font-sans font-medium text-[11px] text-muted">
                   {p.stack.map((s) => s.tech).join(" · ")} · {strip(`${profile.github}/${p.repo}`)}
                 </p>
               </li>

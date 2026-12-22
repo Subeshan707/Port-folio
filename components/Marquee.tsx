@@ -65,7 +65,7 @@ export default function Marquee() {
   return (
     <section id="skills" ref={root} className="relative overflow-hidden bg-paper py-[14vw]" aria-label="Skills">
       <h2 className="sr-only">Skills</h2>
-      <p className="absolute left-6 top-8 font-mono text-[11px] uppercase tracking-widest text-muted">(04) — Toolkit</p>
+      <p className="absolute left-6 top-8 font-sans font-medium text-[11px] uppercase tracking-widest text-muted">(04) — Toolkit</p>
       <div className="relative">
         {tapes.map((t, i) => (
           <div key={i} className={`${t.cls} relative -mx-10 ${i === 1 ? "mt-[5vw]" : ""} py-4 md:py-5`}>

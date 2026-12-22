@@ -46,7 +46,7 @@ export default function NotesList({ notes, variant }: { notes: Note[]; variant: 
       <div className="px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="mb-8 font-mono text-[11px] uppercase tracking-widest text-muted">
+            <p className="mb-8 font-sans font-medium text-[11px] uppercase tracking-widest text-muted">
               {isPage ? (
                 <Link href="/" transitionTypes={["nav-back"]} className="transition-colors hover:text-ink">
                   ← Home
@@ -67,7 +67,7 @@ export default function NotesList({ notes, variant }: { notes: Note[]; variant: 
             <Link
               href="/notes"
               transitionTypes={["nav-forward"]}
-              className="rounded-full border border-ink px-6 py-3 font-mono text-[11px] uppercase tracking-widest transition-colors hover:bg-ink hover:text-paper"
+              className="rounded-full border border-ink px-6 py-3 font-sans font-medium text-[11px] uppercase tracking-widest transition-colors hover:bg-ink hover:text-paper"
             >
               All notes →
             </Link>
@@ -90,7 +90,7 @@ export default function NotesList({ notes, variant }: { notes: Note[]; variant: 
                     {n.summary}
                   </span>
                 </span>
-                <span className="relative flex flex-wrap gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-widest text-muted transition-colors group-hover:text-paper/60 md:col-span-3 md:flex-col md:items-end md:text-right">
+                <span className="relative flex flex-wrap gap-x-4 gap-y-2 font-sans font-medium text-[11px] uppercase tracking-widest text-muted transition-colors group-hover:text-paper/60 md:col-span-3 md:flex-col md:items-end md:text-right">
                   <span>{noteDate.format(new Date(n.date))}</span>
                   <span>{n.read} min read</span>
                   <span className="text-signal-deep group-hover:text-signal-light group-focus-visible:text-signal-light">{n.tags.slice(0, 2).join(" · ")}</span>

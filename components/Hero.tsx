@@ -58,7 +58,7 @@ export default function Hero() {
   return (
     <section id="top" ref={root} className="relative h-svh overflow-hidden bg-paper portrait:min-h-[560px]">
       {/* Meta row */}
-      <div className="h-meta absolute inset-x-0 top-20 grid grid-cols-2 gap-4 px-6 font-mono text-[11px] uppercase tracking-widest text-muted md:grid-cols-4">
+      <div className="h-meta absolute inset-x-0 top-20 grid grid-cols-2 gap-4 px-6 font-sans font-medium text-[11px] uppercase tracking-widest text-muted md:grid-cols-4">
         <span className="h-fade col-span-2 flex items-start gap-2 whitespace-nowrap text-ink md:col-span-1">
           <span className="relative mt-[0.3em] flex h-2 w-2 shrink-0" aria-hidden>
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
@@ -93,7 +93,7 @@ export default function Hero() {
           <defs>
             <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
           </defs>
-          <text className="fill-ink font-mono text-[9.5px] uppercase tracking-[0.18em]">
+          <text className="fill-ink font-sans font-medium text-[9.5px] uppercase tracking-[0.18em]">
             <textPath href="#badge-circle">Web • AI • Quantum • Full-stack •</textPath>
           </text>
         </svg>
@@ -106,8 +106,8 @@ export default function Hero() {
           Continuously learning,
           <br className="[@media(max-height:500px)]:hidden" /> constantly evolving.
         </p>
-        <span className="h-fade hidden font-mono text-[11px] uppercase tracking-widest text-muted md:block">Cobalakirouchenin</span>
-        <span className="h-fade font-mono text-[11px] uppercase tracking-widest">Scroll ↓</span>
+        <span className="h-fade hidden font-sans font-medium text-[11px] uppercase tracking-widest text-muted md:block">Cobalakirouchenin</span>
+        <span className="h-fade font-sans font-medium text-[11px] uppercase tracking-widest">Scroll ↓</span>
       </div>
 
       {/* Ink portal that opens into the next section */}

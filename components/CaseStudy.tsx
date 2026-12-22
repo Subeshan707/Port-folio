@@ -81,7 +81,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
       <main id="main">
         {/* Hero */}
         <section className="cs-hero relative overflow-hidden bg-paper px-6 pb-20 pt-28 md:pb-28 md:pt-36">
-          <div className="cs-fade flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-muted">
+          <div className="cs-fade flex flex-wrap items-center justify-between gap-4 font-sans font-medium text-[11px] uppercase tracking-widest text-muted">
             <Link href="/#work" transitionTypes={["nav-back"]} className="transition-colors hover:text-ink">
               ← All work
             </Link>
@@ -103,10 +103,10 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
           <div className="mt-10 grid gap-8 md:grid-cols-12">
             <p className="cs-fade font-serif text-2xl italic leading-snug md:col-span-7 md:text-3xl">{p.blurb}</p>
             <div className="cs-fade flex flex-col gap-4 md:col-span-4 md:col-start-9">
-              {p.context && <p className="font-mono text-[11px] uppercase tracking-widest text-signal-deep">{p.context}</p>}
+              {p.context && <p className="font-sans font-medium text-[11px] uppercase tracking-widest text-signal-deep">{p.context}</p>}
               <ul className="flex flex-wrap gap-2">
                 {p.tags.map((t) => (
-                  <li key={t} className="rounded-full border border-ink/30 px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
+                  <li key={t} className="rounded-full border border-ink/30 px-3 py-1 font-sans font-medium text-[11px] uppercase tracking-wider">
                     {t}
                   </li>
                 ))}
@@ -116,7 +116,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
                   href={`${profile.github}/${p.repo}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full bg-ink px-5 py-3 font-mono text-[11px] uppercase tracking-widest text-paper transition-transform hover:scale-105"
+                  className="rounded-full bg-ink px-5 py-3 font-sans font-medium text-[11px] uppercase tracking-widest text-paper transition-transform hover:scale-105"
                 >
                   View code ↗
                 </a>
@@ -125,7 +125,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
                     href={p.live}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-full border border-ink px-5 py-3 font-mono text-[11px] uppercase tracking-widest transition-colors hover:bg-ink hover:text-paper"
+                    className="rounded-full border border-ink px-5 py-3 font-sans font-medium text-[11px] uppercase tracking-widest transition-colors hover:bg-ink hover:text-paper"
                   >
                     Live demo ↗
                   </a>
@@ -149,7 +149,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
                 className={`cs-img scale-[1.14] ${p.image ? "object-contain object-center" : "object-cover"}`}
               />
             </div>
-            <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-widest text-muted">
+            <figcaption className="mt-3 font-sans font-medium text-[11px] uppercase tracking-widest text-muted">
               {p.image ? p.imageAlt : "Project cover"}
             </figcaption>
           </figure>
@@ -158,7 +158,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
         {/* Overview + results */}
         <section className="bg-ink px-6 py-24 text-paper md:py-32">
           <div className="grid gap-10 md:grid-cols-12">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-paper/50 md:col-span-3">(01) — Overview</p>
+            <p className="font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50 md:col-span-3">(01) — Overview</p>
             <p className="text-2xl leading-relaxed text-paper/85 md:col-span-8 md:text-3xl">{p.overview}</p>
           </div>
           <ul className="cs-results mt-20 grid gap-10 border-t border-paper/15 pt-12 sm:grid-cols-3">
@@ -181,7 +181,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
           >
             ?
           </span>
-          <p className="relative font-mono text-[11px] uppercase tracking-widest text-muted">(02) — The problem</p>
+          <p className="relative font-sans font-medium text-[11px] uppercase tracking-widest text-muted">(02) — The problem</p>
           <p className="relative mt-8 max-w-5xl font-serif text-[clamp(2rem,4.6vw,4.5rem)] italic leading-[1.1]">{p.problem}</p>
         </section>
 
@@ -190,7 +190,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-4">
               <div className="md:sticky md:top-28">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-muted">(03) — Approach</p>
+                <p className="font-sans font-medium text-[11px] uppercase tracking-widest text-muted">(03) — Approach</p>
                 <h2 className="mt-6 font-display text-[clamp(3rem,8vw,7rem)] uppercase leading-[0.85]">
                   How it <br />
                   <span className="text-signal">works.</span>
@@ -214,7 +214,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
         <section className="bg-ink px-6 py-24 text-paper md:py-32">
           <div className="grid gap-16 md:grid-cols-2">
             <div className="cs-features">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-paper/50">(04) — Key features</p>
+              <p className="font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">(04) — Key features</p>
               <ul className="mt-8 flex flex-wrap gap-3">
                 {p.features.map((f) => (
                   <li key={f} className="cs-chip rounded-full border border-paper/25 px-5 py-3 text-base">
@@ -224,11 +224,11 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
               </ul>
             </div>
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-widest text-paper/50">(05) — Stack</p>
+              <p className="font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">(05) — Stack</p>
               <dl className="mt-8 border-t border-paper/15">
                 {p.stack.map((s) => (
                   <div key={s.layer} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-paper/15 py-4">
-                    <dt className="font-mono text-[11px] uppercase tracking-widest" style={{ color: p.accent }}>
+                    <dt className="font-sans font-medium text-[11px] uppercase tracking-widest" style={{ color: p.accent }}>
                       {s.layer}
                     </dt>
                     <dd className="text-paper/85">{s.tech}</dd>
@@ -243,12 +243,12 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
         <section className="cs-next relative overflow-hidden bg-paper">
           <Link href={`/work/${next.slug}`} transitionTypes={["nav-forward"]} className="group block px-6 py-24 focus-visible:outline-offset-[-8px] md:py-36">
             <span className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-700 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-y-100" style={{ background: next.accent }} />
-            <p className="relative font-mono text-[11px] uppercase tracking-widest text-muted group-hover:text-ink">Next project →</p>
+            <p className="relative font-sans font-medium text-[11px] uppercase tracking-widest text-muted group-hover:text-ink">Next project →</p>
             <p className="cs-next-title relative mt-4 whitespace-nowrap font-display text-[clamp(3.5rem,13vw,13rem)] uppercase leading-none">
               {next.title}
             </p>
           </Link>
-          <div className="relative flex flex-wrap justify-between gap-4 border-t border-ink/15 px-6 py-6 font-mono text-[11px] uppercase tracking-widest text-muted">
+          <div className="relative flex flex-wrap justify-between gap-4 border-t border-ink/15 px-6 py-6 font-sans font-medium text-[11px] uppercase tracking-widest text-muted">
             <span>© 2026 {profile.name}</span>
             <Link href="/#contact" transitionTypes={["nav-back"]} className="transition-colors hover:text-ink">
               Get in touch →

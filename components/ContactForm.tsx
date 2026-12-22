@@ -103,11 +103,11 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-full bg-signal-light px-8 py-4 font-mono text-xs uppercase tracking-widest text-ink transition-transform hover:scale-105 disabled:opacity-60"
+          className="rounded-full bg-signal-light px-8 py-4 font-sans font-medium text-xs uppercase tracking-widest text-ink transition-transform hover:scale-105 disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send message →"}
         </button>
-        <p role="status" aria-live="polite" className="font-mono text-[11px] uppercase tracking-widest text-paper/60">
+        <p role="status" aria-live="polite" className="font-sans font-medium text-[11px] uppercase tracking-widest text-paper/60">
           {status === "sent" && "Thanks — I'll reply soon."}
           {status === "error" && "Something went wrong. Please try again."}
           {status === "limited" && "Too many messages. Please try again in a few minutes."}

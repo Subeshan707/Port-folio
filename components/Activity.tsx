@@ -83,7 +83,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
       </span>
 
       <div className="relative px-6">
-        <p className="mb-8 font-mono text-[11px] uppercase tracking-widest text-paper/50">(03) — Activity · updated daily</p>
+        <p className="mb-8 font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">(03) — Activity · updated daily</p>
         <h2 className="font-display text-[clamp(3.5rem,12vw,11rem)] uppercase leading-[0.85]">
           Still <span className="font-serif normal-case italic text-signal-light">shipping.</span>
         </h2>
@@ -107,10 +107,10 @@ export default function Activity({ github, leetcode, contributions }: Props) {
         {contributions && (
           <div className="mt-20">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-              <h3 className="font-mono text-[11px] uppercase tracking-widest text-paper/50">
+              <h3 className="font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">
                 <span className="text-paper">{contributions.total}</span> GitHub contributions · last 12 months
               </h3>
-              <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-paper/40" aria-hidden>
+              <span className="flex items-center gap-1.5 font-sans font-medium text-[10px] uppercase tracking-widest text-paper/40" aria-hidden>
                 Less
                 {levelColor.map((c) => (
                   <span key={c} className="h-2.5 w-2.5 rounded-[2px]" style={{ background: c }} />
@@ -126,7 +126,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
                   const showMonth = first && (w === 0 || first.date.slice(8) <= "07");
                   return (
                     <div key={w} className="a-week relative flex flex-col gap-[3px] pt-5 md:flex-1">
-                      <span className="absolute left-0 top-0 whitespace-nowrap font-mono text-[10px] uppercase leading-none text-paper/40">
+                      <span className="absolute left-0 top-0 whitespace-nowrap font-sans font-medium text-[10px] uppercase leading-none text-paper/40">
                         {showMonth ? monthFmt.format(new Date(first.date)) : ""}
                       </span>
                       {week.map((d, i) =>
@@ -153,11 +153,11 @@ export default function Activity({ github, leetcode, contributions }: Props) {
           {/* Languages */}
           {github.languages.length > 0 && (
             <div className="lg:col-span-4">
-              <h3 className="mb-6 font-mono text-[11px] uppercase tracking-widest text-paper/50">Languages · by repository</h3>
+              <h3 className="mb-6 font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">Languages · by repository</h3>
               <ul className="space-y-4">
                 {github.languages.map((l) => (
                   <li key={l.name}>
-                    <div className="mb-1.5 flex justify-between font-mono text-xs uppercase tracking-wider">
+                    <div className="mb-1.5 flex justify-between font-sans font-medium text-xs uppercase tracking-wider">
                       <span>{l.name}</span>
                       <span className="text-paper/50">{l.count}</span>
                     </div>
@@ -173,7 +173,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
           {/* LeetCode */}
           {leetcode && (
             <div className="lg:col-span-3">
-              <h3 className="mb-6 font-mono text-[11px] uppercase tracking-widest text-paper/50">LeetCode · solved</h3>
+              <h3 className="mb-6 font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">LeetCode · solved</h3>
               <ul className="space-y-4">
                 {[
                   { k: "Easy", v: leetcode.easy, c: "#10b981" },
@@ -181,7 +181,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
                   { k: "Hard", v: leetcode.hard, c: "#f87171" },
                 ].map((d) => (
                   <li key={d.k}>
-                    <div className="mb-1.5 flex justify-between font-mono text-xs uppercase tracking-wider">
+                    <div className="mb-1.5 flex justify-between font-sans font-medium text-xs uppercase tracking-wider">
                       <span>{d.k}</span>
                       <span className="text-paper/50">{d.v}</span>
                     </div>
@@ -195,7 +195,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
                 href={profile.leetcode}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-block font-mono text-[11px] uppercase tracking-widest text-paper/60 transition-colors hover:text-signal-light"
+                className="mt-6 inline-block font-sans font-medium text-[11px] uppercase tracking-widest text-paper/60 transition-colors hover:text-signal-light"
               >
                 LeetCode profile ↗
               </a>
@@ -205,7 +205,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
           {/* Recently pushed */}
           {github.recent.length > 0 && (
             <div className="lg:col-span-5">
-              <h3 className="mb-6 font-mono text-[11px] uppercase tracking-widest text-paper/50">Recently pushed</h3>
+              <h3 className="mb-6 font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">Recently pushed</h3>
               <ul className="border-t border-paper/15">
                 {github.recent.map((r) => (
                   <li key={r.name} className="a-row border-b border-paper/15">
@@ -214,7 +214,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
                         <span className="block truncate font-display text-2xl uppercase leading-tight transition-colors group-hover:text-signal-light">
                           {r.name.replace(/[-_]/g, " ")}
                         </span>
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-paper/50">
+                        <span className="font-sans font-medium text-[11px] uppercase tracking-wider text-paper/50">
                           {r.language ?? "—"} · {dateFmt.format(new Date(r.pushedAt))}
                         </span>
                       </span>
