@@ -35,8 +35,8 @@ export default function Certifications() {
         });
         gsap.fromTo(
           ".c-head",
-          { xPercent: 0 },
-          { xPercent: -12, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } }
+          { xPercent: 1 },
+          { xPercent: -1, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } }
         );
       });
     },
@@ -47,7 +47,7 @@ export default function Certifications() {
     <section id="certs" ref={root} className="relative bg-paper pb-32 pt-28 md:pt-40">
       <div className="overflow-hidden px-6">
         <p className="mb-8 font-mono text-[11px] uppercase tracking-widest text-muted">(06) — Certifications</p>
-        <h2 className="c-head font-display text-[clamp(3.5rem,15vw,14rem)] md:whitespace-nowrap uppercase leading-[0.82]">
+        <h2 className="c-head font-display text-[clamp(3.5rem,11.5vw,15rem)] md:whitespace-nowrap uppercase leading-[0.82]">
           Certified <span className="font-serif normal-case italic text-signal">&amp;</span> curious
         </h2>
       </div>
