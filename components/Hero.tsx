@@ -78,7 +78,7 @@ export default function Hero() {
       {/* Giant name: each letter is its own parallax layer */}
       <h1
         aria-label={profile.name}
-        className="absolute inset-x-0 top-1/2 grid -translate-y-1/2 grid-cols-4 justify-items-center px-[2vw] font-display text-[min(41vw,27svh)] uppercase leading-[0.86] whitespace-nowrap landscape:flex landscape:justify-between landscape:px-[1.5vw] landscape:text-[min(24.5vw,46svh)] landscape:leading-[0.82] md:flex md:justify-between md:px-[1.5vw] md:text-[min(24.5vw,46svh)] md:leading-[0.82]"
+        className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between whitespace-nowrap px-[1.5vw] font-display text-[min(24.5vw,46svh)] uppercase leading-[0.82]"
       >
         {letters.map((l, i) => (
           <span key={i} className="h-letter-wrap inline-block overflow-hidden" aria-hidden>
