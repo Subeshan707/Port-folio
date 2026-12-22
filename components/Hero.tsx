@@ -58,7 +58,7 @@ export default function Hero() {
   return (
     <section id="top" ref={root} className="relative h-svh overflow-hidden bg-paper portrait:min-h-[560px]">
       {/* Meta row */}
-      <div className="h-meta absolute inset-x-0 top-20 grid grid-cols-2 gap-4 px-6 font-sans font-medium text-[11px] uppercase tracking-widest text-muted md:grid-cols-4">
+      <div className="h-meta absolute inset-x-0 top-20 grid grid-cols-2 gap-4 px-6 font-sans font-medium text-[11px] uppercase tracking-widest text-muted md:grid-cols-3">
         <span className="h-fade col-span-2 flex items-start gap-2 whitespace-nowrap text-ink md:col-span-1">
           <span className="relative mt-[0.3em] flex h-2 w-2 shrink-0" aria-hidden>
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
@@ -67,12 +67,7 @@ export default function Hero() {
           {profile.availability}
         </span>
         <span className="h-fade col-span-2 -mt-2 pl-4 md:col-span-1 md:mt-0 md:pl-0">{profile.role}</span>
-        <span className="h-fade hidden md:block">Final-year B.Tech IT</span>
-        <span className="h-fade hidden text-right md:block">
-          11.93°N · 79.83°E
-          <br />
-          Puducherry, IN
-        </span>
+        <span className="h-fade hidden text-right md:block">Final-year B.Tech IT</span>
       </div>
 
       {/* Giant name: each letter is its own parallax layer */}

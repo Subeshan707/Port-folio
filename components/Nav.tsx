@@ -29,6 +29,7 @@ export default function Nav() {
   // The menu belongs to the page it was opened on, so any navigation closes it
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
+  const [hidden, setHidden] = useState(false);
 
   const active =
     pathname === "/" ? spy : pathname.startsWith("/notes") ? "/notes" : pathname.startsWith("/work") ? "/#work" : null;
@@ -51,6 +52,21 @@ export default function Nav() {
     return () => io.disconnect();
   }, [pathname]);
 
+  // Slide away while scrolling down; any small scroll up brings it straight back
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - last;
+      if (y < 80) setHidden(false);
+      else if (delta > 4) setHidden(true);
+      else if (delta < -2) setHidden(false);
+      if (Math.abs(delta) > 2) last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenOn(null);
@@ -65,7 +81,11 @@ export default function Nav() {
   });
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur-md print:hidden">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur-md transition-transform duration-300 ease-out print:hidden ${
+        hidden && !open ? "-translate-y-full" : "translate-y-0"
+      }`}
+    >
       <nav aria-label="Primary" className="grid h-16 grid-cols-[1fr_auto] items-center gap-6 px-6 lg:grid-cols-[1fr_auto_1fr]">
         {/* Monogram + name */}
         <Link

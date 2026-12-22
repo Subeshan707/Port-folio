@@ -91,8 +91,8 @@ export default function Contact() {
             <ContactForm />
           </div>
 
-          <div className="mt-16 grid gap-8 border-t border-paper/15 pt-6 font-sans font-medium text-[11px] uppercase tracking-widest text-paper/60 md:grid-cols-4">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 md:col-span-2">
+          <div className="mt-16 grid gap-8 border-t border-paper/15 pt-6 font-sans font-medium text-[11px] uppercase tracking-widest text-paper/60 md:grid-cols-2">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a href={s.href} target="_blank" rel="noreferrer" className="transition-colors hover:text-signal-light">
@@ -101,7 +101,6 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
-            <span>Puducherry, India</span>
             <div className="flex justify-between gap-6 md:justify-end">
               <span>© 2026 {profile.name}</span>
               <a href="#top" className="transition-colors hover:text-signal-light">
