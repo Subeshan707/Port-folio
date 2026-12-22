@@ -1,9 +1,9 @@
 import Hero from "@/components/Hero";
-import About from "@/components/About";
+import Manifesto from "@/components/Manifesto";
 import Work from "@/components/Work";
 import Activity from "@/components/Activity";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
+import Marquee from "@/components/Marquee";
+import Journey from "@/components/Journey";
 import Certifications from "@/components/Certifications";
 import NotesList from "@/components/NotesList";
 import Contact from "@/components/Contact";
@@ -51,11 +51,11 @@ export default async function Home() {
         <JsonLd data={person} />
         <JsonLd data={website} />
         <Hero />
-        <About repoCount={github.publicRepos} />
+        <Manifesto repoCount={github.publicRepos} />
         <Work repoCount={github.publicRepos} />
         <Activity github={github} leetcode={leetcode} contributions={contributions} />
-        <Skills />
-        <Experience />
+        <Marquee />
+        <Journey />
         <Certifications />
         <NotesList notes={notes} variant="teaser" />
         <Contact />

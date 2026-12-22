@@ -2,18 +2,20 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { gsap } from "gsap";
 import { profile, projects } from "@/lib/data";
 import { notes } from "@/lib/notes";
 
 type Item = { id: string; group: string; label: string; hint?: string; run: () => void };
 
-/** Open from anywhere: Ctrl+K / ⌘K, or dispatch this event. */
+/** Open from anywhere: Ctrl+K / ⌘K, or dispatch this event (the nav button does). */
 export const OPEN_COMMAND_MENU = "open-command-menu";
 
 export default function CommandMenu() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const panel = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -42,7 +44,7 @@ export default function CommandMenu() {
     (href: string, back = false) => {
       close();
       if (href.startsWith("/#") && pathname === "/") {
-        // A real anchor click scrolls smoothly (CSS scroll-behavior) and updates the hash
+        // A real anchor click lets SmoothScroll (Lenis) handle the scroll
         const a = document.createElement("a");
         a.href = href;
         document.body.appendChild(a);
@@ -66,11 +68,9 @@ export default function CommandMenu() {
   const items = useMemo<Item[]>(
     () => [
       { id: "home", group: "Go to", label: "Home", run: () => go(pathname === "/" ? "/#top" : "/", true) },
-      { id: "about", group: "Go to", label: "About", run: () => go("/#about") },
-      { id: "work", group: "Go to", label: "Projects", run: () => go("/#work") },
+      { id: "work", group: "Go to", label: "Work", run: () => go("/#work") },
       { id: "activity", group: "Go to", label: "Activity · GitHub & LeetCode", run: () => go("/#activity") },
-      { id: "skills", group: "Go to", label: "Skills", run: () => go("/#skills") },
-      { id: "path", group: "Go to", label: "Experience · education & hackathons", run: () => go("/#path") },
+      { id: "path", group: "Go to", label: "Path · education & hackathons", run: () => go("/#path") },
       { id: "certs", group: "Go to", label: "Certifications", run: () => go("/#certs") },
       { id: "contact", group: "Go to", label: "Contact", run: () => go("/#contact") },
       { id: "resume", group: "Go to", label: "Résumé", hint: "printable", run: () => go("/resume") },
@@ -141,11 +141,13 @@ export default function CommandMenu() {
     };
   }, [close, show]);
 
-  // Open/close: focus management
+  // Open/close: focus management + entrance animation
   useEffect(() => {
     if (open) {
       returnFocus.current = document.activeElement as HTMLElement | null;
       requestAnimationFrame(() => input.current?.focus());
+      gsap.fromTo(panel.current, { y: 24, opacity: 0, scale: 0.98 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" });
+      gsap.fromTo(".cmd-backdrop", { opacity: 0 }, { opacity: 1, duration: 0.3 });
     } else {
       returnFocus.current?.focus?.();
     }
@@ -178,15 +180,19 @@ export default function CommandMenu() {
 
   let lastGroup = "";
   return (
-    <div className="fixed inset-0 z-[96] flex items-start justify-center px-4 pt-[12vh] print:hidden" onKeyDown={onKeyDown}>
-      <div className="animate-fade absolute inset-0 bg-ink/40" onClick={close} aria-hidden />
+    <div className="fixed inset-0 z-[96] flex items-start justify-center px-4 pt-[12vh] print:hidden" data-lenis-prevent onKeyDown={onKeyDown}>
+      <div className="cmd-backdrop absolute inset-0 bg-ink/70 backdrop-blur-sm" onClick={close} aria-hidden />
       <div
+        ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label="Quick menu"
-        className="animate-pop relative w-full max-w-xl overflow-hidden rounded-xl border border-line bg-white text-ink shadow-2xl"
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-paper/15 bg-ink text-paper shadow-[0_40px_120px_-20px_rgba(0,0,0,.8)]"
       >
-        <div className="flex items-center gap-3 border-b border-line px-5">
+        <div className="flex items-center gap-3 border-b border-paper/15 px-5">
+          <span className="font-mono text-signal" aria-hidden>
+            →
+          </span>
           <input
             ref={input}
             value={query}
@@ -200,19 +206,19 @@ export default function CommandMenu() {
             aria-expanded="true"
             aria-controls="cmd-list"
             aria-activedescendant={filtered[active] ? `cmd-${filtered[active].id}` : undefined}
-            className="w-full bg-transparent py-4 text-base text-ink outline-none placeholder:text-muted"
+            className="w-full bg-transparent py-5 text-lg text-paper outline-none placeholder:text-paper/35"
           />
-          <kbd className="shrink-0 rounded border border-line px-1.5 py-0.5 text-xs text-muted">Esc</kbd>
+          <kbd className="shrink-0 rounded border border-paper/20 px-1.5 py-0.5 font-mono text-[10px] text-paper/50">ESC</kbd>
         </div>
 
         <ul ref={list} id="cmd-list" role="listbox" aria-label="Results" className="max-h-[55vh] overflow-y-auto py-2">
-          {filtered.length === 0 && <li className="px-5 py-8 text-center text-sm text-muted">No matches</li>}
+          {filtered.length === 0 && <li className="px-5 py-8 text-center font-mono text-xs uppercase tracking-widest text-paper/40">No matches</li>}
           {filtered.map((item, i) => {
             const header = item.group !== lastGroup ? item.group : null;
             lastGroup = item.group;
             return (
               <li key={item.id} role="presentation">
-                {header && <p className="px-5 pb-1 pt-3 text-xs font-semibold text-muted">{header}</p>}
+                {header && <p className="px-5 pb-1 pt-3 font-mono text-[10px] uppercase tracking-widest text-paper/40">{header}</p>}
                 <div
                   id={`cmd-${item.id}`}
                   role="option"
@@ -220,13 +226,13 @@ export default function CommandMenu() {
                   data-index={i}
                   onMouseMove={() => setActive(i)}
                   onClick={() => item.run()}
-                  className={`mx-2 flex cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2 text-sm ${
-                    i === active ? "bg-paper-2 text-ink" : "text-ink/80"
+                  className={`mx-2 flex cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2.5 transition-colors ${
+                    i === active ? "bg-signal text-ink" : "text-paper/85"
                   }`}
                 >
-                  <span className="truncate">{item.id === "copy" && copied ? "Copied" : item.label}</span>
+                  <span className="truncate">{item.id === "copy" && copied ? "Copied ✓" : item.label}</span>
                   {item.hint && (
-                    <span className="shrink-0 truncate text-xs text-muted">{item.hint}</span>
+                    <span className={`shrink-0 truncate font-mono text-[11px] ${i === active ? "text-ink/70" : "text-paper/40"}`}>{item.hint}</span>
                   )}
                 </div>
               </li>
@@ -234,7 +240,7 @@ export default function CommandMenu() {
           })}
         </ul>
 
-        <div className="flex justify-between gap-4 border-t border-line px-5 py-2.5 text-xs text-muted">
+        <div className="flex justify-between gap-4 border-t border-paper/15 px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-paper/40">
           <span>↑ ↓ to move · Enter to open</span>
           <span>Ctrl K / ⌘K</span>
         </div>

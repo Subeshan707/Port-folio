@@ -14,13 +14,13 @@ export const metadata: Metadata = {
 const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 const H = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mb-3 border-b border-line pb-2 text-sm font-semibold uppercase tracking-wide text-signal print:mb-2 print:text-ink">{children}</h2>
+  <h2 className="mb-4 border-b border-ink/20 pb-2 font-mono text-[11px] uppercase tracking-widest text-signal print:mb-2 print:text-ink">{children}</h2>
 );
 
 const Row = ({ left, right }: { left: React.ReactNode; right?: React.ReactNode }) => (
   <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
     <p className="font-semibold">{left}</p>
-    {right && <p className="text-sm text-muted">{right}</p>}
+    {right && <p className="font-mono text-xs text-muted">{right}</p>}
   </div>
 );
 
@@ -30,19 +30,19 @@ export default function Resume() {
 
   return (
     <PageTransition>
-    <main id="main" className="bg-paper-2 px-4 pb-20 pt-8 sm:pt-12 print:bg-white print:p-0">
-      <div className="mx-auto mb-6 flex max-w-[52rem] items-center justify-between gap-4 text-sm print:hidden">
-        <Link href="/" transitionTypes={["nav-back"]} className="font-medium text-muted transition-colors hover:text-ink">
+    <main id="main" className="min-h-svh bg-paper-2 px-4 pb-20 pt-24 print:bg-white print:p-0">
+      <div className="mx-auto mb-6 flex max-w-[52rem] items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest print:hidden">
+        <Link href="/" transitionTypes={["nav-back"]} className="text-muted transition-colors hover:text-ink">
           ← Back to portfolio
         </Link>
         <PrintButton />
       </div>
 
-      <article className="mx-auto max-w-[52rem] rounded-xl border border-line bg-white p-6 text-[15px] shadow-sm sm:p-10 md:p-14 print:rounded-none print:border-0 print:max-w-none print:bg-white print:p-0 print:text-[13px] print:shadow-none">
-        <header className="border-b border-ink/80 pb-6">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{profile.name}</h1>
-          <p className="mt-1 text-lg font-medium text-signal print:text-ink">{profile.role}</p>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+      <article className="mx-auto max-w-[52rem] bg-paper p-8 text-[15px] shadow-[0_30px_80px_-30px_rgba(0,0,0,.35)] md:p-14 print:max-w-none print:bg-white print:p-0 print:text-[13px] print:shadow-none">
+        <header className="border-b-2 border-ink pb-6">
+          <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] uppercase leading-[0.9]">{profile.name}</h1>
+          <p className="mt-2 font-serif text-2xl italic">{profile.role}</p>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] tracking-wide">
             <li>{profile.location}</li>
             <li>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -105,7 +105,7 @@ export default function Resume() {
                     <li key={a}>{a}</li>
                   ))}
                 </ul>
-                <p className="mt-1 text-sm text-muted">
+                <p className="mt-1 font-mono text-[11px] text-muted">
                   {p.stack.map((s) => s.tech).join(" · ")} · {strip(`${profile.github}/${p.repo}`)}
                 </p>
               </li>

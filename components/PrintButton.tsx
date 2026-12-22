@@ -5,9 +5,9 @@ export default function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex items-center rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-ink/85"
+      className="rounded-full bg-ink px-5 py-3 font-mono text-[11px] uppercase tracking-widest text-paper transition-colors hover:bg-signal hover:text-ink"
     >
-      Save as PDF
+      Save as PDF / Print ↓
     </button>
   );
 }

@@ -1,133 +1,44 @@
 @import "tailwindcss";
 
-/* One typeface (Inter) everywhere: Tailwind's font-sans and every fallback point to it. */
 @theme inline {
-  --color-paper: #fafaf9;
-  --color-paper-2: #f1f0ed;
-  --color-line: #e5e3de;
-  --color-ink: #111111;
-  --color-muted: #5c5c5c;
-  --color-signal: #c2410c;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #ece8df;
+  --color-paper-2: #ded8cb;
+  --color-ink: #0e0e0e;
+  --color-signal: #ff4f1f;
+  --color-muted: #77736a;
+  --font-display: var(--font-anton);
+  --font-serif: var(--font-instrument);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jet);
 }
 
 html {
-  background: #fafaf9;
-  scroll-behavior: smooth;
+  background: #0e0e0e;
 }
 
 body {
-  background: #fafaf9;
-  color: #111111;
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  background: #ece8df;
+  color: #0e0e0e;
+  font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: clip;
 }
 
-/* Every form control and code sample uses the same face */
-button,
-input,
-textarea,
-select,
-code,
-pre,
-kbd {
-  font-family: inherit;
-}
-
 ::selection {
-  background: #fed7aa;
-  color: #111111;
+  background: #ff4f1f;
+  color: #0e0e0e;
 }
 
-/* Anchored sections stop below the sticky header */
-[id] {
-  scroll-margin-top: 5rem;
-}
-
+/* Visible keyboard focus everywhere (mouse clicks don't trigger :focus-visible).
+   In the base layer so per-element utilities (e.g. outline-none on inputs) can override it. */
 @layer base {
-  /* Visible keyboard focus (mouse clicks don't trigger :focus-visible).
-     In the base layer so per-element utilities can override it. */
   :focus-visible {
-    outline: 2px solid #c2410c;
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2px solid #ff4f1f;
+    outline-offset: 4px;
+    border-radius: 2px;
   }
+  /* Sections that only receive focus from the skip link / anchor scroll */
   [tabindex="-1"]:focus-visible {
     outline: none;
-  }
-}
-
-/* ── Motion: short and subtle ───────────────────────────────────────────────────────
-   Above the fold: a one-time fade-up on load (pure CSS, no JS needed).
-   Below the fold: [data-reveal] blocks fade up once as they enter the viewport
-   (components/RevealObserver.tsx). With reduced motion, fades only, no movement. */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-.animate-rise {
-  animation: rise 0.6s ease-out both;
-  animation-delay: calc(var(--delay, 0) * 80ms);
-}
-/* Quick menu: a 200ms fade (backdrop) and fade-up (panel) */
-.animate-fade {
-  animation: fade 0.2s ease-out both;
-}
-.animate-pop {
-  animation: rise 0.2s ease-out both;
-}
-
-.reveal-ready [data-reveal]:not([data-shown]) {
-  opacity: 0;
-  transform: translateY(12px);
-}
-.reveal-ready [data-reveal] {
-  /* Colour changes stay quick so hover states on revealed cards still feel instant */
-  transition:
-    opacity 0.6s ease-out calc(var(--delay, 0) * 70ms),
-    transform 0.6s ease-out calc(var(--delay, 0) * 70ms),
-    color 0.15s,
-    background-color 0.15s,
-    border-color 0.15s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-rise,
-  .animate-pop {
-    animation-name: fade;
-  }
-  .reveal-ready [data-reveal]:not([data-shown]) {
-    transform: none;
-  }
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-
-/* ── Page transitions (React <ViewTransition>, see components/PageTransition.tsx) ──
-   A quick crossfade: the old page fades out, the new one fades in. */
-::view-transition {
-  pointer-events: none; /* clicks during the animation reach the live page */
-}
-::view-transition-old(.page-forward),
-::view-transition-old(.page-back) {
-  animation: 150ms ease-out both fade-out;
-}
-::view-transition-new(.page-forward),
-::view-transition-new(.page-back) {
-  animation: 250ms ease-out 50ms both fade;
-}
-@keyframes fade-out {
-  to {
-    opacity: 0;
   }
 }
 
@@ -136,12 +47,101 @@ kbd {
   body {
     background: #fff;
   }
-  .reveal-ready [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
+  body::after {
+    display: none;
+  }
+  .custom-cursor,
+  .custom-cursor a,
+  .custom-cursor button {
+    cursor: auto;
   }
   @page {
     margin: 14mm;
+  }
+}
+
+/* ── Page transitions (React <ViewTransition>, see components/PageTransition.tsx) ──
+   Forward (into a case study / note / résumé): the old page sinks back and darkens while
+   the new one wipes up over it like a curtain. Back: the reverse direction. */
+::view-transition {
+  pointer-events: none; /* clicks during the animation reach the live page */
+}
+::view-transition-group(*) {
+  animation-duration: 0.75s;
+}
+::view-transition-old(.page-forward) {
+  animation: 0.7s cubic-bezier(0.7, 0, 0.2, 1) both vt-sink-up;
+}
+::view-transition-new(.page-forward) {
+  animation: 0.8s cubic-bezier(0.7, 0, 0.2, 1) both vt-wipe-up;
+}
+::view-transition-old(.page-back) {
+  animation: 0.7s cubic-bezier(0.7, 0, 0.2, 1) both vt-sink-down;
+}
+::view-transition-new(.page-back) {
+  animation: 0.8s cubic-bezier(0.7, 0, 0.2, 1) both vt-wipe-down;
+}
+@keyframes vt-sink-up {
+  to {
+    transform: translateY(-10vh) scale(0.96);
+    filter: brightness(0.45);
+  }
+}
+@keyframes vt-sink-down {
+  to {
+    transform: translateY(10vh) scale(0.96);
+    filter: brightness(0.45);
+  }
+}
+@keyframes vt-wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(12vh);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes vt-wipe-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-12vh);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+/* Hollow display type */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--stroke, #ece8df);
+}
+
+/* Hide the native pointer only while the custom cursor is active */
+.custom-cursor,
+.custom-cursor a,
+.custom-cursor button {
+  cursor: none;
+}
+
+/* Paper grain (desktop only: a fixed blended layer is costly to repaint on phones) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (hover: none), (max-width: 767px) {
+  body::after {
+    display: none;
   }
 }
 
@@ -150,8 +150,8 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 textarea:-webkit-autofill {
-  -webkit-text-fill-color: #fafaf9;
-  -webkit-box-shadow: 0 0 0 1000px #1d1d1d inset;
-  caret-color: #fafaf9;
+  -webkit-text-fill-color: #ece8df;
+  -webkit-box-shadow: 0 0 0 1000px #0e0e0e inset;
+  caret-color: #ece8df;
   transition: background-color 9999s ease-out 0s;
 }

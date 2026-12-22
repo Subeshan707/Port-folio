@@ -1,41 +1,118 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { profile } from "@/lib/data";
-import { Container } from "@/components/ui";
+import { useLocalTime } from "@/lib/motion";
 import CopyEmail from "@/components/CopyEmail";
 import ContactForm from "@/components/ContactForm";
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const socials = [
+  { label: "GitHub", href: profile.github },
+  { label: "LinkedIn", href: profile.linkedin },
+  { label: "LeetCode", href: profile.leetcode },
+  { label: "Email", href: `mailto:${profile.email}` },
+  ...(profile.resume ? [{ label: "Résumé", href: profile.resume }] : []),
+];
+
+const word = "LET'S TALK".split("");
+
 export default function Contact() {
+  const root = useRef<HTMLElement>(null);
+  const time = useLocalTime();
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("all", () => {
+        const st = { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true };
+        // Curtain reveal: content starts tucked up and settles as the page ends
+        gsap.fromTo(".ct-inner", { yPercent: -45 }, { yPercent: 0, ease: "none", scrollTrigger: st });
+        gsap.fromTo(
+          ".ct-char",
+          { yPercent: 100 },
+          {
+            yPercent: 0,
+            stagger: 0.04,
+            ease: "power2.out",
+            scrollTrigger: { trigger: root.current, start: "top 80%", end: "bottom bottom", scrub: true },
+          }
+        );
+      });
+    },
+    { scope: root }
+  );
+
   return (
-    <section id="contact" className="bg-ink py-20 text-paper sm:py-24">
-      <Container className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div data-reveal>
-          <p className="text-sm font-semibold text-orange-400">Contact</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Get in touch</h2>
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-paper/70">
-            Have an idea, an internship or a hackathon team? Send a message or email me directly. I usually reply within a day or two.
-          </p>
-          <a
-            href={`mailto:${profile.email}`}
-            className="mt-8 inline-block break-all text-xl font-medium text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:decoration-orange-400 sm:text-2xl"
-          >
-            {profile.email}
-          </a>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <CopyEmail email={profile.email} />
-            {profile.resume && (
-              <a
-                href={profile.resume}
-                className="inline-flex items-center justify-center rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-white/10"
-              >
-                Résumé
-              </a>
-            )}
+    <section id="contact" ref={root} className="relative overflow-hidden bg-ink text-paper">
+      <div className="ct-inner flex flex-col md:min-h-svh justify-between px-6 pb-6 pt-28">
+        <div>
+          <div className="flex items-start justify-between gap-6">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-paper/50">(08) — Contact</p>
+            <p className="max-w-xs text-right font-serif text-2xl italic leading-tight text-paper/70 md:text-3xl">
+              Have an idea, an internship or a hackathon team?
+            </p>
           </div>
+          <h2 className="mt-10 flex justify-between font-display text-[clamp(3rem,18vw,19rem)] uppercase leading-[0.82]" aria-label="Let's talk">
+            {word.map((ch, i) => (
+              <span key={i} className="inline-block overflow-hidden" aria-hidden>
+                <span className={`ct-char inline-block whitespace-pre ${ch === "'" ? "text-signal" : ""}`}>{ch}</span>
+              </span>
+            ))}
+          </h2>
         </div>
 
-        <div data-reveal style={{ "--delay": 1 } as React.CSSProperties} className="rounded-xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
-          <ContactForm />
+        <div className="mt-16">
+          <div className="grid gap-14 lg:grid-cols-2 lg:items-end">
+            <div>
+              <a
+                href={`mailto:${profile.email}`}
+                className="group inline-block max-w-full break-words font-serif text-[clamp(1.6rem,4.4vw,4.5rem)] italic leading-none"
+              >
+                {profile.email}
+                <span className="mt-2 block h-[2px] origin-left scale-x-0 bg-signal transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
+              </a>
+              <div className="mt-8 flex flex-wrap gap-3">
+              <CopyEmail email={profile.email} />
+              {profile.resume && (
+                <a
+                  href={profile.resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-3 rounded-full border border-paper/40 px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors hover:border-signal hover:text-signal"
+                >
+                  Résumé ↗
+                </a>
+              )}
+              </div>
+            </div>
+            <ContactForm />
+          </div>
+
+          <div className="mt-16 grid gap-8 border-t border-paper/15 pt-6 font-mono text-[11px] uppercase tracking-widest text-paper/60 md:grid-cols-4">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 md:col-span-2">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noreferrer" className="transition-colors hover:text-signal">
+                    {s.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <span>Puducherry {time && <>— {time} IST</>}</span>
+            <div className="flex justify-between gap-6 md:justify-end">
+              <span>© 2026 {profile.name}</span>
+              <a href="#top" className="transition-colors hover:text-signal">
+                Top ↑
+              </a>
+            </div>
+          </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

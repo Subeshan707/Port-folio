@@ -1,96 +1,81 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef } from "react";
 import Link from "next/link";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { usePathname } from "next/navigation";
+import { useLocalTime } from "@/lib/motion";
 import { profile } from "@/lib/data";
+import { OPEN_COMMAND_MENU } from "@/components/CommandMenu";
 
-const links = [
-  { href: "/#about", label: "About" },
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const links: { href: string; label: string; wide?: boolean }[] = [
   { href: "/#work", label: "Work" },
-  { href: "/#path", label: "Experience" },
-  { href: "/notes", label: "Notes" },
+  { href: "/#path", label: "Path", wide: true },
+  { href: "/#certs", label: "Certs", wide: true },
+  { href: "/notes", label: "Notes", wide: true },
   { href: "/#contact", label: "Contact" },
+  ...(profile.resume ? [{ href: profile.resume, label: "Résumé" }] : []),
 ];
 
-const direction = (href: string) => [href.startsWith("/#") ? "nav-back" : "nav-forward"];
-
 export default function Nav() {
+  const bar = useRef<HTMLDivElement>(null);
+  const time = useLocalTime();
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
 
-  // Close the phone menu on Escape
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  const isCurrent = (href: string) => href === "/notes" && pathname.startsWith("/notes");
+  useGSAP(
+    () => {
+      gsap.fromTo(bar.current, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
+    },
+    { dependencies: [pathname], revertOnUpdate: true }
+  );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur print:hidden">
-      <nav aria-label="Primary" className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-        <Link
-          href="/"
-          transitionTypes={["nav-back"]}
-          onClick={() => setOpen(false)}
-          className="whitespace-nowrap text-[15px] font-semibold tracking-tight text-ink max-[359px]:text-sm"
-        >
-          {profile.name}
+    <header className="fixed inset-x-0 top-0 z-50 text-paper mix-blend-difference print:hidden">
+      <nav aria-label="Primary" className="grid grid-cols-2 items-center px-6 py-5 max-[379px]:px-4 font-mono text-[11px] uppercase tracking-widest md:grid-cols-3">
+        <Link href={pathname === "/" ? "/#top" : "/"} transitionTypes={["nav-back"]} className="justify-self-start font-sans text-sm font-semibold normal-case leading-tight tracking-tight max-[379px]:text-[13px]">
+          {/* Full name: one line from tablet up, stacked first/last on phones so it never truncates */}
+          {profile.name.split(" ").map((part, i) => (
+            <span key={i} className="block whitespace-nowrap sm:inline">
+              {i > 0 && <span className="hidden sm:inline"> </span>}
+              {part}
+            </span>
+          ))}
         </Link>
-
-        {/* Desktop */}
-        <div className="hidden items-center gap-7 md:flex">
-          <ul className="flex items-center gap-6 text-sm font-medium text-muted">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  transitionTypes={direction(l.href)}
-                  aria-current={isCurrent(l.href) ? "page" : undefined}
-                  className="transition-colors hover:text-ink aria-[current=page]:text-ink"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/resume"
-            transitionTypes={["nav-forward"]}
-            className="rounded-lg border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-ink/30"
-          >
-            Résumé
-          </Link>
-        </div>
-
-        {/* Phone */}
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-semibold text-ink md:hidden"
-        >
-          {open ? "Close" : "Menu"}
-        </button>
+        <span className="hidden text-center md:block">
+          Puducherry {time && <>— {time} IST</>}
+        </span>
+        <ul className="flex justify-end gap-3 max-[379px]:gap-2.5 max-[379px]:tracking-wider sm:gap-5">
+          {links.map((l) => (
+            <li key={l.href} className={l.wide ? "hidden sm:block" : undefined}>
+              <Link
+                href={l.href}
+                transitionTypes={[l.href.startsWith("/#") ? "nav-back" : "nav-forward"]}
+                className="group relative"
+                aria-current={pathname === l.href || (l.href !== "/" && pathname.startsWith(l.href + "/")) ? "page" : undefined}
+              >
+                {l.label}
+                <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100 group-focus-visible:scale-x-100" />
+              </Link>
+            </li>
+          ))}
+          <li className="hidden lg:block">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_MENU))}
+              className="rounded border border-current px-1.5 py-px uppercase leading-tight opacity-80 transition-opacity hover:opacity-100"
+              aria-label="Open quick menu (Ctrl+K)"
+              title="Quick menu (Ctrl+K)"
+            >
+              ⌘K
+            </button>
+          </li>
+        </ul>
       </nav>
-
-      {open && (
-        <div id="mobile-menu" className="border-t border-line bg-paper md:hidden">
-          <ul className="mx-auto flex max-w-6xl flex-col px-5 py-2 sm:px-8">
-            {[...links, { href: "/resume", label: "Résumé" }].map((l) => (
-              <li key={l.href} className="border-b border-line last:border-0">
-                <Link href={l.href} transitionTypes={direction(l.href)} onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-ink">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <div ref={bar} className="h-px origin-left scale-x-0 bg-paper" />
     </header>
   );
 }

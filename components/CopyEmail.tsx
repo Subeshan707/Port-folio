@@ -32,9 +32,11 @@ export default function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center justify-center rounded-lg bg-paper px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-paper/85"
+      className={`inline-flex items-center gap-3 rounded-full border px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors ${
+        state === "copied" ? "border-signal bg-signal text-ink" : "border-paper/40 hover:border-signal hover:text-signal"
+      }`}
     >
-      {state === "copied" ? "Copied" : state === "failed" ? "Press Ctrl+C to copy" : "Copy email"}
+      {state === "copied" ? "Copied ✓" : state === "failed" ? "Press Ctrl+C" : "Copy email ⧉"}
       <span className="sr-only" aria-live="polite">
         {state === "copied" ? "Email address copied to clipboard" : ""}
       </span>

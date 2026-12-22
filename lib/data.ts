@@ -358,6 +358,11 @@ export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
+/** Real screenshot if there is one, otherwise the generated cover for the case study. */
+export function projectImage(p: Project) {
+  return p.image ?? `/work/${p.slug}/opengraph-image`;
+}
+
 export type Milestone = { when: string; title: string; org: string; detail: string };
 
 export const journey: Milestone[] = [

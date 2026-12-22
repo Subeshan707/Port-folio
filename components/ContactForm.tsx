@@ -6,8 +6,7 @@ import { profile } from "@/lib/data";
 type Status = "idle" | "sending" | "sent" | "error" | "unavailable" | "limited" | "links";
 
 const field =
-  "mt-1.5 w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-base text-paper outline-none transition-colors placeholder:text-paper/35 focus:border-orange-400 focus:bg-white/[0.07]";
-const label = "block text-sm font-medium text-paper/80";
+  "w-full border-0 border-b border-paper/25 bg-transparent py-3 text-lg text-paper outline-none transition-colors placeholder:text-paper/35 focus:border-signal";
 
 /**
  * FormSubmit (https://formsubmit.co) forwards submissions to the activated inbox.
@@ -82,41 +81,41 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className={label}>
-          Name
+    <form onSubmit={onSubmit} className="grid gap-6" noValidate={false}>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <label className="block">
+          <span className="sr-only">Your name</span>
           <input name="name" required maxLength={100} autoComplete="name" placeholder="Your name" className={field} />
         </label>
-        <label className={label}>
-          Email
-          <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="you@example.com" className={field} />
+        <label className="block">
+          <span className="sr-only">Your email</span>
+          <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="Your email" className={field} />
         </label>
       </div>
-      <label className={label}>
-        Message
-        <textarea name="message" required maxLength={5000} rows={5} placeholder="Tell me about your idea…" className={`${field} resize-y`} />
+      <label className="block">
+        <span className="sr-only">Message</span>
+        <textarea name="message" required maxLength={5000} rows={3} placeholder="Tell me about your idea…" className={`${field} resize-none`} />
       </label>
       {/* Honeypot for bots: hidden from people and screen readers */}
       <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-6">
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center justify-center rounded-lg bg-signal px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-800 disabled:opacity-60"
+          className="rounded-full bg-signal px-8 py-4 font-mono text-xs uppercase tracking-widest text-ink transition-transform hover:scale-105 disabled:opacity-60"
         >
-          {status === "sending" ? "Sending…" : "Send message"}
+          {status === "sending" ? "Sending…" : "Send message →"}
         </button>
-        <p role="status" aria-live="polite" className="text-sm text-paper/70">
-          {status === "sent" && "Thanks, your message was sent. I'll reply soon."}
+        <p role="status" aria-live="polite" className="font-mono text-[11px] uppercase tracking-widest text-paper/60">
+          {status === "sent" && "Thanks — I'll reply soon."}
           {status === "error" && "Something went wrong. Please try again."}
           {status === "limited" && "Too many messages. Please try again in a few minutes."}
           {status === "links" && "Please include fewer links."}
           {status === "unavailable" && (
             <>
-              Couldn&apos;t send right now. Email{" "}
-              <a href={`mailto:${profile.email}`} className="text-orange-400 underline">
+              Couldn&apos;t send right now — email{" "}
+              <a href={`mailto:${profile.email}`} className="text-signal underline">
                 {profile.email}
               </a>
             </>

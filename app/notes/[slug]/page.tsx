@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import PageTransition from "@/components/PageTransition";
 import NoteHeader from "@/components/NoteHeader";
 import JsonLd from "@/components/JsonLd";
-import { getNote, notes } from "@/lib/notes";
+import { getNote, notes, noteDate } from "@/lib/notes";
 import { getProject, profile } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 
@@ -37,7 +37,7 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
 
   return (
     <PageTransition>
-      <main id="main">
+      <main id="main" className="bg-paper">
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -51,39 +51,41 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
             keywords: note.tags.join(", "),
           }}
         />
-        <div className="mx-auto max-w-3xl px-5 pb-24 sm:px-8">
-          <NoteHeader note={note} />
+        <NoteHeader note={note} />
 
-          <article className="border-t border-line pt-8">
-            <Body />
-          </article>
-
+        <article className="mx-auto max-w-[44rem] px-6 pb-24">
+          <Body />
           {project && (
             <Link
               href={`/work/${project.slug}`}
               transitionTypes={["nav-forward"]}
-              className="group mt-12 flex items-center justify-between gap-4 rounded-xl border border-line bg-white p-5 transition-colors hover:border-ink/25"
+              className="group mt-14 flex items-center justify-between gap-6 border-y border-ink/15 py-6"
             >
               <span>
-                <span className="block text-sm text-muted">Related project</span>
-                <span className="mt-0.5 block font-semibold text-ink group-hover:text-signal">{project.title}</span>
+                <span className="block font-mono text-[11px] uppercase tracking-widest text-muted">Read the case study</span>
+                <span className="mt-1 block font-display text-3xl uppercase transition-colors group-hover:text-signal">{project.title}</span>
               </span>
-              <span className="text-muted group-hover:text-signal" aria-hidden>
-                →
-              </span>
+              <span className="text-2xl transition-transform group-hover:translate-x-2">→</span>
             </Link>
           )}
+        </article>
 
-          <nav aria-label="More notes" className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm">
-            <Link href="/notes" transitionTypes={["nav-back"]} className="font-medium text-muted transition-colors hover:text-ink">
+        <section className="border-t border-ink/15">
+          <Link href={`/notes/${next.slug}`} transitionTypes={["nav-forward"]} className="group block px-6 py-20 md:py-28">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-muted">Next note →</p>
+            <p className="mt-4 max-w-5xl font-display text-[clamp(2.5rem,7vw,6.5rem)] uppercase leading-[0.9] transition-colors group-hover:text-signal">
+              {next.title}
+            </p>
+          </Link>
+          <div className="flex flex-wrap justify-between gap-4 border-t border-ink/15 px-6 py-6 font-mono text-[11px] uppercase tracking-widest text-muted">
+            <Link href="/notes" transitionTypes={["nav-back"]} className="transition-colors hover:text-ink">
               ← All notes
             </Link>
-            <Link href={`/notes/${next.slug}`} transitionTypes={["nav-forward"]} className="group text-right">
-              <span className="block text-muted">Next note</span>
-              <span className="font-medium text-ink group-hover:text-signal">{next.title} →</span>
-            </Link>
-          </nav>
-        </div>
+            <span>
+              {noteDate.format(new Date(note.date))} · © 2026 {profile.name}
+            </span>
+          </div>
+        </section>
       </main>
     </PageTransition>
   );
