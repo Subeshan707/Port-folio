@@ -31,7 +31,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
           });
         });
 
-        // Image: frame opens up while the picture slides inside it
+        // Image: frame opens up while the picture settles to full size (never cropped at rest)
         gsap.fromTo(
           ".cs-frame",
           { clipPath: "inset(12% 8% 12% 8%)" },
@@ -39,8 +39,8 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
         );
         gsap.fromTo(
           ".cs-img",
-          { yPercent: -6 },
-          { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".cs-frame", start: "top bottom", end: "bottom top", scrub: true } }
+          { scale: 1.08 },
+          { scale: 1, ease: "none", scrollTrigger: { trigger: ".cs-frame", start: "top bottom", end: "top 25%", scrub: true } }
         );
 
         // Results rise one after another
@@ -146,7 +146,7 @@ export default function CaseStudy({ project: p, index, total, next }: Props) {
                 priority
                 sizes="100vw"
                 unoptimized={!p.image}
-                className={`cs-img scale-[1.14] ${p.image ? "object-contain object-center" : "object-cover"}`}
+                className="cs-img object-contain object-center"
               />
             </div>
             <figcaption className="mt-3 font-sans font-medium text-[11px] uppercase tracking-widest text-muted">
