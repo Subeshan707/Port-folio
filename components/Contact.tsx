@@ -5,7 +5,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { profile } from "@/lib/data";
-import { useLocalTime } from "@/lib/motion";
 import CopyEmail from "@/components/CopyEmail";
 import ContactForm from "@/components/ContactForm";
 
@@ -23,7 +22,6 @@ const word = "LET'S TALK".split("");
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
-  const time = useLocalTime();
 
   useGSAP(
     () => {
@@ -103,7 +101,7 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
-            <span>Puducherry {time && <>— {time} IST</>}</span>
+            <span>Puducherry, India</span>
             <div className="flex justify-between gap-6 md:justify-end">
               <span>© 2026 {profile.name}</span>
               <a href="#top" className="transition-colors hover:text-signal-light">
