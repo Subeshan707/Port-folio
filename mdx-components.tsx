@@ -1,30 +1,34 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 
-// Site styles for every element the notes' Markdown produces
+// Site styles for every element the notes' Markdown produces (one typeface, no italics)
+const link = "font-medium text-signal underline decoration-signal/40 underline-offset-4 transition-colors hover:decoration-signal";
+
 const components: MDXComponents = {
-  h2: (props) => <h2 className="mb-5 mt-14 font-display text-[clamp(2rem,4vw,3rem)] uppercase leading-[0.95]" {...props} />,
-  h3: (props) => <h3 className="mb-3 mt-10 font-mono text-xs uppercase tracking-widest text-signal" {...props} />,
-  p: (props) => <p className="my-5 text-lg leading-[1.75] text-ink/85" {...props} />,
-  ul: (props) => <ul className="my-5 list-none space-y-3 pl-0 text-lg leading-[1.7] text-ink/85" {...props} />,
-  ol: (props) => <ol className="my-5 list-decimal space-y-3 pl-6 text-lg leading-[1.7] text-ink/85 marker:font-mono marker:text-sm marker:text-signal" {...props} />,
-  li: (props) => <li className="relative pl-6 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-3 before:bg-signal [ol>&]:pl-1 [ol>&]:before:hidden" {...props} />,
+  h2: (props) => <h2 className="mb-4 mt-12 text-2xl font-semibold tracking-tight text-ink" {...props} />,
+  h3: (props) => <h3 className="mb-3 mt-8 text-lg font-semibold text-ink" {...props} />,
+  p: (props) => <p className="my-5 text-lg leading-relaxed text-ink/85" {...props} />,
+  ul: (props) => <ul className="my-5 list-disc space-y-2 pl-6 text-lg leading-relaxed text-ink/85 marker:text-signal" {...props} />,
+  ol: (props) => <ol className="my-5 list-decimal space-y-2 pl-6 text-lg leading-relaxed text-ink/85 marker:font-semibold marker:text-muted" {...props} />,
+  li: (props) => <li className="pl-1" {...props} />,
   strong: (props) => <strong className="font-semibold text-ink" {...props} />,
-  em: (props) => <em className="font-serif text-[1.15em] italic" {...props} />,
+  em: (props) => <em className="font-medium not-italic text-ink" {...props} />,
   blockquote: (props) => (
-    <blockquote className="my-10 border-l-2 border-signal pl-6 font-serif text-[clamp(1.6rem,3vw,2.2rem)] italic leading-snug text-ink [&_p]:m-0 [&_p]:text-[length:inherit] [&_p]:leading-[inherit] [&_p]:text-ink" {...props} />
+    <blockquote
+      className="my-8 rounded-r-lg border-l-4 border-signal bg-paper-2 px-5 py-4 text-lg not-italic text-ink [&_p]:m-0 [&_p]:text-ink"
+      {...props}
+    />
   ),
-  code: (props) => <code className="rounded bg-ink/[0.07] px-1.5 py-0.5 font-mono text-[0.85em]" {...props} />,
+  code: (props) => <code className="rounded bg-paper-2 px-1.5 py-0.5 text-[0.9em] font-medium text-ink" {...props} />,
   pre: (props) => (
-    <pre className="my-6 overflow-x-auto rounded-lg bg-ink p-5 font-mono text-sm leading-relaxed text-paper [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[1em]" {...props} />
+    <pre
+      className="my-6 overflow-x-auto rounded-lg border border-line bg-paper-2 p-5 text-sm leading-relaxed text-ink [&_code]:bg-transparent [&_code]:p-0 [&_code]:font-normal"
+      {...props}
+    />
   ),
-  hr: () => <hr className="my-12 border-ink/15" />,
+  hr: () => <hr className="my-10 border-line" />,
   a: ({ href = "", ...props }) =>
-    href.startsWith("/") ? (
-      <Link href={href} className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-signal" {...props} />
-    ) : (
-      <a href={href} target="_blank" rel="noreferrer" className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-signal" {...props} />
-    ),
+    href.startsWith("/") ? <Link href={href} className={link} {...props} /> : <a href={href} target="_blank" rel="noreferrer" className={link} {...props} />,
 };
 
 export function useMDXComponents(): MDXComponents {

@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-import "lenis/dist/lenis.css";
-import Cursor from "@/components/Cursor";
 import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 import CommandMenu from "@/components/CommandMenu";
+import RevealObserver from "@/components/RevealObserver";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
 import { profile } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 
-// Static weights only where the design uses them: smaller font files than full variable axes
-const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"] });
-const instrument = Instrument_Serif({ variable: "--font-instrument", weight: "400", style: ["normal", "italic"], subsets: ["latin"] });
-const inter = Inter({ variable: "--font-inter", weight: ["400", "600"], subsets: ["latin"] });
-const jet = JetBrains_Mono({ variable: "--font-jet", weight: "400", subsets: ["latin"] });
+// One typeface for the whole site: Inter (variable, so every weight comes from one file)
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+
+// Below-the-fold blocks start hidden for a fade-in; hidden only once JS is confirmed running.
+// If the reveal script hasn't started within 2.5 s, everything is shown as normal.
+const revealBoot = `(function(d){d.classList.add('reveal-ready');setTimeout(function(){if(!window.__revealLive)d.classList.remove('reveal-ready')},2500)})(document.documentElement)`;
 
 const title = `${profile.name} — ${profile.role}`;
 
@@ -52,24 +52,28 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ece8df",
+  themeColor: "#fafaf9",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${anton.variable} ${instrument.variable} ${inter.variable} ${jet.variable} antialiased`}>
-      <body>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: revealBoot }} />
+      </head>
+      <body className="flex min-h-svh flex-col">
         <a
           href="#main"
-          className="fixed left-4 top-4 z-[100] -translate-y-[200%] rounded-full bg-signal px-5 py-3 font-mono text-xs uppercase tracking-widest text-ink transition-transform focus:translate-y-0"
+          className="fixed left-4 top-3 z-[100] -translate-y-[200%] rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper focus:translate-y-0"
         >
           Skip to content
         </a>
-        <Cursor />
         <Nav />
+        <div className="flex-1">{children}</div>
+        <Footer />
         <CommandMenu />
-        <SmoothScroll>{children}</SmoothScroll>
+        <RevealObserver />
         <Analytics />
         <SpeedInsights />
       </body>

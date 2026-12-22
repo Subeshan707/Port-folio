@@ -10,33 +10,34 @@ const LIMITS = { name: 100, email: 200, message: 5000 };
 const esc = (v: string) =>
   v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-/** Email in the site's style: paper background, ink type, orange accent. Table layout + inline CSS for mail clients. */
+/** Email in the site's style: light card, dark text, orange accent. Table layout + inline CSS for mail clients. */
 function emailHtml(name: string, email: string, message: string) {
   const when = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
   const body = esc(message).replace(/\r?\n/g, "<br>");
-  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ece8df;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ece8df;padding:32px 12px;">
+  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f1f0ed;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f0ed;padding:32px 12px;">
 <tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#0e0e0e;color:#ece8df;font-family:Helvetica,Arial,sans-serif;">
-  <tr><td style="padding:28px 32px 0;font-family:'Courier New',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8d887e;">
-    Portfolio · New message
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e5e3de;border-radius:12px;color:#111111;font-family:Helvetica,Arial,sans-serif;">
+  <tr><td style="height:4px;background:#c2410c;border-radius:12px 12px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr><td style="padding:28px 32px 0;font-size:13px;font-weight:bold;color:#c2410c;">
+    New message from your portfolio
   </td></tr>
-  <tr><td style="padding:14px 32px 0;font-size:34px;line-height:1.05;font-weight:bold;text-transform:uppercase;letter-spacing:-0.5px;">
-    ${esc(name)}<span style="color:#ff4f1f;">.</span>
+  <tr><td style="padding:8px 32px 0;font-size:24px;line-height:1.25;font-weight:bold;color:#111111;">
+    ${esc(name)}
   </td></tr>
-  <tr><td style="padding:10px 32px 0;">
-    <a href="mailto:${esc(email)}" style="color:#ff4f1f;font-size:15px;text-decoration:none;">${esc(email)}</a>
+  <tr><td style="padding:6px 32px 0;">
+    <a href="mailto:${esc(email)}" style="color:#c2410c;font-size:15px;text-decoration:none;">${esc(email)}</a>
   </td></tr>
-  <tr><td style="padding:24px 32px 0;"><div style="height:1px;background:#2a2a2a;"></div></td></tr>
-  <tr><td style="padding:24px 32px;font-size:17px;line-height:1.6;color:#ece8df;">${body}</td></tr>
+  <tr><td style="padding:24px 32px 0;"><div style="height:1px;background:#e5e3de;"></div></td></tr>
+  <tr><td style="padding:24px 32px;font-size:16px;line-height:1.6;color:#111111;">${body}</td></tr>
   <tr><td style="padding:0 32px 32px;">
     <a href="mailto:${esc(email)}?subject=${encodeURIComponent("Re: your message on my portfolio")}"
-       style="display:inline-block;background:#ff4f1f;color:#0e0e0e;font-family:'Courier New',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:14px 24px;border-radius:999px;">
-      Reply to ${esc(name.split(" ")[0])} →
+       style="display:inline-block;background:#111111;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;padding:12px 20px;border-radius:8px;">
+      Reply to ${esc(name.split(" ")[0])}
     </a>
   </td></tr>
-  <tr><td style="padding:16px 32px;background:#161616;font-family:'Courier New',monospace;font-size:11px;letter-spacing:1px;color:#8d887e;">
-    ${esc(when)} IST · sent from <a href="https://subeshan.vercel.app" style="color:#ff4f1f;text-decoration:none;">subeshan.vercel.app</a>
+  <tr><td style="padding:16px 32px;border-top:1px solid #e5e3de;font-size:12px;color:#5c5c5c;">
+    ${esc(when)} IST · sent from <a href="https://subeshan.vercel.app" style="color:#c2410c;text-decoration:none;">subeshan.vercel.app</a>
   </td></tr>
 </table>
 </td></tr></table></body></html>`;
@@ -68,27 +69,28 @@ function rateLimited(ip: string) {
 function autoReplyHtml(name: string, message: string) {
   const first = esc(name.split(" ")[0]);
   const body = esc(message).replace(/\r?\n/g, "<br>");
-  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ece8df;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ece8df;padding:32px 12px;">
+  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f1f0ed;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f0ed;padding:32px 12px;">
 <tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#0e0e0e;color:#ece8df;font-family:Helvetica,Arial,sans-serif;">
-  <tr><td style="padding:28px 32px 0;font-family:'Courier New',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8d887e;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e5e3de;border-radius:12px;color:#111111;font-family:Helvetica,Arial,sans-serif;">
+  <tr><td style="height:4px;background:#c2410c;border-radius:12px 12px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr><td style="padding:28px 32px 0;font-size:13px;font-weight:bold;color:#c2410c;">
     Subeshan Cobalakirouchenin · Portfolio
   </td></tr>
-  <tr><td style="padding:14px 32px 0;font-size:34px;line-height:1.05;font-weight:bold;text-transform:uppercase;letter-spacing:-0.5px;">
-    Thanks, ${first}<span style="color:#ff4f1f;">.</span>
+  <tr><td style="padding:8px 32px 0;font-size:24px;line-height:1.25;font-weight:bold;color:#111111;">
+    Thanks, ${first}
   </td></tr>
-  <tr><td style="padding:16px 32px 0;font-size:17px;line-height:1.6;color:#ece8df;">
+  <tr><td style="padding:12px 32px 0;font-size:16px;line-height:1.6;color:#111111;">
     I got your message and will reply soon. In the meantime, here's what you sent:
   </td></tr>
   <tr><td style="padding:20px 32px 0;">
-    <div style="border-left:2px solid #ff4f1f;padding:4px 0 4px 16px;font-size:15px;line-height:1.6;color:#b9b4aa;">${body}</div>
+    <div style="border-left:3px solid #c2410c;background:#fafaf9;padding:12px 16px;font-size:15px;line-height:1.6;color:#5c5c5c;">${body}</div>
   </td></tr>
   <tr><td style="padding:28px 32px 32px;">
-    <a href="https://subeshan.vercel.app/#work" style="display:inline-block;background:#ff4f1f;color:#0e0e0e;font-family:'Courier New',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:14px 24px;border-radius:999px;">See my work →</a>
+    <a href="https://subeshan.vercel.app/#work" style="display:inline-block;background:#111111;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;padding:12px 20px;border-radius:8px;">See my projects</a>
   </td></tr>
-  <tr><td style="padding:16px 32px;background:#161616;font-family:'Courier New',monospace;font-size:11px;letter-spacing:1px;color:#8d887e;">
-    Automatic reply from <a href="https://subeshan.vercel.app" style="color:#ff4f1f;text-decoration:none;">subeshan.vercel.app</a>
+  <tr><td style="padding:16px 32px;border-top:1px solid #e5e3de;font-size:12px;color:#5c5c5c;">
+    Automatic reply from <a href="https://subeshan.vercel.app" style="color:#c2410c;text-decoration:none;">subeshan.vercel.app</a>
   </td></tr>
 </table>
 </td></tr></table></body></html>`;

@@ -1,34 +1,40 @@
 # Subeshan Cobalakirouchenin — Portfolio
 
-Personal portfolio of a web & AI developer from Puducherry, India. It's an editorial, scroll-driven site where every section has its own parallax effect.
+Personal portfolio of a web & AI developer from Puducherry, India. A clean, professional single-page site with case studies, notes and a printable résumé.
 
-**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP ScrollTrigger · Lenis
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4
 
-## Sections and effects
+## Design
 
-| Section | Effect |
+- **One typeface:** Inter, loaded with `next/font`, for every element on the site, in the social images and favicons. No italics, no monospace.
+- **Light theme:** off-white background, near-black text and one orange accent (`#c2410c`). Colours live in the `@theme` block in [`app/globals.css`](app/globals.css).
+- **Subtle motion, CSS only:** the hero fades up on load, and each block below fades up once (12px, 0.6s) as it scrolls into view ([`components/RevealObserver.tsx`](components/RevealObserver.tsx)). Page changes are a short crossfade. There is no animation library, scroll-jacking, parallax or custom cursor.
+- **Simple header:** name, section links and a Résumé button; on phones a Menu button opens the same links.
+
+## Sections
+
+| Section | Contents |
 | --- | --- |
-| Hero | Pinned scene. Each letter of the name scatters at its own depth, then a circular clip opens into the next section. Availability badge |
-| About | Lines slide in from alternating sides; stats count up; optional photo with image parallax |
-| Work | AI / Web / Mobile filters; index list that skews with scroll velocity; a hover preview card with the project image follows the cursor. Each row opens a case study |
-| Activity | Live GitHub and LeetCode numbers (cached for a day): count-ups, a GitHub contribution heatmap, language and difficulty bars, recently pushed repos |
-| Toolkit | Two crossing tapes whose speed and direction follow your scrolling |
-| Path | Education and hackathon results. Sticky heading; the timeline line draws itself; dates float at a different depth |
-| Certifications | Sticky stacking deck; each card tips back as the next lands |
-| Notes | The latest write-ups; rows fill with ink on hover |
-| Contact | Curtain reveal from below; copy-email button; contact form with invisible spam protection |
+| Hero | Name, role, availability badge, calls to action and key facts |
+| About | Short bio, education and three headline numbers |
+| Work | Project cards with AI / Web / Mobile filters; each opens a case study |
+| Activity | Live GitHub and LeetCode numbers (cached for a day): contribution calendar, languages, difficulty split, recently updated repos |
+| Skills | Grouped skill tags |
+| Experience | Education, internship and hackathon results |
+| Certifications | Certificate cards |
+| Notes | The latest write-ups |
+| Contact | Email, copy-email button, résumé link and a contact form with invisible spam protection |
 
 Other pages:
 
-- **`/work/[slug]`**: one case study per project, with a parallax title, image reveal, results, approach timeline, stack and a next-project link. Each has its own generated social image.
-- **`/resume`**: a printable résumé built from `lib/data.ts`; *Save as PDF / Print* gives a clean white A4 page.
+- **`/work/[slug]`**: one case study per project: overview, problem, approach, key features, results, stack and a next-project link. Each has its own generated social image.
+- **`/resume`**: a printable résumé built from `lib/data.ts`; *Save as PDF* gives a clean white A4 page.
 - **`/notes`** and **`/notes/[slug]`**: write-ups in MDX, each with its own social image.
-- **404**: custom page with digits that follow the pointer.
+- **404**: a plain not-found page with links home and to the projects.
 
 Site-wide:
 
-- **Page transitions:** moving to a case study, note or the résumé wipes the new page up over the old one; going back reverses it (React `<ViewTransition>`, styles in `app/globals.css`).
-- **Quick menu:** <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> (or the ⌘K button in the nav) jumps to any section, project or note, copies the email, or opens GitHub, LinkedIn and LeetCode.
+- **Quick menu:** <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> jumps to any section, project or note, copies the email, or opens GitHub, LinkedIn and LeetCode.
 - **Search-engine data:** schema.org JSON-LD for the person (home page), each project and each note.
 
 ## Run locally
@@ -45,7 +51,7 @@ Requires Node.js 20.9 or newer.
 
 All text lives in [`lib/data.ts`](lib/data.ts): profile, about, stats, projects, journey, achievements, certifications, skills and the extra résumé facts (`resume`). The phone number is deliberately not on the site.
 
-- **Projects:** each entry in `projects` feeds the Work list and its case study (`overview`, `problem`, `approach`, `features`, `stack`, `results`). Add a screenshot to `public/work/` and set `image` to use it; without one a cover is generated.
+- **Projects:** each entry in `projects` feeds the Work list and its case study (`overview`, `problem`, `approach`, `features`, `stack`, `results`). Add a screenshot to `public/work/` and set `image` to show it on the case study page.
 - **Résumé:** `resume: "/resume"` points at the built-in printable page. To use a PDF instead, put it in `public/` and set `resume: "/resume.pdf"`. Empty hides the links.
 - **Availability:** the hero badge text is `availability`. Empty hides it.
 - **Photo:** off by default. Put one in `public/` and set `photo: "/your-photo.jpg"` to show it in the About section.
@@ -71,4 +77,4 @@ Every interactive element shows an orange outline when reached by keyboard, and 
 
 The contact form's spam protection is invisible: a hidden honeypot field, a minimum time to fill the form, a limit on links, and a per-IP rate limit (5 messages per 10 minutes).
 
-Scroll effects run for every visitor. When **reduce motion** is on, the effects that play by themselves are turned off: the idle skill-tape drift and the spinning badge. Everything tied to scrolling still works.
+Animations run for every visitor. With **reduce motion** turned on, blocks still fade in but do not move, and in-page links jump instead of scrolling smoothly.
