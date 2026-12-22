@@ -13,7 +13,7 @@ export const profile = {
   // Résumé: the printable /resume page (or a PDF in /public, e.g. "/resume.pdf"). Empty hides the links.
   resume: "/resume",
   // Photo shown in the About section (file in /public). Empty hides it.
-  photo: "/subeshan.jpg",
+  photo: "",
   // Availability badge in the hero. Empty hides it.
   availability: "Open to internships · 2026",
 };
