@@ -23,7 +23,7 @@ export default function Hero() {
       mm.add("all", () => {
         // Intro on page load: letters rise out of their masks, details fade up
         gsap.from(".h-letter", { yPercent: 130, duration: 1.3, stagger: 0.035, delay: 0.1, ease: "expo.out" });
-        gsap.from(".h-fade", { opacity: 0, y: 16, duration: 1, stagger: 0.07, delay: 0.6, ease: "power3.out" });
+        gsap.from(".h-fade", { opacity: 0, y: 16, duration: 0.8, stagger: 0.05, delay: 0.25, ease: "power3.out" });
 
         // Idle spin is skipped in calm mode; the badge still turns with scroll (see timeline below)
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

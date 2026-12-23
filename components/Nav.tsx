@@ -99,9 +99,8 @@ export default function Nav() {
           href={pathname === "/" ? "/#top" : "/"}
           transitionTypes={["nav-back"]}
           className="flex min-w-0 items-center gap-3 justify-self-start"
-          aria-label={`${profile.name}, home`}
         >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-ink font-sans text-[13px] font-semibold tracking-tight text-paper">
+          <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-ink font-sans text-[13px] font-semibold tracking-tight text-paper">
             {initials}
           </span>
           <span className="font-sans text-[15px] font-semibold leading-tight tracking-tight text-ink">
@@ -112,6 +111,7 @@ export default function Nav() {
                 {part}
               </span>
             ))}
+            <span className="sr-only">, home</span>
           </span>
         </Link>
 

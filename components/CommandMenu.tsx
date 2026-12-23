@@ -218,7 +218,7 @@ export default function CommandMenu() {
             lastGroup = item.group;
             return (
               <li key={item.id} role="presentation">
-                {header && <p className="px-5 pb-1 pt-3 font-sans font-medium text-[10px] uppercase tracking-widest text-paper/40">{header}</p>}
+                {header && <p className="px-5 pb-1 pt-3 font-sans font-medium text-[10px] uppercase tracking-widest text-paper/60">{header}</p>}
                 <div
                   id={`cmd-${item.id}`}
                   role="option"
@@ -240,7 +240,7 @@ export default function CommandMenu() {
           })}
         </ul>
 
-        <div className="flex justify-between gap-4 border-t border-paper/15 px-5 py-3 font-sans font-medium text-[10px] uppercase tracking-widest text-paper/40">
+        <div className="flex justify-between gap-4 border-t border-paper/15 px-5 py-3 font-sans font-medium text-[10px] uppercase tracking-widest text-paper/60">
           <span>↑ ↓ to move · Enter to open</span>
           <span>Ctrl K / ⌘K</span>
         </div>

@@ -110,7 +110,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
               <h3 className="font-sans font-medium text-[11px] uppercase tracking-widest text-paper/50">
                 <span className="text-paper">{contributions.total}</span> GitHub contributions · last 12 months
               </h3>
-              <span className="flex items-center gap-1.5 font-sans font-medium text-[10px] uppercase tracking-widest text-paper/40" aria-hidden>
+              <span className="flex items-center gap-1.5 font-sans font-medium text-[10px] uppercase tracking-widest text-paper/60" aria-hidden>
                 Less
                 {levelColor.map((c) => (
                   <span key={c} className="h-2.5 w-2.5 rounded-[2px]" style={{ background: c }} />
@@ -126,7 +126,7 @@ export default function Activity({ github, leetcode, contributions }: Props) {
                   const showMonth = first && (w === 0 || first.date.slice(8) <= "07");
                   return (
                     <div key={w} className="a-week relative flex flex-col gap-[3px] pt-5 md:flex-1">
-                      <span className="absolute left-0 top-0 whitespace-nowrap font-sans font-medium text-[10px] uppercase leading-none text-paper/40">
+                      <span className="absolute left-0 top-0 whitespace-nowrap font-sans font-medium text-[10px] uppercase leading-none text-paper/60">
                         {showMonth ? monthFmt.format(new Date(first.date)) : ""}
                       </span>
                       {week.map((d, i) =>

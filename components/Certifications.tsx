@@ -9,7 +9,7 @@ import { certifications } from "@/lib/data";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const palettes = [
-  { bg: "#5b5bd6", fg: "#ffffff", sub: "rgba(255,255,255,.75)" },
+  { bg: "#5b5bd6", fg: "#ffffff", sub: "rgba(255,255,255,.92)" },
   { bg: "#141a2e", fg: "#f5f6fa", sub: "rgba(245,246,250,.65)" },
   { bg: "#e5e8f1", fg: "#141a2e", sub: "rgba(20,26,46,.65)" },
 ];
