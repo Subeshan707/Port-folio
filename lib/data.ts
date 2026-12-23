@@ -3,7 +3,6 @@ export const profile = {
   short: "Subeshan",
   role: "Web & AI Developer",
   tagline: "Final-year IT student building AI systems, full-stack apps and quantum computing experiments. 1st place at LEO Summit Hackathon 2026.",
-  location: "Puducherry, India",
   education: "B.Tech Information Technology · Final year · Sri Manakula Vinayagar Engineering College",
   email: "subeshan2005@gmail.com",
   github: "https://github.com/Subeshan707",
@@ -63,7 +62,7 @@ export const projects: Project[] = [
   {
     slug: "cybersentinel-ai",
     title: "CyberSentinel AI",
-    repo: "Cybercential-AI",
+    repo: "CyberSentinel-AI",
     year: 2026,
     categories: ["AI", "Mobile"],
     blurb: "A phishing and fraud detector that puts privacy first. It scans email, SMS, notifications, clipboard and QR codes in real time and masks personal data twice before analysis.",
@@ -94,7 +93,7 @@ export const projects: Project[] = [
   {
     slug: "ai-voice-appointment-booking",
     title: "AI Voice Appointment Booking",
-    repo: "voice_appoinment_ai",
+    repo: "ai-voice-appointment-booking",
     year: 2025,
     categories: ["AI", "Web"],
     blurb: "A hospital voice agent that books, reschedules and cancels appointments through natural conversation, with n8n automating everything after the call.",
@@ -192,7 +191,7 @@ export const projects: Project[] = [
   {
     slug: "orbit-chat",
     title: "Orbit Chat",
-    repo: "Watsapp-clone",
+    repo: "orbit-chat",
     year: 2026,
     categories: ["Web"],
     blurb: "A full-stack real-time chat app with OTP login, WebRTC calls, media sharing and an AI assistant.",

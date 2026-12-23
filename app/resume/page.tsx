@@ -43,7 +43,6 @@ export default function Resume() {
           <h1 className="break-words font-display text-[clamp(2rem,9vw,4.5rem)] uppercase leading-[0.9]">{profile.name}</h1>
           <p className="mt-2 font-serif text-2xl italic">{profile.role}</p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-sans font-medium text-[11px] tracking-wide">
-            <li>{profile.location}</li>
             <li>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </li>

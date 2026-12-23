@@ -8,9 +8,11 @@ import { profile } from "@/lib/data";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const letters = "SUBESHAN".split("");
-// Per-letter depth: sign = direction, magnitude = speed
-const depth = [-0.9, 0.55, -0.35, 1, -0.7, 0.3, -1.1, 0.75];
+// Full name, two lines; every letter is its own parallax layer
+const lines = ["SUBESHAN", "COBALAKIROUCHENIN"];
+const pattern = [-0.9, 0.55, -0.35, 1, -0.7, 0.3, -1.1, 0.75, -0.5, 0.9, -0.25, 0.6];
+// Per-letter depth across both lines: sign = direction, magnitude = speed
+const depth = lines.join("").split("").map((_, i) => pattern[i % pattern.length]);
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -20,7 +22,7 @@ export default function Hero() {
       const mm = gsap.matchMedia();
       mm.add("all", () => {
         // Intro on page load: letters rise out of their masks, details fade up
-        gsap.from(".h-letter", { yPercent: 130, duration: 1.3, stagger: 0.06, delay: 0.1, ease: "expo.out" });
+        gsap.from(".h-letter", { yPercent: 130, duration: 1.3, stagger: 0.035, delay: 0.1, ease: "expo.out" });
         gsap.from(".h-fade", { opacity: 0, y: 16, duration: 1, stagger: 0.07, delay: 0.6, ease: "power3.out" });
 
         // Idle spin is skipped in calm mode; the badge still turns with scroll (see timeline below)
@@ -70,20 +72,28 @@ export default function Hero() {
         <span className="h-fade hidden text-right md:block">Final-year B.Tech IT</span>
       </div>
 
-      {/* Giant name: each letter is its own parallax layer */}
+      {/* Giant name: each letter is its own parallax layer; line 2 is sized to span the same width */}
       <h1
         aria-label={profile.name}
-        className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between whitespace-nowrap px-[1.5vw] font-display text-[min(24.5vw,46svh)] uppercase leading-[0.82]"
+        className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col gap-[1.6vw] px-[1.5vw] font-display uppercase leading-[0.82]"
       >
-        {letters.map((l, i) => (
-          <span key={i} className="h-letter-wrap reveal-mask inline-block overflow-hidden" aria-hidden>
-            <span className={`h-letter inline-block ${i === 3 ? "text-signal" : ""}`}>{l}</span>
+        {lines.map((word, li) => (
+          <span
+            key={word}
+            aria-hidden
+            className={`flex justify-between whitespace-nowrap ${li === 0 ? "text-[min(23vw,34svh)]" : "text-[min(10.9vw,16svh)]"}`}
+          >
+            {word.split("").map((l, i) => (
+              <span key={i} className="h-letter-wrap reveal-mask inline-block overflow-hidden">
+                <span className={`h-letter inline-block ${li === 0 && i === 3 ? "text-signal" : ""}`}>{l}</span>
+              </span>
+            ))}
           </span>
         ))}
       </h1>
 
       {/* Rotating badge */}
-      <div className="h-badge h-fade absolute bottom-24 right-6 h-28 w-28 md:bottom-28 md:right-[7vw] md:h-36 md:w-36 [@media(max-height:700px)]:hidden" aria-hidden>
+      <div className="h-badge h-fade absolute bottom-24 right-6 h-28 w-28 md:bottom-4 md:right-36 [@media(max-height:700px)]:hidden" aria-hidden>
         <svg viewBox="0 0 100 100" className="h-badge-spin h-full w-full">
           <defs>
             <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
@@ -101,7 +111,6 @@ export default function Hero() {
           Continuously learning,
           <br className="[@media(max-height:500px)]:hidden" /> constantly evolving.
         </p>
-        <span className="h-fade hidden font-sans font-medium text-[11px] uppercase tracking-widest text-muted md:block">Cobalakirouchenin</span>
         <span className="h-fade font-sans font-medium text-[11px] uppercase tracking-widest">Scroll ↓</span>
       </div>
 

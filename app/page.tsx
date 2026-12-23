@@ -26,7 +26,6 @@ const person = {
   email: `mailto:${profile.email}`,
   jobTitle: profile.role,
   description: profile.tagline,
-  address: { "@type": "PostalAddress", addressLocality: "Puducherry", addressCountry: "IN" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sri Manakula Vinayagar Engineering College" },
   sameAs: [profile.github, profile.linkedin, profile.leetcode],
   knowsAbout: skillRows.flat().slice(0, 30),

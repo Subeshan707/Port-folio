@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     "Next.js",
     "Flutter",
     "quantum computing",
-    "Puducherry",
   ],
   alternates: { canonical: "/" },
   openGraph: {
