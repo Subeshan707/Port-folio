@@ -6,8 +6,8 @@ import PageTransition from "@/components/PageTransition";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Résumé",
-  description: `Résumé of ${profile.name}: ${profile.role}.`,
+  title: "Resume",
+  description: `Resume of ${profile.name}: ${profile.role}.`,
   alternates: { canonical: "/resume" },
 };
 

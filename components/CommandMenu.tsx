@@ -73,7 +73,7 @@ export default function CommandMenu() {
       { id: "path", group: "Go to", label: "Path · education & hackathons", run: () => go("/#path") },
       { id: "certs", group: "Go to", label: "Certifications", run: () => go("/#certs") },
       { id: "contact", group: "Go to", label: "Contact", run: () => go("/#contact") },
-      { id: "resume", group: "Go to", label: "Résumé", hint: "printable", run: () => go("/resume") },
+      { id: "resume", group: "Go to", label: "Resume", hint: "view", run: () => go("/resume") },
       { id: "notes", group: "Go to", label: "Notes", run: () => go("/notes") },
       ...projects.map((p) => ({
         id: `p-${p.slug}`,

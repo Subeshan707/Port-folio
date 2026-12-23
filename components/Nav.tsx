@@ -4,6 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { profile } from "@/lib/data";
+import { cvPdf } from "@/components/PrintButton";
+
+const DownloadIcon = () => (
+  <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+  </svg>
+);
 
 type NavLink = { href: string; label: string; section: string };
 
@@ -22,7 +29,7 @@ const initials = profile.name
   .join("")
   .slice(0, 2);
 
-/** Minimal header: monogram and name on the left, section links centred, résumé on the right. */
+/** Minimal header: monogram and name on the left, section links centred, resume view + PDF download on the right. */
 export default function Nav() {
   const pathname = usePathname();
   const [spy, setSpy] = useState<string | null>(null);
@@ -86,7 +93,7 @@ export default function Nav() {
         hidden && !open ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      <nav aria-label="Primary" className="grid h-16 grid-cols-[1fr_auto] items-center gap-6 px-6 lg:grid-cols-[1fr_auto_1fr]">
+      <nav aria-label="Primary" className="grid h-16 grid-cols-[1fr_auto] items-center gap-6 px-6 xl:grid-cols-[1fr_auto_1fr]">
         {/* Monogram + name */}
         <Link
           href={pathname === "/" ? "/#top" : "/"}
@@ -109,7 +116,7 @@ export default function Nav() {
         </Link>
 
         {/* Section links */}
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-8 xl:flex">
           {links.map((l) => (
             <li key={l.href}>
               <Link
@@ -134,18 +141,27 @@ export default function Nav() {
             <Link
               href={profile.resume}
               transitionTypes={["nav-forward"]}
-              className="hidden rounded-md border border-ink/15 px-4 py-2 font-sans text-sm font-medium text-ink transition-colors hover:border-ink/40 lg:inline-flex"
+              className="hidden rounded-md border border-ink/15 px-4 py-2 font-sans text-sm font-medium text-ink transition-colors hover:border-ink/40 xl:inline-flex"
             >
-              Résumé
+              Resume
             </Link>
           )}
+          <a
+            href={cvPdf}
+            download="Subeshan_Cobalakirouchenin_CV.pdf"
+            aria-label="Download resume (PDF)"
+            className="ml-2 hidden items-center gap-2 rounded-md bg-ink px-4 py-2 font-sans text-sm font-medium text-paper transition-colors hover:bg-signal-deep xl:inline-flex"
+          >
+            <DownloadIcon />
+            Download
+          </a>
           <button
             type="button"
             onClick={() => setOpenOn(open ? null : pathname)}
             aria-expanded={open}
             aria-controls="nav-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid h-10 w-10 place-items-center rounded-md text-ink transition-colors hover:bg-ink/5 lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-md text-ink transition-colors hover:bg-ink/5 xl:hidden"
           >
             <span className="relative block h-3 w-5" aria-hidden>
               <span className={`absolute left-0 h-[1.5px] w-full bg-current transition-transform duration-200 ${open ? "top-1/2 rotate-45" : "top-0"}`} />
@@ -157,7 +173,7 @@ export default function Nav() {
       </nav>
 
       {/* Phone / tablet menu */}
-      <div id="nav-menu" hidden={!open} className="border-t border-ink/10 bg-paper lg:hidden">
+      <div id="nav-menu" hidden={!open} className="border-t border-ink/10 bg-paper xl:hidden">
         <ul className="px-6 py-2">
           {links.map((l) => (
             <li key={l.href} className="border-b border-ink/5 last:border-0">
@@ -170,18 +186,28 @@ export default function Nav() {
               </Link>
             </li>
           ))}
-          {profile.resume && (
-            <li className="py-3">
+          <li className="grid grid-cols-2 gap-3 py-3">
+            {profile.resume && (
               <Link
                 href={profile.resume}
                 transitionTypes={["nav-forward"]}
                 onClick={() => setOpenOn(null)}
-                className="flex justify-center rounded-md bg-ink px-4 py-3 font-sans text-sm font-medium text-paper"
+                className="flex justify-center rounded-md border border-ink/15 px-4 py-3 font-sans text-sm font-medium text-ink"
               >
-                Résumé
+                Resume
               </Link>
-            </li>
-          )}
+            )}
+            <a
+              href={cvPdf}
+              download="Subeshan_Cobalakirouchenin_CV.pdf"
+              aria-label="Download resume (PDF)"
+              onClick={() => setOpenOn(null)}
+              className={`flex items-center justify-center gap-2 rounded-md bg-ink px-4 py-3 font-sans text-sm font-medium text-paper ${profile.resume ? "" : "col-span-2"}`}
+            >
+              <DownloadIcon />
+              Download
+            </a>
+          </li>
         </ul>
       </div>
     </header>

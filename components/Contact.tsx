@@ -15,7 +15,7 @@ const socials = [
   { label: "LinkedIn", href: profile.linkedin },
   { label: "LeetCode", href: profile.leetcode },
   { label: "Email", href: `mailto:${profile.email}` },
-  ...(profile.resume ? [{ label: "Résumé", href: profile.resume }] : []),
+  ...(profile.resume ? [{ label: "Resume", href: profile.resume }] : []),
 ];
 
 const word = "LET'S TALK".split("");
@@ -83,7 +83,7 @@ export default function Contact() {
                   rel="noreferrer"
                   className="inline-flex items-center gap-3 rounded-full border border-paper/40 px-6 py-3 font-sans font-medium text-xs uppercase tracking-widest transition-colors hover:border-signal-light hover:text-signal-light"
                 >
-                  Résumé ↗
+                  Resume ↗
                 </a>
               )}
               </div>
